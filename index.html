@@ -53,7 +53,8 @@
     .update-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; font-size: 13px; color: #e1e9df; }
     .refresh { font: inherit; padding: 6px 12px; border: 1px solid #ffffff70; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
     .refresh:hover, .refresh:focus-visible { background: #ffffff18; }
-    .view-switch:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .view-switch:not([hidden]) { position: fixed; z-index: 20; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); display: flex; gap: 4px; padding: 4px; background: #203e34; border-radius: 12px; box-shadow: 0 2px 12px #20332f40; }
+    @media screen { body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); } }
     .view-switch button { min-height: 44px; padding: 8px 18px; border: 1px solid #ffffff70; border-radius: 8px; font: inherit; font-size: 15px; color: #fffdf5; background: transparent; cursor: pointer; }
     .view-switch button[aria-pressed="true"] { color: #203e34; background: #f2f5e9; border-color: #f2f5e9; font-weight: 700; }
     .view-switch button:focus-visible { outline: 3px solid #e9c488; outline-offset: 2px; }
@@ -192,8 +193,8 @@
       <h1>六人同行，日本跨年</h1>
       <p class="subtitle">北海道看雪、泡温泉，再回东京一起跨年。</p>
       <nav class="view-switch" id="view-switch" aria-label="选择行程版本" hidden>
-        <button type="button" data-select-view="guest" aria-pressed="true">游客版 · 给家人</button>
-        <button type="button" data-select-view="guide" aria-pressed="false">导游版 · 做安排</button>
+        <button type="button" data-select-view="guest" aria-pressed="true">游客版</button>
+        <button type="button" data-select-view="guide" aria-pressed="false">导游版</button>
       </nav>
       <p class="view-description" id="view-description" role="status" aria-live="polite">游客版 · 看每天去哪、几点出发、住哪里。</p>
       <div class="pills">
@@ -661,6 +662,12 @@
 
     function selectView(view, updateUrl) {
       const selected = view === 'guide' ? 'guide' : 'guest';
+      const sections = updateUrl ? Array.from(main.querySelectorAll('section[id]')) : [];
+      const section = sections.find(el => {
+        const bounds = el.getBoundingClientRect();
+        return bounds.top < innerHeight / 2 && bounds.bottom > innerHeight / 2;
+      });
+      const previousTop = section?.getBoundingClientRect().top;
       main.dataset.view = selected;
       viewButtons.forEach(button => {
         button.setAttribute('aria-pressed', String(button.dataset.selectView === selected));
@@ -674,6 +681,7 @@
         else url.searchParams.set('view', selected);
         if (selected === 'guest' && url.hash === '#shared-todos') url.hash = '';
         window.history.replaceState(null, '', url.href);
+        if (section?.getClientRects().length) window.scrollBy(0, section.getBoundingClientRect().top - previousTop);
       }
     }
 
