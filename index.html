@@ -55,8 +55,8 @@
     .refresh:hover, .refresh:focus-visible { background: #ffffff18; }
     .view-switch:not([hidden]) { position: fixed; z-index: 20; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); display: flex; gap: 4px; padding: 4px; background: #203e34; border-radius: 12px; box-shadow: 0 2px 12px #20332f40; }
     @media screen { body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); } }
-    .view-switch button { min-height: 44px; padding: 8px 18px; border: 1px solid #ffffff70; border-radius: 8px; font: inherit; font-size: 15px; color: #fffdf5; background: transparent; cursor: pointer; }
-    .view-switch button[aria-pressed="true"] { color: #203e34; background: #f2f5e9; border-color: #f2f5e9; font-weight: 700; }
+    .view-switch button { min-height: 44px; padding: 8px 18px; border: 1px solid #ffffff70; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.4; color: #fffdf5; background: transparent; cursor: pointer; }
+    .view-switch button[aria-pressed="true"] { color: #203e34; background: #f2f5e9; border-color: #f2f5e9; }
     .view-switch button:focus-visible { outline: 3px solid #e9c488; outline-offset: 2px; }
     .view-description { margin: 10px 0 0; font-size: 14px; color: #e1e9df; }
     main[data-view="guest"] [data-audience="guide"],
