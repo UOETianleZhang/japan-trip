@@ -4,322 +4,497 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#e5f3f1">
   <meta name="robots" content="noindex, nofollow">
   <title>六人日本跨年旅行 · 2026—2027 行程时间线</title>
   <style>
     :root {
-      --ink: #20332f;
-      --muted: #65736d;
-      --line: #dce3dc;
-      --green: #25715d;
-      --blue: #3566a0;
-      --orange: #a76529;
+      --ink:#173b3b; --body:#30484a; --muted:#536c6d; --line:#dbe6e4;
+      --green:#116657; --paper:#f4f8f7; --warm:#a04730;
+      --gutter:clamp(14px,3.6vw,40px);
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #e9ede7;
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-      font-size: 16px;
-      line-height: 1.55;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
+    * {box-sizing:border-box}
+    [hidden], main[data-view="guest"] [data-audience="guide"], main[data-view="guide"] [data-audience="guest"] {display:none!important}
+    html {-webkit-text-size-adjust:100%;scroll-padding-bottom:16px}
+    body {margin:0;background:#e6efed;color:var(--body);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; font-variant-numeric:tabular-nums}
+    main {margin:0 auto;max-width:1140px;background:var(--paper);box-shadow:0 0 64px #1e504207;overflow-wrap:anywhere}
+    .symbols,.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+    .ico {width:19px;height:19px;flex:none;vertical-align:middle}
+    a {color:var(--green);text-underline-offset:4px}
+    button,select,summary {cursor:pointer;font:inherit;color:inherit;touch-action:manipulation}
+    button,select {background:none;border:0}
+    :focus-visible {outline:3px solid #ce7338;outline-offset:2px}
+    h1,h2,h3,p {margin:0}
+    h1,h2,h3 {color:var(--ink);line-height:1.36}
+    h2 {font-size:23px} h3 {font-size:21px}
+    strong {color:var(--ink)}
+    header {position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(162deg,#e7f3f1 4%,#d9eded 41%,#badcde);padding:22px var(--gutter) 56px}
+    .scenery {position:absolute;display:block;width:69%;right:0;bottom:-1px;z-index:-2}
+    header::before {content:"";position:absolute;left:0;right:0;top:0;bottom:0;z-index:-1;background:linear-gradient(90deg,#e4f2f0 0%,#e3f1ef 34%,#e2f0ee00 61%)}
+    .mast,.eyebrow,.view-switch,.group-filter,.intro,.intro div,.stage-title,.owner,footer,.stay-title {display:flex;align-items:center}
+    .mast,.intro,footer {justify-content:space-between}
+    .eyebrow {font:700 12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:2.4px;color:#26635f}
+    .eyebrow .ico {width:23px;height:23px;margin-right:9px}
+    .view-switch {background:#ffffffde;padding:3px;border-radius:13px;box-shadow:0 2px 10px #144a4612}
+    .view-switch button {border-radius:10px;color:#345d5e;padding:0 18px;font-size:15px;min-height:44px;font-weight:600}
+    .view-switch [aria-pressed=true] {color:white;background:#175d56;box-shadow:0 2px 4px #13554c14}
+    .hero-copy {margin-top:24px}
+    h1 {font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:clamp(32px,3.55vw,44px);letter-spacing:.04em;font-weight:700}
+    .subtitle {margin-top:10px;font:600 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:1.6px;color:#39645f}
+    .group-filter {position:sticky;top:0;z-index:10;padding:10px var(--gutter);background:#fff;border-bottom:1px solid var(--line);box-shadow:0 3px 10px #14343306;}
+    .group-filter a,.group-filter button,.pick {display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;white-space:nowrap}
+    .group-filter a,.group-filter button {padding:0 12px;color:#215a54;text-decoration:none;font-weight:600;font-size:15px}
+    .group-filter button {background:#e8f4ef}
+    .group-filter .sos {color:#994732;background:#fdf2ec}
+    .pick {position:relative;background:#f3f7f6;border:1px solid #e1eae8;min-width:0;color:#204947}
+    .pick select {appearance:none;-webkit-appearance:none;width:100%;min-width:0;padding:0 32px 0 40px;height:44px;line-height:1.2;font-size:16px;font-weight:550;text-overflow:ellipsis}
+    .pick svg {position:absolute;pointer-events:none;left:12px}
+    .pick svg:last-child {left:auto;right:9px;width:16px;color:#52716d}
+    .household {width:188px}
+    .calendar {width:210px;margin-right:auto}
+    .content {padding:0 var(--gutter) 18px}
+    .intro {font-size:14px;color:var(--muted);flex-wrap:wrap;margin:6px 0 -12px}
+    .intro a {padding:11px 0;margin-left:20px;text-decoration:none;font-weight:550}
+    .stage {margin-top:32px}
+    section[id],#bus-north,#meet-nrt {scroll-margin-top:var(--navHeight,82px)}
+    .weekday {margin:0 10px}.stage-label {margin-left:10px}.stage-title {margin-bottom:13px;line-height:1.4}
+    .stage-title h2 {font-size:23px;letter-spacing:.02em}
+    .stage-title::after {content:"";height:1px;flex:1;background:#d5e1de}
+    .weekday {font-size:14px;color:var(--muted)}
+    .stage-label {order:1;color:var(--green);font-size:14px;font-weight:600}
+    .cards,.todo-list {display:grid;gap:15px;grid-template-columns:repeat(3,minmax(0,1fr))}
+    main:not([data-group=all]) .cards {grid-template-columns:1fr}
+    main[data-group=us] .cards>:not(.us),main[data-group=cd] .cards>:not(.cd),main[data-group=ty] .cards>:not(.ty) {display:none}
+    .us {--accent:#126956;--tint:#e8f5ef}
+    .cd {--accent:#305f91;--tint:#edf4fb}
+    .ty {--accent:#945528;--tint:#fcf1e6}
+    .card,.shared-card {background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 9px #153c3405;padding:22px;min-width:0}
+    .card {padding:18px 20px}
+    .owner {width:fit-content;background:var(--tint);color:var(--accent);padding:3px 10px;font-size:14px;font-weight:650;border-radius:8px;margin-bottom:13px}
+    .owner::before {content:"";width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:7px}
+    .route {font-size:21px}
+    .flight,.duration,.airport,.date,.note {font-size:14px;line-height:1.5;color:var(--muted)}
+    .flight {margin:4px 0 12px}
+    .duration {margin:-6px 0 12px}
+    .leg {display:grid;grid-template-columns:minmax(0,1fr) minmax(40px,20%) minmax(0,1fr);gap:5px;max-width:510px;align-items:start}
+    .leg>div:last-child {text-align:right}
+    .clock {font-size:29px;font-weight:700;color:var(--ink);line-height:1.25;letter-spacing:-.025em}
+    .airport,.date {display:block;margin-top:3px}
+    .date {color:var(--accent);font-size:13px;font-weight:550}
+    .arrow {color:#719a96;display:flex;align-items:center;height:37px}
+    .arrow::before,.arrow::after {content:"";flex:1;border-top:1px dashed #abc2bd}
+    .arrow .ico {margin:0 4px}
+    .note,.stay {border-top:1px solid #e1eae7;margin-top:14px;padding-top:12px}
+    .note {font-size:15px;color:#455c5d}
+    .warn {color:var(--warm);font-weight:600}
+    .meeting,.last-note {background:#e1f0ea;border-radius:15px;padding:16px 20px;margin-top:12px}
+    .meeting strong {color:#16554b}
+    .meeting p,.last-note p,.shared-card p,.card .stay p {margin-top:8px}
+    .last-note h3 {font-size:18px}
+    .shared-card+.shared-card {margin-top:14px}
+    .shared-card h3 {margin-bottom:10px}
+    .illustrated-plan {display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.68fr);gap:26px;align-items:center}
+    .trip-art {margin:0;min-width:0}
+    .trip-art img,.trip-art svg {display:block;border-radius:12px;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover}
+    .trip-art svg {background:linear-gradient(#bcdede,#e8f3ec)}
+    figcaption,.shared-label {font-size:13px;font-weight:600;color:var(--green);margin-bottom:7px}
+    figcaption {margin:8px 0 0;text-align:center;letter-spacing:1px;color:var(--muted)}
+    .status {display:inline-block;padding:3px 7px;border-radius:6px;font-size:13px;font-weight:600;vertical-align:middle}
+    .confirmed {color:#216245;background:#e6f4ec}
+    .tentative {color:#88521e;background:#fff1dc}
+    .plan-list {margin:8px 0 0;padding-left:20px}
+    .plan-list li {margin:8px 0}
+    .plan-list li::marker {color:#72a099}
+    .stay {color:var(--muted)}
+    .routes {display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .routes a {display:inline-flex;align-items:center;min-height:44px;border:1px solid #d2e4df;border-radius:10px;background:#f1f8f5;padding:6px 12px;font-size:15px;font-weight:600;text-decoration:none}
+    .ask {margin-top:12px;border-radius:11px;background:#f0f5f7;padding:0 14px}
+    .ask summary {min-height:44px;padding:10px 0;font-weight:600;color:#315876}
+    .ask[open] {padding-bottom:12px}
+    .ask p[lang] {font-size:19px;line-height:1.7}
+    .todo-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;list-style:none;padding:0}
+    .todo-list label {display:flex;gap:10px;align-items:flex-start;min-height:44px;cursor:pointer}
+    .todo-list input {accent-color:#25715d;flex:none;width:21px;height:21px;margin:3px 0 0}
+    .todo-list input:checked+span {color:#68786e;text-decoration:line-through}
+    .check-note {color:var(--muted);font-size:14px}
+    .family-day {font-size:17px;min-width:0}
+    .family-day .when {font-weight:700;color:var(--green);white-space:nowrap;margin-right:.5em}
+    .family-day .stay {margin-top:14px;font-size:15px;display:flex;align-items:baseline}
+    .family-day .stay .ico {align-self:flex-start;margin-top:2px;margin-right:8px}
+    main[data-view=guest] figcaption,main[data-view=guest] .card .duration {display:none}
+    .ticket {margin:13px 0;padding:12px 15px;background:#eef6f4;border-radius:12px}
+    .ticket-head,.seat-row {display:flex;align-items:center;flex-wrap:wrap;gap:4px 0;font-size:15px;font-weight:600;color:#195c54}
+    .ticket-head span {margin-left:auto;font-weight:500;font-size:14px;color:#4e6c68}
+    .ticket .leg {max-width:none;margin-top:7px}
+    .ticket .clock {font-size:24px}
+    .ticket .arrow {height:30px}
+    .ticket .airport {font-size:15px;line-height:1.45;color:#2c5350}
+    .seat-row {margin-top:10px;border-top:1px dashed #b6d1c9;padding-top:9px;font-size:17px}
+    .seat-row span {letter-spacing:.04em;word-spacing:.3em}
+    footer {gap:12px;flex-wrap:wrap;padding:10px var(--gutter) calc(20px + env(safe-area-inset-bottom));font-size:14px;color:var(--muted)}
+    footer a,footer button {padding:11px 0;color:var(--green)}
+    footer a {margin-left:auto}
+    @media (hover:hover) {a:hover {text-decoration:underline} .routes a:hover,.group-filter a:hover,.pick:hover {background:#e5f1ed}.view-switch button[aria-pressed=false]:hover {background:#edf7f4}}
+    .group-filter>*+*:not(.sr) {margin-left:9px}
+    .group-filter a .ico,.ticket-head .ico {margin-right:6px}
+    .seat-row {justify-content:space-between}
+    .seat-row .rows {display:flex;gap:12px;font-size:16px;word-spacing:.13em;letter-spacing:0}
+    .seat-row .rows b {font-weight:600;white-space:nowrap}
+    .seat-row .rows b+b {border-left:1px solid #acc9c3;padding-left:12px}
+    .ticket .airport {white-space:normal}
+    .guide-refs {margin:12px 0 0}
+    .guide-refs .ask {background:#fff}
+    .ticket-head {line-height:1.5}
+    .group-filter button,.group-filter a {min-width:44px}
+    .intro a {display:inline-flex;align-items:center;min-height:44px}
+    #day-29 .shared-card .illustrated-plan {padding:0}
+    .subtitle,.eyebrow {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC",sans-serif}
+    .family-day h3 {text-wrap:balance}
+    .card .airport {text-wrap:pretty}
+    .leg > div {min-width:0}
+    .stay, .family-day, .card {text-wrap:pretty}
+    .ticket {max-width:610px}
+    main[data-view=guide] .illustrated-plan .ticket {width:65%}
+    main[data-view=guide] .illustrated-plan .routes {clear:both}
+    .sr {clip-path:inset(50%)}
+    @media (min-width:701px) {
+      main[data-view=guide] .illustrated-plan {display:flow-root}
+      main[data-view=guide] .trip-art {float:right;width:29%;margin:0 0 14px 24px}
+      main[data-view=guide] .trip-art+div[data-audience=guide], main[data-view=guide] .illustrated-plan>div[data-audience=guide] {min-width:0}
+      main[data-view=guide] .ask,main[data-view=guide] .routes {clear:both}
+      main[data-view=guest] .shared-card.illustrated-plan {padding:18px 24px 18px 18px}
+      main[data-view=guest] .trip-art img,main[data-view=guest] .trip-art svg {height:100%;min-height:164px;max-height:246px}
+      main[data-view=guest] .trip-art {align-self:stretch;display:flex;align-items:center}
     }
-    main { max-width: 1080px; margin: 28px auto; background: #fafbf6; }
-    header {
-      padding: 36px 38px 28px;
-      background: #203e34;
-      color: #fffdf5;
-      position: relative;
-      overflow: hidden;
+    @media (max-width:980px) {
+      .card {padding:16px}
+      .cards {gap:10px}
+      .card .leg {grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}
+      .card .clock {font-size:25px}
+      .card .arrow {height:31px}
+      .card .airport {font-size:14px}
+      header {padding:16px var(--gutter) 46px}
+      .hero-copy {margin-top:15px}
+      .scenery {width:74%}
+      .illustrated-plan {gap:20px}
     }
-    header::after {
-      content: "";
-      position: absolute;
-      width: 220px;
-      height: 220px;
-      right: -45px;
-      top: -65px;
-      border: 36px solid #ffffff0a;
-      border-radius: 50%;
-      pointer-events: none;
+    @media (min-width:701px) and (max-width:860px) {
+      .cards {grid-template-columns:1fr}
+      .card {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);column-gap:20px;align-content:center}
+      .card .owner,.card .flight,.card .duration,.card .route {grid-column:1}
+      .card .owner {margin-bottom:5px}
+      .card .leg,.card .arrival {grid-row:1/5;grid-column:2;align-self:center}
+      .card .leg {grid-template-columns:1fr 60px 1fr}
+      .card .note,.card .stay {grid-column:1/-1}
+      .card .flight,.card .duration {margin:2px 0 0}
+      .scenery {width:75%}
     }
-    .eyebrow { font-size: 13px; letter-spacing: 3px; color: #c6dac8; }
-    h1 { font-size: 38px; line-height: 1.25; margin: 10px 0 12px; letter-spacing: 2px; }
-    .subtitle { font-size: 18px; color: #e1e9df; margin: 0; }
-    .pills { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
-    .pills span { padding: 5px 12px; border: 1px solid #ffffff35; border-radius: 30px; font-size: 14px; }
-    .update-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; font-size: 13px; color: #e1e9df; }
-    .refresh { font: inherit; padding: 6px 12px; border: 1px solid #ffffff70; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
-    .refresh:hover, .refresh:focus-visible { background: #ffffff18; }
-    .view-switch:not([hidden]) { position: fixed; z-index: 20; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); display: flex; gap: 4px; padding: 4px; background: #203e34; border-radius: 12px; box-shadow: 0 2px 12px #20332f40; }
-    @media screen { body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); } }
-    .view-switch button { min-height: 44px; padding: 8px 18px; border: 1px solid #ffffff70; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.4; color: #fffdf5; background: transparent; cursor: pointer; }
-    .view-switch button[aria-pressed="true"] { color: #203e34; background: #f2f5e9; border-color: #f2f5e9; }
-    .view-switch button:focus-visible { outline: 3px solid #e9c488; outline-offset: 2px; }
-    .view-description { margin: 10px 0 0; font-size: 14px; color: #e1e9df; }
-    main[data-view="guest"] [data-audience="guide"],
-    main[data-view="guide"] [data-audience="guest"] { display: none !important; }
-    .group-filter:not([hidden]) { display: block; position: sticky; top: 0; z-index: 10; padding: 14px 30px; background: #fafbf6; border-bottom: 1px solid var(--line); box-shadow: 0 3px 8px #20332f0a; }
-    .filter-buttons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-    .filter-buttons button { min-height: 44px; border: 1px solid var(--line); border-radius: 7px; padding: 7px 5px; font: inherit; font-size: 14px; color: var(--ink); background: #fff; cursor: pointer; }
-    .filter-buttons button[aria-pressed="true"] { background: #203e34; color: #fff; border-color: #203e34; }
-    .filter-buttons button:focus-visible { outline: 3px solid #a76529; outline-offset: 1px; }
-    .filter-description { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
-    .content { padding: 24px 30px 28px; }
-    .time-note { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
-    .groups, .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    main:not([data-group="all"]) .groups,
-    main:not([data-group="all"]) .cards { grid-template-columns: 1fr; }
-    main[data-group="us"] .groups > :not(.us),
-    main[data-group="us"] .cards > :not(.us),
-    main[data-group="cd"] .groups > :not(.cd),
-    main[data-group="cd"] .cards > :not(.cd),
-    main[data-group="ty"] .groups > :not(.ty),
-    main[data-group="ty"] .cards > :not(.ty) { display: none; }
-    main:not([data-group="all"]) .card .leg { max-width: 510px; }
-    .group { border-top: 4px solid var(--accent); background: var(--tint); padding: 13px 16px; border-radius: 9px; }
-    .us { --accent: var(--green); --tint: #eaf3ed; }
-    .cd { --accent: var(--blue); --tint: #edf2f9; }
-    .ty { --accent: var(--orange); --tint: #faf0e5; }
-    .group strong { color: var(--accent); font-size: 17px; }
-    .group small { color: var(--muted); display: block; margin-top: 4px; }
-    .stage { margin-top: 24px; }
-    .stage-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-    h2 { margin: 0; font-size: 24px; letter-spacing: .3px; }
-    .weekday { font-size: 15px; color: var(--muted); }
-    .stage-label { margin-left: auto; font-size: 14px; font-weight: 600; color: var(--green); }
-    .card {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-top: 3px solid var(--accent);
-      border-radius: 10px;
-      padding: 15px;
-      break-inside: avoid;
+    @media (max-width:700px) {
+      header {padding:12px var(--gutter) clamp(90px,26vw,180px);background:linear-gradient(#e5f3f1,#c9e6e7)}
+      header::before {display:none}
+      .scenery {width:100%;bottom:-1px;max-height:none}
+      .hero-copy {margin-top:12px}
+      h1 {font-size:clamp(24px,6.8vw,32px);letter-spacing:.015em}
+      .subtitle {font-size:14px;margin-top:5px;letter-spacing:.9px}
+      .eyebrow {font-size:11px;letter-spacing:1.7px}
+      .eyebrow .ico {width:20px;height:20px;margin-right:5px}
+      .view-switch {padding:2px}
+      .view-switch button {padding:0 12px;font-size:14px}
+      .group-filter>*+*:not(.sr) {margin-left:5px}
+      main[data-view=guide] .illustrated-plan .ticket {width:100%}
+      .group-filter {padding:7px var(--gutter)}
+      .pick {flex:1}
+      .pick select {padding:0 22px 0 29px;letter-spacing:-.5px}
+      .pick svg {left:7px;width:17px}
+      .pick svg:last-child {right:5px;width:14px}
+      .group-filter a,.group-filter button {padding:0 8px}
+      .group-filter a[data-audience] {background:#eff6f2}
+      main[data-view=guide] .group-filter a .ico {display:none}
+      .intro {font-size:13px;margin:4px 0 -10px}
+      .intro a {margin-left:12px}
+      .intro a:first-child {margin-left:0}
+      .stage {margin-top:22px}
+      .stage-title {margin-bottom:10px}
+      .stage-title h2 {font-size:21px}
+      .stage-label {font-size:14px}
+      .cards,.todo-list,.illustrated-plan {grid-template-columns:minmax(0,1fr)}
+      .todo-list {gap:0}
+      .card,.shared-card {padding:16px;border-radius:16px}
+      .card .leg {grid-template-columns:minmax(0,1fr) 21% minmax(0,1fr)}
+      .card .clock {font-size:28px}
+      .card .arrow {height:34px}
+      .owner {margin-bottom:9px}
+      h2 {font-size:21px} h3,.route {font-size:20px}
+      .illustrated-plan {gap:14px}
+      .trip-art {margin:-16px -16px 0}
+      .trip-art img,.trip-art svg {width:100%;height:clamp(100px,29vw,155px);border-radius:15px 15px 0 0;object-position:50% 56%}
+      main[data-view=guide] figcaption {display:none}
+      .meeting,.last-note {padding:14px 16px}
+      .ticket {padding:12px}
+      .ticket .leg {grid-template-columns:minmax(0,1fr) 16% minmax(0,1fr)}
+      .seat-row {justify-content:space-between;gap:3px}
+      .seat-row span {word-spacing:.18em;font-size:16px}
+      .family-day {font-size:16.5px}
+      footer {font-size:13px;gap:10px}
     }
-    .owner { color: var(--accent); font-size: 13px; font-weight: 700; margin-bottom: 8px; }
-    .route { font-size: 20px; font-weight: 700; margin: 0 0 2px; }
-    .flight { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
-    .duration { display: inline-block; margin: -4px 0 12px; padding: 3px 8px; border-radius: 5px; background: var(--tint); color: var(--accent); font-size: 14px; font-weight: 600; }
-    .leg { display: grid; grid-template-columns: 1fr 22px 1fr; align-items: start; gap: 5px; }
-    .clock { display: block; font-size: 27px; font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.2; }
-    .airport { display: block; font-size: 13px; color: var(--muted); margin-top: 5px; }
-    .arrow { color: #8a9991; padding-top: 4px; text-align: center; }
-    .date { font-size: 12px; color: var(--accent); display: block; margin-top: 3px; font-weight: 600; }
-    .note { border-top: 1px solid #edf0eb; margin: 12px 0 0; padding-top: 10px; font-size: 13px; }
-    .warn { color: #975219; font-weight: 600; }
-    .meeting { padding: 13px 17px; background: #eaf1e7; border-radius: 8px; margin-top: 12px; font-size: 15px; }
-    .meeting strong { color: #285a43; }
-    .holiday {
-      margin-top: 24px;
-      border: 1px solid #d9e1d0;
-      border-radius: 10px;
-      padding: 21px 23px;
-      background: #eff3e6;
-      display: flex;
-      gap: 20px;
-      align-items: center;
-      justify-content: space-between;
+    @media (max-width:545px) {
+      .group-filter #today {display:none}
+      main[data-view=guide] .pick svg:first-child {display:none}
+      main[data-view=guide] .pick select {padding-left:9px}
     }
-    .holiday h2 { font-size: 23px; }
-    .holiday p { margin: 5px 0 0; font-size: 14px; color: var(--muted); }
-    .holiday .big { font-size: 28px; white-space: nowrap; font-weight: 700; color: #456342; }
-    .shared-card { padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: #fff; overflow-wrap: anywhere; }
-    .shared-card + .shared-card { margin-top: 12px; }
-    .shared-card h3 { margin: 0 0 9px; font-size: 20px; }
-    .shared-card p { margin: 8px 0; }
-    .illustrated-plan { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 24px; align-items: center; }
-    .trip-art { margin: 0; min-width: 0; }
-    .trip-art img { display: block; width: 100%; height: auto; border-radius: 9px; }
-    .trip-art figcaption { margin-top: 8px; color: var(--muted); font-size: 12px; letter-spacing: 1px; text-align: center; }
-    .shared-flight { --accent: var(--green); --tint: #eaf3ed; }
-    .shared-flight .leg { max-width: 510px; }
-    .shared-label { color: var(--green); font-size: 13px; font-weight: 700; margin-bottom: 8px; }
-    .status { display: inline-block; border-radius: 5px; padding: 2px 8px; font-size: 13px; font-weight: 600; vertical-align: middle; }
-    .confirmed { color: #246448; background: #e8f3e8; }
-    .tentative { color: #88521e; background: #fff1dc; }
-    .plan-list { margin: 8px 0 0; padding-left: 21px; }
-    .plan-list li { margin: 7px 0; }
-    .stay { padding-top: 10px; border-top: 1px solid #edf0eb; color: #475e52; }
-    .notice-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
-    .notice-links a { color: var(--green); text-underline-offset: 3px; }
-    .common-notice { margin-top: 20px; background: #eff3e6; }
-    .todo-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; }
-    .todo-list li { break-inside: avoid; }
-    section[id] { scroll-margin-top: 125px; }
-    .last-note { margin-top: 14px; padding: 18px 21px; border-radius: 10px; background: #f1f3ed; }
-    .last-note h3 { margin: 0 0 7px; font-size: 17px; }
-    .last-note p { margin: 6px 0; font-size: 14px; color: var(--muted); }
-    @media (max-width: 700px) {
-      main { margin: 0; }
-      header { padding: 27px 20px; }
-      h1 { font-size: 30px; }
-      .subtitle { font-size: 16px; }
-      .content { padding: 20px 16px; }
-      .groups { grid-template-columns: 1fr; gap: 8px; }
-      .group { padding: 10px 14px; }
-      .group small { display: inline; margin-left: 8px; }
-      .cards { grid-template-columns: 1fr; }
-      .card { padding: 16px 18px; }
-      .clock { font-size: 30px; }
-      .stage-label { margin-left: 0; }
-      .holiday { display: block; padding: 18px; }
-      .holiday .big { margin-top: 12px; font-size: 24px; }
-      .group-filter:not([hidden]) { padding: 12px 16px; }
-      .filter-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-      .shared-card { padding: 16px; }
-      .shared-card h3 { font-size: 19px; }
-      .todo-list { grid-template-columns: 1fr; gap: 0; }
-      .illustrated-plan { grid-template-columns: 1fr; gap: 18px; }
-      section[id] { scroll-margin-top: 170px; }
+    @media (max-width:375px) {
+      .group-filter {padding:6px 9px}
+      .group-filter a {padding:0 6px;font-size:14px}
+      .group-filter .ico:first-child {display:none}
+      .pick select,main[data-view=guide] .pick select {padding-left:7px;padding-right:18px}
+      .eyebrow {letter-spacing:.8px}
+      .view-switch button {padding:0 9px}
+      .intro {font-size:12px}
+      .intro a {margin-left:7px}
+      .card,.shared-card {padding:14px}
+      .trip-art {margin:-14px -14px 0}
+      .ticket-head,.ticket-head span {font-size:14px}
+      .seat-row {font-size:16px}
+      .seat-row span {word-spacing:0}
+    }
+    @media (max-width:340px) {
+      .intro {justify-content:center}
+      .intro>span {width:100%;text-align:center}
+      .intro a {margin:0 10px}
+      .pick select,main[data-view=guide] .pick select {padding-left:6px;padding-right:15px;letter-spacing:-1.3px}
+      .pick svg:last-child {right:2px;width:12px}
+    }
+    @media (min-width:701px) and (orientation:landscape) and (max-height:520px) {
+      header {padding:10px var(--gutter) 24px}
+      .hero-copy {margin-top:6px}
+      .group-filter {padding-block:4px}
+    }
+    @media (min-width:701px) {
+      header {min-height:clamp(210px,23.6vw,269px)}
+      .scenery {max-height:100%}
+    }
+    @media (max-width:450px) {
+      .seat-row .rows {gap:0;font-size:15px}
+      .seat-row .rows b+b {padding-left:8px;margin-left:8px}
+      .seat-row span {letter-spacing:0}
+      .seat-row {font-size:16px}
+      .calendar select,.household select {text-overflow:clip}
+      .ticket .leg {grid-template-columns:minmax(0,1fr) 12% minmax(0,1fr)}
+      .pick select {padding-left:26px;padding-right:18px}
+      .pick svg {left:6px}
+      .pick svg:last-child {right:4px}
+    }
+    @media (max-width:390px) {
+      .seat-row .rows {font-size:15px}
+      .seat-row {row-gap:4px}
+      .seat-row span {word-spacing:.08em}
+      .pick .ico:first-child {display:none}
+      .pick select {padding-left:8px}
+    }
+    @media (max-width:360px) {
+      .seat-row span {width:100%}
+      .group-filter>*+*:not(.sr) {margin-left:3px}
+      .group-filter a,.group-filter button {padding:0 6px}
+      .household {flex:1.12}
+      .pick select,main[data-view=guide] .pick select {padding-left:6px;padding-right:16px}
+      .ticket-head span {font-size:13px}
+      .ticket-head .ico {width:16px;margin-right:4px}
+      .ticket {padding:10px}
+    }
+    @media (min-width:701px) and (max-width:905px) {
+      .group-filter {gap:0}
+      .calendar {width:180px}
+      .household {width:155px}
+      .card .arrival {grid-row:1/5;grid-column:2;align-self:center}
+      .ticket-head,.seat-row {font-size:15px}
+      .seat-row .rows {gap:0;font-size:15px}
     }
     @media print {
-      @page { size: A3 portrait; margin: 10mm; }
-      body { background: #fff; }
-      main { margin: 0 auto; max-width: 1080px; }
-      header { padding-top: 25px; padding-bottom: 22px; }
-      .stage, .holiday { margin-top: 18px; }
-      .stage-title { break-after: avoid; }
-      .groups, .cards, .holiday, .last-note { break-inside: avoid; }
-      .refresh, .group-filter, .view-switch { display: none !important; }
+      @page {size:A3 portrait;margin:10mm}
+      body,main {background:white;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+      .view-switch,.group-filter,.routes,.intro div,footer {display:none!important}
+      .stage-title {break-after:avoid}
+      .card,.family-day,.ticket,.meeting,.last-note {break-inside:avoid}
+      #help .routes {display:flex}
     }
-  a {color: #20604b; text-underline-offset: 3px;}
-    .routes {display:flex;flex-wrap:wrap;gap:7px;margin:12px 0;}
-    .routes a, .dates a, .dates button {display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #cdddd1;background:#f4f8f3;border-radius:9px;padding:7px 11px;font-size:15px;color:#20583f;text-decoration:none;font-weight:600;}
-    .routes a:hover, .dates a:hover {background:#e2ede4;}
-    .ask {margin:10px 0;border-radius:10px;background:#f2f5f8;padding:0 12px;}
-    .ask summary {padding:11px 0;font-weight:600;color:#2a4e71;cursor:pointer;}
-    .ask p[lang] {margin:0;padding:0 0 14px;font-size:20px;line-height:1.65;letter-spacing:.02em;}
-    .meeting p {margin:8px 0;}
-    .dates {display:flex;align-items:center;gap:8px;margin:10px 0 0;}
-    .dates select {flex:1;min-width:0;max-width:310px;padding:8px 6px;font:inherit;min-height:44px;background:#fff;border:1px solid #ccd8cf;color:var(--ink);border-radius:9px;}
-    .dates [hidden] {display:none;}
-    .dates button {cursor:pointer;color:white;background:#245f49;font-family:inherit;}
-    .dates button:disabled {background:#edf0ed;color:#526459;cursor:default;}
-    .filter-description {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;}
-    .todo-list {list-style:none;padding:0;}
-    .todo-list label {display:flex;gap:10px;align-items:flex-start;min-height:44px;cursor:pointer;}
-    .todo-list input {accent-color:#25715d;flex:none;width:21px;height:21px;margin:2px 0 0;}
-    .todo-list input:checked + span {color:#68786e;text-decoration:line-through;}
-    .check-note {color:var(--muted);font-size:14px;}
-    section[id], #bus-north, #meet-nrt {scroll-margin-top:var(--navHeight,160px);}
-    @media (max-width:700px) {
-      .group-filter:not([hidden]) {padding:8px 12px;}
-      .dates {gap:5px;margin-top:6px;}
-      .dates a,.dates button {font-size:14px;padding:6px 8px;}
-      .dates select {font-size:16px;}
-      section[id], #bus-north, #meet-nrt {scroll-margin-top:var(--navHeight,175px);}
+    .intro button {font-size:inherit;color:var(--green);font-weight:600;min-height:44px;padding:0;margin-left:1.2em}
+    .intro button .ico {width:14px;margin-left:2px}
+    .intro [aria-expanded=true] .ico {transform:rotate(180deg)}
+    .passbook {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+    .passbook>a {padding:14px;border:1px solid #cce0dc;border-radius:14px;text-decoration:none;color:var(--ink);background:white}
+    .passbook>a>strong {display:block;font-size:16px}
+    .passbook>a>strong::after {content:"↗";color:var(--green);float:right}
+    .passbook .ticket {padding:0;background:transparent;margin:8px 0 0}
+    .passbook .ticket .leg {grid-template-columns:1fr 12% 1fr}
+    .passbook .seat-row {font-size:15px}
+    .passbook .seat-row span {font-size:15px;word-spacing:0;letter-spacing:0}
+    .passbook .ticket .clock {font-size:21px}
+    .passbook .ticket-head {font-size:14px}
+    .passbook .ticket-head span {font-size:13px}
+    .seat-row .rows {gap:0}
+    .seat-row .rows b+b {margin-left:10px;padding-left:10px}
+    @media(min-width:701px) {
+      .scenery {--sun-shift:-265px}
+      header {background:linear-gradient(160deg,#e7f3f1,#c6e3e4)}
+      #day-24 .illustrated-plan {grid-template-columns:minmax(0,.65fr) minmax(0,1.85fr)}
     }
-    /* One short, self-contained card per shared day for the family. */
-        main[data-view="guest"] .stage-label, main[data-view="guest"] .duration,
-        main[data-view="guest"] .pills { display:none; }
-        main[data-view="guest"] .stage-title { margin-bottom:8px; }
-        main[data-view="guest"] .card .flight { margin-bottom:8px; }
-        main[data-view="guest"] .stage { margin-top:20px; }
-        main[data-view="guest"] .trip-art figcaption {display:none;}
-        main[data-view="guest"] .illustrated-plan {grid-template-columns:minmax(0, .6fr) minmax(0, 1.4fr);}
-        .family-day .when {display:inline-block;font-weight:700;font-variant-numeric:tabular-nums;color:#21553f;margin-right:.5em;}
-        .family-day .stay {font-size:15px;margin-bottom:0;}
-        .family-day p {font-size:17px;line-height:1.6;}
-        .family-day h3 {font-size:21px;}
-        main[data-view="guest"] .meeting {font-size:16px;}
-        @media(max-width:700px) {
-          main[data-view="guest"] .illustrated-plan { grid-template-columns:1fr;gap:10px; }
-          main[data-view="guest"] .trip-art img {height:105px;object-fit:cover;object-position:50% 55%;}
-          main[data-view="guest"] .shared-card {padding:14px;}
-          main[data-view="guest"] .stage-title h2 {font-size:21px;}
-          main[data-view="guest"] .stage-title {gap:8px;}
-          main[data-view="guest"] .content {padding:14px 12px;}
-        }
-        @media print { .routes, .dates {display:none;} #help .routes {display:flex;} }
+    @media(max-width:940px) {
+      .passbook {grid-template-columns:1fr}
+      .passbook .ticket {max-width:none}
+      .passbook .seat-row {justify-content:flex-start;gap:14px}
+    }
+    @media(max-width:700px) {
+      .intro button {margin-left:12px}
+      .passbook .seat-row {justify-content:space-between;gap:4px}
+      .intro {font-size:14px}
+      .intro a,.intro button {margin-left:10px}
+      .seat-row .rows b+b {margin-left:7px;padding-left:7px}
+    }
+    @media(max-width:380px) {
+      .intro {font-size:13px}
+      .intro button,.intro a {margin-left:8px}
+      .intro button .ico {display:none}
+      .passbook .seat-row .rows {width:auto}
+    }
+    @media(max-width:350px) {
+      .intro span {display:none}
+      .intro {justify-content:center}
+      .intro div {width:100%;justify-content:space-between}
+      .intro button,.intro a {margin:0}
+      .intro {font-size:14px}
+      .time-mobile {display:block;text-align:center;font-size:13px;color:var(--muted)}
+    }
+    @media(min-width:351px) {.time-mobile {display:none}}
+    @media print {.passbook {display:none!important}}
   </style>
 </head>
 <body>
   <main data-group="all" data-view="guest">
-    <header>
-      <div class="eyebrow">JAPAN · FAMILY TRIP · 2026 / 2027</div>
-      <h1>六人同行，日本跨年</h1>
-      <p class="subtitle">北海道看雪、泡温泉，再回东京一起跨年。</p>
-      <nav class="view-switch" id="view-switch" aria-label="选择行程版本" hidden>
-        <button type="button" data-select-view="guest" aria-pressed="true">游客版</button>
-        <button type="button" data-select-view="guide" aria-pressed="false">导游版</button>
-      </nav>
-      <p class="view-description" id="view-description" role="status" aria-live="polite">游客版 · 大家一起走，行程由乐乐和超安排。</p>
-      <div class="pills">
-        <span>出发 2026.12.23</span>
-        <span>相聚 12.24—01.01</span>
-        <span>1.1 从日本离开</span>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <g id="fir">
+          <path fill="#205755" d="M-2 0v-8h-17l9-16h-5l9-17h-4L0-65l10 24H6l9 17h-5l9 16H2v8z"/>
+          <path fill="#f7fcf9" d="M-10-41 0-65l10 24-8-6-5 4 1-5zm-5 17 7-14 6-2 7-4 10 20-10-6-6 4-5-6zm-4 16 9-15 9 3 7-5 13 17L6-15l-5 3-7-4z"/>
+        </g>
+        <g id="car">
+          <path fill="#fdf5e6" stroke="#506f70" stroke-width="1.4" d="M0 0q0-4 4-4h91q4 0 4 4v25H0z"/>
+          <path fill="#c85b41" d="M0 14h99v6H0z"/>
+          <path stroke="#345a60" stroke-width="7" stroke-dasharray="10 4" d="M15 7h69"/>
+          <path stroke="#788f8b" stroke-width="6" d="M7 3v15M92 3v15"/>
+          <path stroke="#1a4044" stroke-width="3" d="M0 25h102"/>
+        </g>
+        <symbol id="snowland" viewBox="0 0 900 300">
+          <circle cx="675" cy="95" style="transform:translateX(var(--sun-shift,0px))" r="52" fill="#f2a478"/>
+          <path fill="#fff" opacity=".75" d="M382 106q9-5 24-4 13-15 29-7 17-2 32 11zm245-44q8-6 19-5 13-9 23 0 18-1 26 5zM714 99q10-7 26-6 8-12 23-5 29 3 36 11z"/>
+          <path fill="#b3d1cf" d="M0 228 95 178l35 6 119-45 21 6 86-39 91 46 64-31 117 24 74-33 57 16 56-26 85 48v150H0z"/>
+          <path fill="#79a5a7" d="M168 230q116-37 198-75 91-43 157-106h41q115 103 286 167v51H168Z"/>
+          <path fill="#fafdff" d="M353 161Q456 113 523 49h41q57 52 125 87l-74-24 20 19-50-25-12 9-20-25-5 34-17-40-12 24-7-9-41 45 13-31-65 37 20-25z"/>
+          <path fill="#5d9195" d="M546 129l21 60 56 14-36-30 69 22-78-64 6 19-24-36 4 25-15-44zM456 186l34-52-29 19 10-14-96 50Z"/>
+          <path fill="#437879" d="M0 219q184-50 328-20c130 30 206-35 289-19 120 23 186-67 283-67v160H0Z"/>
+          <path fill="#d0e4e3" d="M0 195q135-16 341 21c127 24 201-41 291-12 63 21 185-52 268-47v143H0z"/>
+          <path fill="#f8fcf9" d="M0 235q107-62 298-15t330 0q128-34 272-20v100H0z"/>
+          <use href="#fir" transform="translate(765 216) scale(1.2)"/>
+          <use href="#fir" transform="translate(800 210) scale(1.05)"/>
+          <use href="#fir" transform="translate(747 218) scale(0.74)"/>
+          <use href="#fir" transform="translate(227 215) scale(0.82)"/>
+          <use href="#fir" transform="translate(252 219) scale(0.48)"/>
+          <use href="#fir" transform="translate(196 213) scale(0.5)"/>
+          <use href="#fir" transform="translate(409 234) scale(0.48)"/>
+          <path fill="#81babb" d="M171 272q211-29 410-21t319-29v78H171z"/>
+          <path stroke="#ecf7ef" stroke-width="3" d="M400 273h82m25 8h112m17-7h99m-174 19h79"/>
+          <g transform="translate(430 209) rotate(-2)">
+            <path stroke="#31595b" stroke-width="8" d="M-106 30H417"/>
+            <path stroke="#345e60" stroke-width="10" d="M-80 30v53M46 30v53M172 30v53M298 30v53"/>
+            <use href="#car"/><use href="#car" x="101"/>
+            <path fill="#fcf4df" stroke="#506f70" stroke-width="1.4" d="M202 25V0q0-4 5-4h74q11 0 22 21v8Z"/>
+            <path fill="#c85b41" d="M202 14h99l2 6H202Z"/>
+            <path fill="#30545a" d="M279 0h10l9 12h-19Z"/>
+            <path stroke="#345a60" stroke-width="7" stroke-dasharray="10 4" d="M215 7h55"/>
+            <circle cx="298" cy="17" r="2" fill="#ffec99"/>
+          </g>
+          <path fill="#94bebb" d="M0 254q82-46 251-26t281 72H0zM644 300q50-44 256-94v94z"/>
+          <path fill="#f6fcfc" d="M0 242q88-44 243-15t242 73H0zM681 300q83-64 219-77v77z"/>
+          <use href="#fir" transform="translate(15 263) scale(1.24)"/>
+          <use href="#fir" transform="translate(47 251) scale(1.67)"/>
+          <use href="#fir" transform="translate(83 256) scale(0.88)"/>
+          <use href="#fir" transform="translate(312 282) scale(1.54)"/>
+          <use href="#fir" transform="translate(349 285) scale(1)"/>
+          <use href="#fir" transform="translate(381 287) scale(0.66)"/>
+          <use href="#fir" transform="translate(791 272) scale(1.72)"/>
+          <use href="#fir" transform="translate(836 272) scale(2.47)"/>
+          <use href="#fir" transform="translate(881 277) scale(1.63)"/>
+          <g transform="translate(125 209)">
+            <path fill="#bb7252" d="M0 1 33-28 67 1h56v43H0Z"/>
+            <path fill="#804f42" d="M67 1h56v43H67Z"/>
+            <path fill="#284e50" d="M-9 4 33-36h57l43 40H64L33-24 1 4Z"/>
+            <path fill="#fffdfa" d="M-10-1 33-41h57l43 40H64L33-30 0-1Z"/>
+            <path stroke="#ffdc91" stroke-width="12" stroke-dasharray="12 9" d="M10 18h17m15 0h16m23 0h36"/>
+            <path stroke="#734333" stroke-width="9" d="M33 22v21"/>
+          </g>
+          <path fill="#e0efed" d="M0 284q188-72 436 16H0ZM697 300q103-42 203-40v40z"/>
+          <path fill="#fff" d="M30 300q151-53 311 0zM756 300q94-36 144-21v21z"/>
+          <g fill="#fff" opacity=".92"><circle cx="9" cy="43" r="1.6"/><circle cx="146" cy="74" r="2.1"/><circle cx="283" cy="167" r="3"/><circle cx="420" cy="94" r="1.6"/><circle cx="557" cy="83" r="2.1"/><circle cx="694" cy="134" r="3"/><circle cx="831" cy="19" r="1.6"/><circle cx="68" cy="194" r="2.1"/><circle cx="205" cy="203" r="3"/><circle cx="342" cy="46" r="1.6"/><circle cx="479" cy="179" r="2.1"/><circle cx="616" cy="146" r="3"/><circle cx="753" cy="175" r="1.6"/><circle cx="890" cy="38" r="2.1"/><circle cx="127" cy="191" r="3"/><circle cx="264" cy="178" r="1.6"/><circle cx="401" cy="227" r="2.1"/><circle cx="538" cy="110" r="3"/><circle cx="675" cy="55" r="1.6"/><circle cx="812" cy="62" r="2.1"/><circle cx="49" cy="131" r="3"/><circle cx="186" cy="34" r="1.6"/><circle cx="323" cy="227" r="2.1"/><circle cx="460" cy="26" r="3"/><circle cx="597" cy="115" r="1.6"/><circle cx="734" cy="38" r="2.1"/><circle cx="871" cy="23" r="3"/><circle cx="108" cy="70" r="1.6"/><circle cx="245" cy="179" r="2.1"/><circle cx="382" cy="122" r="3"/><circle cx="519" cy="127" r="1.6"/><circle cx="656" cy="194" r="2.1"/><circle cx="793" cy="95" r="3"/><circle cx="30" cy="58" r="1.6"/><circle cx="167" cy="83" r="2.1"/><circle cx="304" cy="170" r="3"/><circle cx="441" cy="91" r="1.6"/><circle cx="578" cy="74" r="2.1"/><circle cx="715" cy="119" r="3"/><circle cx="852" cy="226" r="1.6"/><circle cx="89" cy="167" r="2.1"/><circle cx="226" cy="170" r="3"/><circle cx="363" cy="7" r="1.6"/><circle cx="500" cy="134" r="2.1"/><circle cx="637" cy="95" r="3"/></g>
+        </symbol>
+      </defs>
+    </svg>
+    <header id="top">
+      <svg class="scenery" preserveAspectRatio="xMaxYMax slice" viewBox="0 0 900 300" aria-hidden="true"><use href="#snowland"/></svg>
+      <div class="mast">
+        <div class="eyebrow"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.34 7l17.32 10M3.34 17l17.32-10M9 4l3 3 3-3m-6 16 3-3 3 3M4 10l4-1-1-4m10 14-1-4 4-1M7 19l1-4-4-1m16-4-4-1 1-4"/></svg> WINTER IN JAPAN</div>
+        <nav class="view-switch" id="view-switch" aria-label="选择行程版本" hidden>
+          <button type="button" data-select-view="guest" aria-pressed="true">游客版</button>
+          <button type="button" data-select-view="guide" aria-pressed="false">导游版</button>
+        </nav>
       </div>
-      <div class="update-bar">
-        <span>最后更新：<time datetime="2026-12-12">2026.12.12（美国太平洋时间 · 行程更新）</time></span>
-        <button class="refresh" id="refresh-page" type="button" hidden>刷新最新行程</button>
+      <div class="hero-copy">
+        <h1>六人同行，日本跨年</h1>
+        <p class="subtitle">2026.12.23 &nbsp;—&nbsp; 2027.01.02</p>
       </div>
+      <span class="sr" id="view-description" role="status" aria-live="polite"></span>
     </header>
-    <nav class="group-filter" id="group-filter" aria-label="选择要查看的家庭组" hidden>
-      <div class="filter-buttons">
-        <button type="button" data-select-group="all" aria-pressed="true">全部家人</button>
-        <button type="button" data-select-group="us" aria-pressed="false">丁超乐乐组</button>
-        <button type="button" data-select-group="cd" aria-pressed="false">超爸妈</button>
-        <button type="button" data-select-group="ty" aria-pressed="false">乐妈、小姨</button>
+    <nav class="group-filter" id="group-filter" aria-label="行程快捷导航" hidden>
+      <div class="pick household"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0m0-15a3.5 3.5 0 0 1 0 6.7m2 2.5a6 6 0 0 1 4 5.8"/></svg>
+        <select id="family" aria-label="选择家人">
+          <option value="all">全部家人</option>
+          <option value="us">丁超乐乐组</option>
+          <option value="cd">超爸妈</option>
+          <option value="ty">乐妈、小姨</option>
+        </select><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </div>
-      <p class="filter-description" id="filter-description" role="status" aria-live="polite">显示全部家人行程；公共行程和通知始终保留。</p>
-      <div class="dates">
-        <select id="jump" aria-label="选择日期查看行程"><option value="">按日期跳转</option></select>
-        <button type="button" id="today" hidden>今天</button>
-        <a href="#shared-todos" data-audience="guide">待办</a>
-        <a href="#help">求助</a>
+      <span class="sr" id="filter-description" role="status" aria-live="polite"></span>
+      <div class="pick calendar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg>
+        <select id="jump" aria-label="选择日期查看行程">
+          <option value="">按日期跳转</option>
+          <option value="top">回到顶部 · 切换版本</option>
+          <option value="meet-nrt">成田集合点</option>
+        </select><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </div>
+      <button type="button" id="today" hidden>今天</button>
+      <a href="#shared-todos" data-audience="guide"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="m8.5 13 2.5 2.5 5-5M9 3h6v3H9Z"/></svg>待办</a>
+      <a class="sos" href="#help"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m5 5 4 4m6 6 4 4M5 19l4-4m6-6 4-4"/><circle cx="12" cy="12" r="4"/></svg>求助</a>
     </nav>
     <div class="content">
-      <p data-audience="guest" class="time-note">以下均为当地时间。<a href="#meet-nrt">成田集合点</a>　<a href="#day-01">元旦返程</a></p>
-            <p data-audience="guide" class="time-note"><strong>时间读法：</strong>起飞、抵达均为所在城市的当地时间。日本 UTC+9 · 中国 UTC+8 · 圣何塞冬令时 UTC−8。</p>
-      <section data-audience="guide" class="groups" aria-label="六位同行家人">
-        <div class="group us">
-          <strong>丁超乐乐组 · 圣何塞</strong>
-          <small>圣何塞 ⇄ 东京</small>
-        </div>
-        <div class="group cd">
-          <strong>超爸妈 · 成都</strong>
-          <small>成都 → 福州 → 东京 → 成都</small>
-        </div>
-        <div class="group ty">
-          <strong>乐妈、小姨 · 太原</strong>
-          <small>太原 ⇄ 厦门 ⇄ 东京</small>
-        </div>
-      </section>
-
-      <section data-audience="guide" class="shared-card common-notice" id="shared-notices" aria-labelledby="notices-title">
-        <div class="shared-label">公共通知 · 所有组都适用</div>
-        <h2 id="notices-title">先记住这几件事</h2>
-        <ul class="plan-list">
-          <li><strong>12/24 集合</strong>　成田 T1 北翼 1 楼 caffe LAT.25° 店门口。<a href="#meet-nrt">看路线</a>。当晚住羽田机场附近。</li>
-          <li><strong>两段日本国内机票，六人均已订：</strong>12/25 JL0585 羽田 → 函馆；12/29 NH074 新千岁 → 羽田。</li>
-          <li><strong>12/28 温泉接驳</strong>　请在 12:40 前到<a href="#bus-north">札幌站北口团体巴士乘车处</a>，13:00 发车。</li>
-          <li><strong>12/29–1/1 东京用车已订</strong>　12/29 羽田接机（19:10 落地），12/30 东京市区和 12/31 富士山＋奥莱各包车 10 小时，1/1 09:00 从民宿出发去成田 T1。均为日本时间。</li>
-          <li><strong>全程预计 6 箱＋3 个背包</strong>　28 寸 × 3、24 寸 × 2、20 寸 × 1。背包随身带，换车时乐乐和超清点行李。</li>
-          <li data-audience="guide"><strong>免费中转住宿：</strong>福州、厦门均提供；出发前确认酒店名称及入住方式。</li>
-              <li>北海道优先吃海鲜、看雪、泡温泉。已预约项目按时到，其余随天气和体力调整。</li>
-        </ul>
-        <details class="ask"><summary>给车行看 · 六人带全部行李</summary><p lang="ja">大人6名です。スーツケースは28インチが3個、24インチが2個、20インチが1個の計6個で、ほかにリュックが3個あります。全員と荷物が一緒に乗れる車を手配できますか？</p></details>
-        <div class="notice-links"><a href="#day-24">成田会合</a><a href="#shared-todos" data-audience="guide">查看预订待办</a><a href="#day-01">元旦返程</a><a href="#help">紧急联系</a></div>
-      </section>
-
+      <div class="intro">
+        <span>均为当地时间</span>
+        <div><a href="#meet-nrt">成田集合</a><button type="button" id="transit-toggle" aria-controls="transit" aria-expanded="false" hidden>航班与座位<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><a href="#day-01">元旦返程</a></div>
+      </div>
+      <p class="time-mobile">时间均为当地时间</p>
+      <section class="passbook" id="transit" aria-label="日本国内航班与列车座位" hidden></section>
       <section class="stage" id="day-23" aria-labelledby="title-23">
         <div class="stage-title">
-          <h2 id="title-23">12 月 23 日</h2><span class="weekday">2026 · 周三</span>
-          <span class="stage-label">各地出发 · 时间按各自当地显示</span>
+          <h2 id="title-23">12月23日</h2><span class="weekday">周三</span>
+          <span class="stage-label">各地出发</span>
         </div>
         <div class="cards">
           <article class="card us">
             <div class="owner">丁超乐乐组</div>
             <h3 class="route">圣何塞 → 东京</h3>
-            <div class="flight">ZIPAIR · ZG029 · 跨夜直飞</div>
+            <div class="flight">ZIPAIR · ZG029 · 次日抵达</div>
             <div class="duration">飞行时长 11 小时 20 分</div>
             <div class="leg">
-              <div><span class="clock">10:10</span><span class="airport">圣何塞 SJC · B 航站楼</span><span class="date">12/23 · 美国时间</span></div>
-              <span class="arrow">→</span>
-              <div><span class="clock">14:30</span><span class="airport">成田 NRT · T1</span><span class="date">12/24 · 日本时间（次日）</span></div>
+              <div><span class="clock">10:10</span><span class="airport">圣何塞 SJC · B</span><span class="date">12/23 · 美国</span></div>
+              <span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg></span>
+              <div><span class="clock">14:30</span><span class="airport">成田 NRT · T1</span><span class="date">12/24 · 日本</span></div>
             </div>
             <p data-audience="guide" class="note">跨越国际日期变更线，<strong>日本当地 24 日抵达</strong>。</p>
           </article>
@@ -330,10 +505,10 @@
             <div class="duration">飞行时长 2 小时 30 分</div>
             <div class="leg">
               <div><span class="clock">11:55</span><span class="airport">天府 TFU · T2</span></div>
-              <span class="arrow">→</span>
+              <span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg></span>
               <div><span class="clock">14:25</span><span class="airport">长乐 FOC · T2</span></div>
             </div>
-            <p data-audience="guest" class="note">福州住一晚，行李需取出，次日重新托运。</p>
+            <p data-audience="guest" class="note">福州过夜，取行李，次日重新托运。</p>
             <p data-audience="guide" class="note"><strong>福州过夜中转 19 小时 05 分</strong><br>提供免费中转住宿。<br><span class="warn">行李不直挂：需提取并重新托运。</span></p>
           </article>
           <article class="card ty">
@@ -343,7 +518,7 @@
             <div class="duration">飞行时长 2 小时 35 分</div>
             <div class="leg">
               <div><span class="clock">11:50</span><span class="airport">武宿 TYN · T2</span></div>
-              <span class="arrow">→</span>
+              <span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg></span>
               <div><span class="clock">14:25</span><span class="airport">高崎 XMN · T3</span></div>
             </div>
             <p data-audience="guest" class="note">厦门住一晚，行李按行程单直挂。</p>
@@ -354,8 +529,8 @@
 
       <section class="stage" id="day-24" aria-labelledby="title-24">
         <div class="stage-title">
-          <h2 id="title-24">12 月 24 日</h2><span class="weekday">2026 · 周四</span>
-          <span class="stage-label">抵达东京 · 三组均在成田 T1</span>
+          <h2 id="title-24">12月24日</h2><span class="weekday">周四</span>
+          <span class="stage-label">东京会合</span>
         </div>
         <div class="cards">
           <article class="card us">
@@ -363,7 +538,7 @@
             <h3 class="route">圣何塞航班抵达</h3>
             <div class="flight">ZIPAIR · ZG029 · 接前一天去程</div>
             <div class="duration">飞行时长 11 小时 20 分</div>
-            <div><span class="clock">14:30</span><span class="airport">东京成田 NRT · T1 · 日本时间</span></div>
+            <div class="arrival"><span class="clock">14:30</span><span class="airport">东京成田 NRT · T1 · 日本时间</span></div>
             <p data-audience="guide" class="note">三组计划落地时间相差 <strong>50 分钟</strong>。</p>
           </article>
           <article class="card cd">
@@ -373,7 +548,7 @@
             <div class="duration">飞行时长 3 小时 10 分</div>
             <div class="leg">
               <div><span class="clock">09:30</span><span class="airport">长乐 FOC · T2</span><span class="date">中国时间</span></div>
-              <span class="arrow">→</span>
+              <span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg></span>
               <div><span class="clock">13:40</span><span class="airport">成田 NRT · T1</span><span class="date">日本时间</span></div>
             </div>
           </article>
@@ -384,14 +559,14 @@
             <div class="duration">飞行时长 3 小时 25 分</div>
             <div class="leg">
               <div><span class="clock">09:20</span><span class="airport">高崎 XMN · T3</span><span class="date">中国时间</span></div>
-              <span class="arrow">→</span>
+              <span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg></span>
               <div><span class="clock">13:45</span><span class="airport">成田 NRT · T1</span><span class="date">日本时间</span></div>
             </div>
           </article>
         </div>
         <div class="meeting" id="meet-nrt">
           <strong>集合点 · 成田 T1 北翼 1 楼，caffe LAT.25° 店门口</strong>
-          <p data-audience="guest">取完行李过海关，留在一楼，跟着「北翼 / North Wing」走。先到的家人可以坐下休息，车会等大家。</p>
+          <p data-audience="guest">取完行李过海关，留在一楼，跟着「北翼 / North Wing」走。先到的家人可以在店外公共座椅休息，车会等大家。</p>
           <p data-audience="guide">入境 → 领行李 → 过海关 → 留在 1 楼到达大厅。跟着「北ウイング / North Wing」找咖啡店，不用上楼、下楼或走到室外。</p>
           <p data-audience="guide">先到的家人可以在附近公共座椅休息，把位置发到家庭群。想进店坐就先点单。14:30 是最后一班计划落地时间，大家慢慢来。</p>
           <div class="routes"><a href="https://www.narita-airport.jp/zh-sc/map/?poi=16856154">机场地图定位</a><a href="https://www.narita-airport.jp/zh-sc/shop/shop-search/t1nw01_t000fm/">看门店照片</a></div>
@@ -408,41 +583,41 @@
             <p data-audience="guide">当天不安排正式游玩，入境后前往羽田周边，为次日早班机做准备。</p>
             <p data-audience="guide" class="stay"><strong>15:00 接机已订 · 免费等候不限时</strong>　六人到齐后再联系司机，按指引前往乘车点。9 座中巴直送羽田美居。</p>
             <p data-audience="guide" class="stay"><strong>住宿已订：</strong>美居东京羽田机场酒店（Mercure Tokyo Haneda Airport），12/24 入住，12/25 退房。</p><div data-audience="guide" class="routes"><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E3%83%A1%E3%83%AB%E3%82%AD%E3%83%A5%E3%83%BC%E3%83%AB%E6%9D%B1%E4%BA%AC%E7%BE%BD%E7%94%B0%E3%82%A8%E3%82%A2%E3%83%9D%E3%83%BC%E3%83%88">羽田美居导航</a></div>
-            <p data-audience="guest">人到齐后，坐接机车一起去酒店休息。</p>
+            <p data-audience="guest">到齐后一起坐车去酒店休息。明早 <strong>04:45</strong> 在大堂集合，坐 05:00 的班车去羽田。</p>
             <p data-audience="guide">平台预计当天 13:00 前提供司机信息。收到后告知三组到达情况，确认实际上车点。次日早餐由乐乐和超视情况安排。</p>
+            <details data-audience="guide" class="ask" id="luggage"><summary>全程行李 · 6 个箱子和 3 个背包</summary>
+              <p>28 寸 × 3、24 寸 × 2、20 寸 × 1。背包随身带，换车时乐乐和超清点行李。</p>
+              <p lang="ja">大人6名です。スーツケースは28インチが3個、24インチが2個、20インチが1個の計6個で、ほかにリュックが3個あります。全員と荷物が一緒に乗れる車を手配できますか？</p>
+            </details>
           </div>
         </div>
       </section>
 
-      <section data-audience="guide" class="holiday" aria-label="日本共同旅行期间">
-        <div>
-          <h2>北海道 + 东京 · 六人共同旅程</h2>
-          <p>东京过夜 → 函馆 → 札幌 / 小樽 → 定山溪温泉 → 东京</p>
-          <p>12.24—01.01，共 9 个日历日、8 晚；以下为当前计划，可灵活调整。</p>
-        </div>
-        <div class="big">一起跨年</div>
-      </section>
 
       <section class="stage" id="day-25" aria-labelledby="title-25">
         <div class="stage-title">
-          <h2 id="title-25">12 月 25 日</h2><span class="weekday">2026 · 周五</span>
-          <span class="stage-label">六人同行 · 飞往函馆</span>
+          <h2 id="title-25">12月25日</h2><span class="weekday">周五</span>
+          <span class="stage-label">飞往函馆</span>
         </div>
         <article data-audience="guide" class="shared-card shared-flight">
           <div class="shared-label">全部六人 <span class="status confirmed">机票已订</span></div>
           <h3>东京羽田 → 函馆</h3>
-
+<div class="ticket">
+                <div class="ticket-head"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg>日本航空 · JL0585<span>1 小时 20 分</span></div>
+                <div class="leg">
+                  <div><span class="clock">07:25</span><span class="airport">羽田 T1 · HND</span></div>
+                  <span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg></span>
+                  <div><span class="clock">08:45</span><span class="airport">函馆 · HKD</span></div>
+                </div>
+                <div class="seat-row">座位<span class="rows"><b>35D 35E 35G</b><b>36D 36E 36G</b></span></div>
+              </div>
           <p data-audience="guide"><strong>04:45 大堂集合 · 05:00 酒店班车</strong><br>六人带齐行李，在羽田美居大堂集合。班车依次停靠 T3、T2、T1，预计 05:35 到羽田 T1，随后办理日航值机和托运。班车按到场顺序乘坐，如满座请前台协助叫车。</p>
+          <details class="ask guide-refs"><summary>班车时刻、早餐和休息室</summary>
           <p><a href="https://vap.expedia.com/media/674f1f6d-e52e-4c6b-a749-812cc7534b08.pdf">酒店班车时刻表和乘车点（原版 PDF）</a></p>
           <p><strong>早餐</strong>　过安检后在登机口附近解决。</p>
           <p data-audience="guide">若登机口在 26–29 号附近，可顺路去 06:00 开门的 <a href="https://www.prioritypass.com/zh-CN/lounges/japan/haneda/hnd23-forest-lounge">森林休息室（Forest Lounge）</a>（北卫星厅 2 楼，26 号口旁）。从 F 安检口步行约 15 分钟，部分轻食收费。其他登机口就近解决早餐。PP 权益与带客数以各自账户为准。</p>
-          <div class="flight">日本航空 · JL0585 · 日本当地时间</div>
-          <div class="duration">飞行时长 1 小时 20 分</div>
-          <div class="leg">
-            <div><span class="clock">07:25</span><span class="airport">羽田 HND · T1</span></div>
-            <span class="arrow">→</span>
-            <div><span class="clock">08:45</span><span class="airport">函馆 HKD</span></div>
-          </div>
+          </details>
+
           <p class="note">行程单要求最晚起飞前 60 分钟完成值机，即 <strong>06:25 前</strong>完成；请更早抵达机场。</p>
         </article>
         <div class="shared-card illustrated-plan">
@@ -452,10 +627,19 @@
           </figure>
           <div class="family-day" data-audience="guest">
                                 <h3>函馆 · 温泉猴与圣诞烟花</h3>
-                                <p><span class="when">04:45</span>在羽田美居大堂集合。</p>
-                                <p><span class="when">07:25–08:45</span>飞往函馆，看猴子泡温泉。圣诞午餐后回民宿休息。</p>
-                                <p><span class="when">18:00</span>在红砖仓库看海上圣诞树和烟花。</p>
-                                <p class="stay">今晚住函馆民宿</p>
+                                <p><span class="when">04:45</span>羽田美居大堂集合，坐 05:00 的班车去机场。</p>
+                                <div class="ticket">
+                <div class="ticket-head"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg>日本航空 · JL0585<span>1 小时 20 分</span></div>
+                <div class="leg">
+                  <div><span class="clock">07:25</span><span class="airport">羽田 T1 · HND</span></div>
+                  <span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg></span>
+                  <div><span class="clock">08:45</span><span class="airport">函馆 · HKD</span></div>
+                </div>
+                <div class="seat-row">座位<span class="rows"><b>35D 35E 35G</b><b>36D 36E 36G</b></span></div>
+              </div>
+              <p>上午看猴子泡温泉，中午在元町吃圣诞大餐，下午回民宿休息。</p>
+                                <p><span class="when">18:00</span>在金森红砖仓库看海上圣诞树亮灯和烟花。</p>
+                                <p class="stay"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5v15m0-4h20v4m0-4v-4a3 3 0 0 0-3-3h-7v7M2 13h10"/><circle cx="7" cy="9" r="2"/></svg>今晚住函馆民宿</p>
                               </div>
                               <div data-audience="guide">
             <h3>函馆 · 温泉猴与圣诞烟花 <span class="status tentative">游览时间暂定</span></h3>
@@ -480,33 +664,50 @@
 
       <section class="stage" id="day-26" aria-labelledby="title-26">
         <div class="stage-title">
-          <h2 id="title-26">12 月 26 日</h2><span class="weekday">2026 · 周六</span>
-          <span class="stage-label">六人同行 · 函馆直达札幌</span>
+          <h2 id="title-26">12月26日</h2><span class="weekday">周六</span>
+          <span class="stage-label">前往札幌</span>
         </div>
         <div class="shared-card illustrated-plan">
           <figure class="trip-art">
-            <img src="assets/hokkaido-winter.svg" width="1000" height="600" alt="北海道冬日原创插画：雪山、海湾与暖灯小屋" loading="lazy" decoding="async">
+            <svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="雪山下的列车"><use href="#snowland"/></svg>
             <figcaption>HOKKAIDO · 一路向札幌</figcaption>
           </figure>
           <div class="family-day" data-audience="guest">
                       <h3>函馆朝市 → 札幌</h3>
-                      <p><span class="when">约 07:30</span>从民宿出发，逛朝市、吃海鲜早餐。</p>
-                      <p><span class="when">10:45–14:41</span>坐北斗 9 号直达札幌。</p>
-                      <p>下午休息，傍晚有兴致就一起看灯饰。</p>
-                      <p class="stay">今晚住札幌站北口的 Comfort 酒店</p>
+                      <p><span class="when">约 07:30</span>出发去函馆朝市吃海鲜早餐。</p>
+                      <div class="ticket">
+                <div class="ticket-head"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="17" rx="4"/><path d="M5 11h14M5 6h14m-7 0v5m-3 4h.1m5.9 0h.1M9 19l-3 3m9-3 3 3"/></svg>特急北斗 9 号<span>直达 · 3 小时 56 分</span></div>
+                <div class="leg">
+                  <div><span class="clock">10:45</span><span class="airport">函馆站</span></div>
+                  <span class="arrow" aria-hidden="true">→</span>
+                  <div><span class="clock">14:41</span><span class="airport">札幌站</span></div>
+                </div>
+                <div class="seat-row">7 号车厢 <span>4A 4B 4C 5B 6B 7A</span></div>
+              </div>
+                      <p>到酒店先休息，傍晚看体力去白色恋人公园或札幌站看灯饰。</p>
+                      <p class="stay"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5v15m0-4h20v4m0-4v-4a3 3 0 0 0-3-3h-7v7M2 13h10"/><circle cx="7" cy="9" r="2"/></svg>札幌站北口 · Comfort Hotel ERA</p>
                     </div>
                     <div data-audience="guide">
             <h3>函馆朝市 → 札幌（直达）</h3>
+              <div class="ticket">
+                <div class="ticket-head"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="17" rx="4"/><path d="M5 11h14M5 6h14m-7 0v5m-3 4h.1m5.9 0h.1M9 19l-3 3m9-3 3 3"/></svg>特急北斗 9 号<span>直达 · 3 小时 56 分</span></div>
+                <div class="leg">
+                  <div><span class="clock">10:45</span><span class="airport">函馆站</span></div>
+                  <span class="arrow" aria-hidden="true">→</span>
+                  <div><span class="clock">14:41</span><span class="airport">札幌站</span></div>
+                </div>
+                <div class="seat-row">7 号车厢 <span>4A 4B 4C 5B 6B 7A</span></div>
+              </div>
             <ul class="plan-list">
               <li><strong>建议 07:30 轻装出发</strong>　若已约好取箱车且能再进民宿，6 个箱子留在屋内，3 个背包随身带。约 07:45–09:45 在朝市吃海鲜、逛摊位。</li>
               <li><strong>约 09:05 分工</strong>　若司机能帮忙装箱，一人先打车回民宿退房，约 09:30 从民宿乘大车带 6 箱去函馆站。另一人陪家人逛，车快到时一起去车站接应。若需两人搬箱，乐乐和超一起回去，家人在约好的店内休息，卸箱后留一人看箱，另一人去接家人。退房以民宿订单为准。</li>
               <li><strong>约 09:50 函馆站会合</strong>　到站先一起卸箱，清点 6 箱、3 个背包和 6 人纸票。若还没取票，用新订单邮件里的二维码或取票码取票。约 10:15 到站台。</li>
-              <li><strong>备选 · 全员带箱直达车站</strong>　如无法落实回程取箱或雪大，07:30 退房，安排能装下六人和全部行李的车到站。乐乐和超分头存箱、取票，约 08:00–09:45 逛市场。二楼有 65 个较高的大柜（高 86 × 宽 44 × 深 65 厘米，¥800），优先放 3 个 28 寸箱，按含轮尺寸试放。柜满再看朝市盖饭横丁的 11 个大柜（93 × 44 × 60 厘米，¥500）。若仍放不下，两人轮流看箱。</li>
-              <li><strong>10:45 函馆 → 14:41 札幌</strong> · 特急北斗 9 号 <span class="status confirmed">六人指定席已订</span>（3 小时 56 分，无需换车）。</li>
-              <li><strong>7 号车厢：</strong>4A、4B、4C、5B、6B、7A。</li>
+
+
               <li data-audience="guide">六位成人共 ¥58,620（每人 ¥9,770），含全程基本乘车券及指定席特急券。</li>
               <li><strong>14:41 抵达札幌站</strong>，前往酒店，15:00 起办理入住；下午休息，之后按体力和天气安排活动及晚餐。</li>
             </ul>
+              <details class="ask"><summary>备选 · 带箱退房，先到站寄存</summary><p>如无法落实回程取箱或雪大，07:30 退房，安排能装下六人和全部行李的车到站。乐乐和超分头存箱、取票，约 08:00–09:45 逛市场。二楼有 65 个较高的大柜（高 86 × 宽 44 × 深 65 厘米，¥800），优先放 3 个 28 寸箱，按含轮尺寸试放。柜满再看朝市盖饭横丁的 11 个大柜（93 × 44 × 60 厘米，¥500）。若仍放不下，两人轮流看箱。</p></details>
             <details class="ask">
               <summary>12/26 取箱用车 · 车型和日文询问</summary>
               <p>可询问<a href="https://www.smile-taxi.com/car-02.html">函馆 Smile Taxi 海狮大车（日文）</a>。车行标注最多 8 个箱子，具体尺寸、短途接送和装车协助以回复为准。尚未订车。</p>
@@ -530,8 +731,8 @@
 
       <section class="stage" id="day-27" aria-labelledby="title-27">
         <div class="stage-title">
-          <h2 id="title-27">12 月 27 日</h2><span class="weekday">2026 · 周日</span>
-          <span class="stage-label">六人同行 · 小樽慢游</span>
+          <h2 id="title-27">12月27日</h2><span class="weekday">周日</span>
+          <span class="stage-label">小樽一日</span>
         </div>
         <div class="shared-card illustrated-plan">
           <figure class="trip-art">
@@ -540,16 +741,18 @@
           </figure>
           <div class="family-day" data-audience="guest">
                                           <h3>小樽 · 海鲜、甜点和运河夜景</h3>
-                                          <p><span class="when">约 10:00</span>从札幌出发，坐 JR 快速列车直达，单程约 40 分钟。</p>
-                                          <p>逛音乐盒堂和堺町通，吃海鲜、尝甜点。</p>
-                                          <p><span class="when">16:00</span>中央桥集合，一起坐船看运河夜景。晚上一起吃蟹宴。</p>
-                                          <p class="stay">今晚仍住札幌站北口的 Comfort 酒店</p>
+                                          <p><span class="when">约 10:00</span>早餐后从札幌站坐 JR 快速列车去小樽，单程约 40 分钟。</p>
+                                          <p>逛音乐盒堂和堺町通，吃海鲜，去 LeTAO 尝芝士蛋糕。</p>
+                                          <p><span class="when">16:00</span>中央桥码头集合，16:30 坐船看运河夜景。晚上一起吃蟹宴。</p>
+                                          <p class="stay"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5v15m0-4h20v4m0-4v-4a3 3 0 0 0-3-3h-7v7M2 13h10"/><circle cx="7" cy="9" r="2"/></svg>续住札幌站北口 · Comfort Hotel ERA</p>
                                         </div>
                                         <div data-audience="guide">
             <h3>小樽慢游 <span class="status confirmed">16:30 运河游船已订</span></h3>
             <ul class="plan-list">
               <li><strong>约 10:00 从札幌出发</strong>　酒店未订早餐，可在车站附近简单吃点。JR 直达，快速列车单程约 35–41 分钟，普通列车约 45–55 分钟。到小樽站后打车到音乐盒堂，从堺町通往运河一路慢逛。中午吃海鲜，下午逛北一硝子、吃 LeTAO，留时间坐下喝咖啡。</li>
-              <li data-audience="guide"><a href="https://www.jrhokkaido.co.jp/global/cn/ticket/regular/index.html">JR 北海道中文票价表</a>　快速列车自由席单程每人 ¥800，可当日买票或每人刷自己的交通卡。要六人都有指定座位，可提前订 4 号车 u 座，含车票共每人单程 ¥1,800。去程参考 10:00–10:41，回程参考 18:00–18:35，均为示例。出发前查<a href="https://www3.jrhokkaido.co.jp/webunkou/index_sc.html">列车运行情况</a>。</li>
+              <li data-audience="guide"><details class="ask guide-refs"><summary>小樽往返 · JR 车次和票价</summary>
+              <p><a href="https://www.jrhokkaido.co.jp/global/cn/ticket/regular/index.html">JR 北海道中文票价表</a>　快速列车自由席单程每人 ¥800，可当日买票或每人刷自己的交通卡。要六人都有指定座位，可提前订 4 号车 u 座，含车票共每人单程 ¥1,800。去程参考 10:00–10:41，回程参考 18:00–18:35，均为示例。出发前查<a href="https://www3.jrhokkaido.co.jp/webunkou/index_sc.html">列车运行情况</a>。</p>
+              </details></li>
               <li><strong>15:30 左右</strong>　到运河附近，顺路逛蜡烛市集。先上洗手间，往中央桥码头走。</li>
               <li><strong>16:00–16:10 中央桥集合</strong>　16:15 开始登船准备。网上预付的电子票请打开原票，截图无效。现场付款须提前到窗口办手续。</li>
               <li><strong>16:30–约 17:10 · 小樽运河夜游</strong>　下船后如果晚餐时间和天气允许，再去 Otaru Port Square 看蜡烛节最后一晚。赶时间就直接去车站。</li>
@@ -565,8 +768,8 @@
 
       <section class="stage" id="day-28" aria-labelledby="title-28">
         <div class="stage-title">
-          <h2 id="title-28">12 月 28 日</h2><span class="weekday">2026 · 周一</span>
-          <span class="stage-label">六人同行 · 定山溪温泉</span>
+          <h2 id="title-28">12月28日</h2><span class="weekday">周一</span>
+          <span class="stage-label">温泉之夜</span>
         </div>
         <div id="bus-north" class="shared-card illustrated-plan">
           <figure class="trip-art">
@@ -575,10 +778,10 @@
           </figure>
           <div class="family-day" data-audience="guest">
             <h3>定山溪 · 看雪泡温泉</h3>
-            <p><span class="when">10:00 前</span>退房，上午在札幌站附近休息、吃午饭。</p>
-            <p><span class="when">12:40</span>在札幌站北口团体巴士乘车处集合，一起去温泉酒店。</p>
-            <p>下午在房间泡温泉、看雪，晚餐在酒店吃。</p>
-            <p class="stay">今晚住奥定山溪温泉佳松御苑</p>
+            <p><span class="when">10:00 前</span>退房，在札幌站附近吃早午餐。</p>
+            <p><span class="when">12:40</span>札幌站北口团体巴士乘车处集合。13:00 发车，车程约 75 分钟。</p>
+            <p>第二站下车。下午在房间里泡温泉、看雪，晚餐在酒店吃。</p>
+            <p class="stay"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5v15m0-4h20v4m0-4v-4a3 3 0 0 0-3-3h-7v7M2 13h10"/><circle cx="7" cy="9" r="2"/></svg>今晚住奥定山溪温泉佳松御苑</p>
           </div>
           <div data-audience="guide">
             <h3>奥定山溪温泉 佳松御苑 <span class="status confirmed">住宿已订</span></h3>
@@ -599,8 +802,8 @@
 
       <section class="stage" id="day-29" aria-labelledby="title-29">
         <div class="stage-title">
-          <h2 id="title-29">12 月 29 日</h2><span class="weekday">2026 · 周二</span>
-          <span class="stage-label">六人同行 · 回东京</span>
+          <h2 id="title-29">12月29日</h2><span class="weekday">周二</span>
+          <span class="stage-label">飞回东京</span>
         </div>
         <div class="shared-card">
           <div class="illustrated-plan">
@@ -610,9 +813,17 @@
             </figure>
             <div class="family-day" data-audience="guest">
               <h3>北海道 → 东京</h3>
-              <p><span class="when">10:30</span>从温泉酒店出发，到新千岁机场吃午饭、逛逛。</p>
-              <p><span class="when">17:30–19:10</span>飞往东京羽田，落地后有车接大家回民宿。</p>
-              <p class="stay">今晚住东京中野民宿</p>
+              <p><span class="when">10:30</span>从佳松御苑出发，到新千岁机场吃午饭、买伴手礼。晚饭可以在登机前吃。</p>
+              <div class="ticket">
+                <div class="ticket-head"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg>全日空 · NH074<span>座位见登机牌</span></div>
+                <div class="leg">
+                  <div><span class="clock">17:30</span><span class="airport">新千岁 · CTS<br>国内线航站楼</span></div>
+                  <span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg></span>
+                  <div><span class="clock">19:10</span><span class="airport">羽田 · HND</span></div>
+                </div>
+              </div>
+              <p>落地后一起坐接机车回民宿。</p>
+              <p class="stay"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5v15m0-4h20v4m0-4v-4a3 3 0 0 0-3-3h-7v7M2 13h10"/><circle cx="7" cy="9" r="2"/></svg>今晚住东京中野民宿</p>
             </div>
             <div data-audience="guide">
           <h3>早餐后休息，包车去机场 <span class="status confirmed">送机已订</span></h3>
@@ -620,29 +831,34 @@
           <p>平台预计车程 <strong>82 分钟／69 公里</strong>，按此估算约 11:52 到达；实际到达时间受冬季路况影响，并非保证时间。抵达后先到国内线 <strong>2 楼 ANA 办理行李托运</strong>，再轻装吃午餐、休息和购物，不必托运后立即过安检。</p>
           <p><strong>约 12:30 午餐</strong>　首选国内线 3 楼 <a href="https://www.hokkaido-airports.com/zh-CHS/new-chitose/spend/shop/214/">lavi 汤咖喱</a>，想吃清淡些可点鸡肉蔬菜、选低辣。排队太久就改吃拉面或便当。</p>
           <p><strong>下午购物、休息</strong>　晚餐可以提前在机场吃，也可以买普通便当、饭团带上飞机。ANA 国内线经济舱提供饮料，不安排免费正餐。</p>
+          <details class="ask guide-refs"><summary>休息室备选 · PP 卡使用说明</summary>
           <p data-audience="guide"><strong>PP 备选 · 14:30–15:30</strong>　跟着国际线指示走到安检前 4 楼 Portom 酒店内的 <a href="https://www.hokkaido-airports.com/zh-CHS/new-chitose/spend/shop/304/">天空图书馆咖啡厅（Cafe Sky Library）</a>。国内线旅客可凭当日登机牌和适用 PP 使用。每卡最多带两位同行者，六人需至少两位持卡人，费用看各卡的<a href="https://www.prioritypass.com/zh-CN/lounges/japan/sapporo-new-chitose/cts3-cafe-sky-library">中文 PP 权益说明</a>。若排队或不想走远就留在国内线，买便当避开自热款。</p>
+          </details>
           <p><strong>建议 16:15 左右开始安检</strong>，随后前往登机口，搭乘 17:30 的 NH074；这是六人同行的预留时间，并非航空公司截止时间。药物、充电宝和当天要用的物品请留在随身包内。</p>
             </div>
           </div>
           <div data-audience="guide">
+            <details class="ask guide-refs"><summary>送机订单、提前托运和安检</summary>
             <p><strong>北海漫游 · 9 座中巴</strong>　六人及行李装载已核对。</p>
             <p><strong>订单费用</strong>　在线支付人民币 1,550 元，高速费和冬季附加费按订单明细执行。</p>
             <p><strong>司机信息：</strong>平台提示 12/29 08:30 前更新并短信通知（日本时间）；当天留意消息并确认酒店上车点。</p>
             <p><strong>取消与等候：</strong>12/28 10:30 前可免费取消（日本时间）；免费等待 30 分钟，请仍按预约时间准时出发。</p>
             <p><strong>提前托运</strong>　先完成值机。按 <a href="https://ana-support.my.site.com/jajp/s/article/answers3912ja">ANA 说明（日文）</a>，原则上乘机当天柜台营业后即可托运，特殊调整以现场为准。去<a href="https://www.hokkaido-airports.com/zh-CHS/new-chitose/airport/dmstc/departure/">新千岁国内线出发大厅</a>二楼，符合条件的箱子可使用 <a href="https://www.ana.co.jp/zh/cn/guide/boarding-procedures/baggage/domestic/baggagedrop/">自助行李托运设备</a>。超尺寸、超额等情况请到人工柜台办理。<a href="https://www.ana.co.jp/zh/cn/guide/boarding-procedures/baggage/domestic/checked-in/">查看托运行李规定</a>。</p>
             <p>ANA 提示新千岁安检区域施工，可能排队；当天留意排队情况，必要时提前结束购物。</p>
+            </details>
           </div>
         </div>
         <article data-audience="guide" class="shared-card shared-flight">
           <div class="shared-label">全部六人 <span class="status confirmed">机票已订</span></div>
-          <h3>札幌新千岁 → 东京羽田</h3>
-          <div class="flight">全日空 ANA · NH074 · 日本当地时间</div>
-          <div class="duration">飞行时长 1 小时 40 分</div>
-          <div class="leg">
-            <div><span class="clock">17:30</span><span class="airport">新千岁 CTS · 国内线航站楼 D</span></div>
-            <span class="arrow">→</span>
-            <div><span class="clock">19:10</span><span class="airport">羽田 HND</span></div>
-          </div>
+          <h3>札幌新千岁 → 东京羽田 · 1 小时 40 分</h3>
+          <div class="ticket">
+                <div class="ticket-head"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg>全日空 · NH074<span>座位见登机牌</span></div>
+                <div class="leg">
+                  <div><span class="clock">17:30</span><span class="airport">新千岁 · CTS<br>国内线航站楼</span></div>
+                  <span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg></span>
+                  <div><span class="clock">19:10</span><span class="airport">羽田 · HND</span></div>
+                </div>
+              </div>
           <p><strong>19:10 抵达羽田</strong> <span class="status confirmed">接机已订</span>　领取行李后到约定地点会合，六人乘 10 座车前往东京民宿。到达航站楼以当天航班信息为准。</p>
           <p class="stay"><strong>东京住宿</strong>　中野区民宿，12/29 入住、1/1 退房，共 3 晚。门牌和入住方式见家庭群或订单。</p>
           <p><strong>到家后顺手采购</strong>　派两人去<a href="https://www.maruetsu.co.jp/store/9471/">新井药师前超市 Maruetsu（日文）</a>买早餐、干荞麦面、面汁、饮料和零食，顺便看 12/31 闭店公告。其他人先入住休息。</p>
@@ -653,8 +869,8 @@
 
       <section class="stage" id="day-30" aria-labelledby="title-30">
         <div class="stage-title">
-          <h2 id="title-30">12 月 30 日</h2><span class="weekday">2026 · 周三</span>
-          <span class="stage-label">六人共同安排 · 东京</span>
+          <h2 id="title-30">12月30日</h2><span class="weekday">周三</span>
+          <span class="stage-label">东京漫步</span>
         </div>
         <div class="shared-card illustrated-plan">
           <figure class="trip-art">
@@ -664,9 +880,9 @@
           <div class="family-day" data-audience="guest">
             <h3>东京 · 涩谷、浅草寺和银座</h3>
             <p><span class="when">上午</span>从民宿坐车去涩谷，看忠犬八公和十字路口。</p>
-            <p><span class="when">12:00</span>在惠比寿分两组吃寿司和鳗鱼饭。鳗鱼组饭后可在同层看东京塔。</p>
-            <p>下午逛浅草寺和银座，晚上一起吃烧肉。</p>
-            <p class="stay">今晚继续住中野民宿</p>
+            <p><span class="when">12:00</span>惠比寿分两组午餐，各 3 人。寿司组去鮨くりや川，鳗鱼组去四代目菊川，餐后可在 38 楼看东京塔。</p>
+            <p>下午从浅草寺逛到雷门，再去银座。<span class="when">20:00</span>一起吃烧肉。</p>
+            <p class="stay"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5v15m0-4h20v4m0-4v-4a3 3 0 0 0-3-3h-7v7M2 13h10"/><circle cx="7" cy="9" r="2"/></svg>今晚继续住中野民宿</p>
           </div>
           <div data-audience="guide">
             <h3>涩谷 · 惠比寿午餐 · 浅草寺 · 银座 <span class="status confirmed">包车已订</span></h3>
@@ -696,8 +912,8 @@
 
       <section class="stage" id="day-31" aria-labelledby="title-31">
         <div class="stage-title">
-          <h2 id="title-31">12 月 31 日</h2><span class="weekday">2026 · 周四</span>
-          <span class="stage-label">六人共同安排 · 东京跨年</span>
+          <h2 id="title-31">12月31日</h2><span class="weekday">周四</span>
+          <span class="stage-label">富士山跨年</span>
         </div>
         <div class="shared-card illustrated-plan">
           <figure class="trip-art">
@@ -707,8 +923,8 @@
           <div class="family-day" data-audience="guest">
             <h3>富士山与御殿场奥莱</h3>
             <p><span class="when">上午</span>坐车去山中湖看富士山，天气好就到湖边拍全家福。</p>
-            <p>下午逛御殿场奥莱，晚上回民宿一起跨年。</p>
-            <p class="stay">今晚继续住中野民宿</p>
+            <p>午饭后逛御殿场奥莱，傍晚回中野，在民宿一起跨年。</p>
+            <p class="stay"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5v15m0-4h20v4m0-4v-4a3 3 0 0 0-3-3h-7v7M2 13h10"/><circle cx="7" cy="9" r="2"/></svg>今晚继续住中野民宿</p>
           </div>
           <div data-audience="guide">
             <h3>富士山＋御殿场奥特莱斯 <span class="status confirmed">包车已订</span></h3>
@@ -726,8 +942,8 @@
 
       <section class="stage" id="day-01" aria-labelledby="title-01">
         <div class="stage-title">
-          <h2 id="title-01">1 月 1 日</h2><span class="weekday">2027 · 周五</span>
-          <span class="stage-label">成田 T1 返程 · 三组各自回家</span>
+          <h2 id="title-01">1月1日</h2><span class="weekday">周五</span>
+          <span class="stage-label">元旦返程</span>
         </div>
         <div data-audience="guest" class="meeting" style="margin:0 0 12px"><strong>09:00 从民宿出发</strong>，一起坐车去成田机场 T1。</div>
         <div data-audience="guide" class="meeting" style="margin: 0 0 12px"><strong>09:00 民宿出发（日本时间）</strong> <span class="status confirmed">送机已订</span>　六人乘 10 座车统一前往<strong>成田 NRT · T1，不是羽田 HND</strong>。最早航班 MF816 于 14:55 起飞。出发前完成退房、带齐全部行李，不另安排上午游览。</div>
@@ -738,9 +954,9 @@
             <div class="flight">ZIPAIR · ZG030</div>
             <div class="duration">飞行时长 9 小时 20 分</div>
             <div class="leg">
-              <div><span class="clock">16:00</span><span class="airport">成田 NRT · T1</span><span class="date">01/01 · 日本时间</span></div>
-              <span class="arrow">→</span>
-              <div><span class="clock">08:20</span><span class="airport">圣何塞 SJC · B 航站楼</span><span class="date">01/01 · 美国时间</span></div>
+              <div><span class="clock">16:00</span><span class="airport">成田 NRT · T1</span><span class="date">1/1 · 日本</span></div>
+              <span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg></span>
+              <div><span class="clock">08:20</span><span class="airport">圣何塞 SJC · B</span><span class="date">1/1 · 美国</span></div>
             </div>
             <p class="note"><strong>抵达仍是元旦早上</strong>，因跨越日期变更线。</p>
           </article>
@@ -751,7 +967,7 @@
             <div class="duration">飞行时长 6 小时 10 分</div>
             <div class="leg">
               <div><span class="clock">16:40</span><span class="airport">成田 NRT · T1</span><span class="date">日本时间</span></div>
-              <span class="arrow">→</span>
+              <span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg></span>
               <div><span class="clock">21:50</span><span class="airport">天府 TFU · T1</span><span class="date">中国时间 · 当日</span></div>
             </div>
             <p data-audience="guide" class="note">票面托运行李：<strong>每人 2 件（2PC）</strong>。<br>单件重量限制请另向航司确认。</p>
@@ -770,7 +986,7 @@
             <div class="duration">飞行时长 4 小时 30 分</div>
             <div class="leg">
               <div><span class="clock">14:55</span><span class="airport">成田 NRT · T1</span><span class="date">日本时间</span></div>
-              <span class="arrow">→</span>
+              <span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg></span>
               <div><span class="clock">18:25</span><span class="airport">高崎 XMN · T3</span><span class="date">中国时间</span></div>
             </div>
             <p data-audience="guest" class="note">厦门住一晚，次日飞太原。行李按行程单直挂。</p>
@@ -781,8 +997,8 @@
 
       <section class="stage" id="day-02" aria-labelledby="title-02">
         <div class="stage-title">
-          <h2 id="title-02">1 月 2 日</h2><span class="weekday">2027 · 周六</span>
-          <span class="stage-label">最后一程 · 乐妈、小姨回到太原</span>
+          <h2 id="title-02">1月2日</h2><span class="weekday">周六</span>
+          <span class="stage-label">回到家</span>
         </div>
         <div class="cards">
           <article class="card us">
@@ -794,7 +1010,7 @@
           <article class="card cd">
             <div class="owner">超爸妈</div>
             <h3 class="route">成都酒店退房</h3>
-            <p data-audience="guest" class="note">早餐后退房，回家。</p>
+            <p data-audience="guest" class="note">酒店含双人早餐，12:00 前退房。</p>
             <p data-audience="guide" class="note"><strong>1/2 退房：</strong>天府空港云享酒店（天府机场店）。<br>前一晚 1/1 21:50 抵达成都；本日无后续航班。</p>
           </article>
           <article class="card ty">
@@ -804,7 +1020,7 @@
             <div class="duration">飞行时长 2 小时 55 分</div>
             <div class="leg">
               <div><span class="clock">16:00</span><span class="airport">高崎 XMN · T3</span></div>
-              <span class="arrow">→</span>
+              <span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg></span>
               <div><span class="clock">18:55</span><span class="airport">武宿 TYN · T2</span></div>
             </div>
           </article>
@@ -853,20 +1069,40 @@
         </details>
       </section>
     </div>
+    <footer><span>更新于 <time datetime="2026-12-12">2026.12.12</time></span><a href="#top">回到顶部</a><button class="refresh" id="refresh-page" type="button" hidden>刷新最新行程</button></footer>
   </main>
   <script>
     const main = document.querySelector('main');
     const groupFilter = document.getElementById('group-filter');
-    const groupButtons = Array.from(document.querySelectorAll('[data-select-group]'));
+    const family = document.getElementById('family');
     const groupDescription = document.getElementById('filter-description');
     const groupNames = { all: '全部家人', us: '丁超乐乐组', cd: '超爸妈', ty: '乐妈、小姨' };
     const viewSwitch = document.getElementById('view-switch');
     const viewButtons = Array.from(document.querySelectorAll('[data-select-view]'));
     const viewDescription = document.getElementById('view-description');
 
+    // Use the daily tickets as the single source for the compact transport index.
+    const transit = document.getElementById('transit');
+    const transitToggle = document.getElementById('transit-toggle');
+    for (const day of ['25','26','29']) {
+      const section = document.getElementById('day-' + day);
+      const entry = document.createElement('a');
+      entry.href = '#' + section.id;
+      const title = document.createElement('strong');
+      title.textContent = section.querySelector('h2').textContent + ' · ' +
+                          section.querySelector('.stage-label').textContent;
+      entry.append(title, section.querySelector('.family-day .ticket').cloneNode(true));
+      transit.append(entry);
+    }
+    transitToggle.hidden = false;
+    transitToggle.addEventListener('click', () => {
+      transit.hidden = !transit.hidden;
+      transitToggle.setAttribute('aria-expanded', String(!transit.hidden));
+    });
+
     function selectView(view, updateUrl) {
       const selected = view === 'guide' ? 'guide' : 'guest';
-      const sections = updateUrl ? Array.from(main.querySelectorAll('section[id]')) : [];
+      const sections = updateUrl && window.scrollY > 0 ? Array.from(main.querySelectorAll('section[id]')) : [];
       const section = sections.find(el => {
         const bounds = el.getBoundingClientRect();
         return bounds.top < innerHeight / 2 && bounds.bottom > innerHeight / 2;
@@ -877,8 +1113,8 @@
         button.setAttribute('aria-pressed', String(button.dataset.selectView === selected));
       });
       viewDescription.textContent = selected === 'guide'
-        ? '导游版 · 行程、预订待办、候选方案与安排细节。'
-        : '游客版 · 大家一起走，行程由乐乐和超安排。';
+        ? '导游版，显示行程、预订和待办。'
+        : '游客版，显示家人行程。';
       if (updateUrl) {
         const url = new URL(window.location.href);
         if (selected === 'guest') url.searchParams.delete('view');
@@ -900,11 +1136,18 @@
 
     function selectGroup(group, updateUrl) {
       const selected = Object.prototype.hasOwnProperty.call(groupNames, group) ? group : 'all';
+      const anchor = updateUrl && window.scrollY > 0 && groupFilter.getBoundingClientRect().top <= 1
+        ? Array.from(main.querySelectorAll('.stage')).find(el => el.getBoundingClientRect().bottom > groupFilter.offsetHeight + 8)
+        : null;
+      const before = anchor?.getBoundingClientRect().top;
       main.dataset.group = selected;
-      groupButtons.forEach(button => {
-        button.setAttribute('aria-pressed', String(button.dataset.selectGroup === selected));
-      });
-      groupDescription.textContent = `显示${groupNames[selected]}行程；公共行程和通知始终保留。`;
+      if (anchor) {
+        const after = anchor.getBoundingClientRect();
+        const shift = Math.max(before, groupFilter.offsetHeight + 48 - after.height);
+        window.scrollBy(0, after.top - shift);
+      }
+      family.value = selected;
+      groupDescription.textContent = '正在查看' + groupNames[selected] + '的行程。';
       if (updateUrl) {
         const url = new URL(window.location.href);
         if (selected === 'all') url.searchParams.delete('group');
@@ -923,8 +1166,8 @@
     
         // Keep the local calendar in Japan and preserve the selected family and view.
         const dayNames = {
-          '23':'各地出发', '24':'成田会合', '25':'函馆圣诞', '26':'函馆到札幌',
-          '27':'小樽游船', '28':'温泉接驳', '29':'新千岁到东京', '30':'东京市区',
+          '23':'各地出发', '24':'成田会合', '25':'飞函馆 · JL0585', '26':'北斗 9 号座位',
+          '27':'小樽游船', '28':'温泉接驳', '29':'飞东京 · NH074', '30':'东京市区',
           '31':'富士山跨年', '01':'成田返程', '02':'回到家'
         };
         const jump = document.getElementById('jump');
@@ -933,10 +1176,12 @@
           timeZone:'Asia/Tokyo', year:'numeric', month:'2-digit', day:'2-digit'
         }).format(new Date());
         const calendar = new Map();
+    const todayOption = new Option('今天的行程', 'today');
+    jump.add(todayOption, 1);
         document.querySelectorAll('.stage[aria-labelledby]').forEach(section => {
           const title = section.getAttribute('aria-labelledby');
           const day = title.slice(-2);
-          if (!Object.hasOwn(dayNames, day)) return;
+          if (!Object.prototype.hasOwnProperty.call(dayNames, day)) return;
           const month = Number(day) < 10 ? 1 : 12;
           const date = (month === 1 ? '2027-01-' : '2026-12-') + day;
           const target = section.id;
@@ -944,7 +1189,8 @@
           jump.add(new Option(month + '/' + Number(day) + ' · ' + dayNames[day],target));
         });
         function goToDay(id) {
-          if (!id) return;
+          if (id === 'today') id = calendar.get(currentDate());
+      if (!id) return;
           const url = new URL(location.href);
           url.hash = id;
           history.replaceState(null, '', url);
@@ -956,6 +1202,10 @@
         function refreshDay() {
           const date = currentDate();
           today.hidden = !calendar.has(date);
+          const todayId = calendar.get(date);
+          todayOption.hidden = !todayId;
+          todayOption.disabled = !todayId;
+          jump.options[0].text = '日期跳转';
           for (const option of jump.options) {
             if (!option.value) continue;
             option.label = (option.value === calendar.get(date) ? '今天 · ' : '') + option.text;
@@ -996,13 +1246,39 @@
         const adjustBar = () => main.style.setProperty('--navHeight', (groupFilter.offsetHeight + 12) + 'px');
         adjustBar();
         if (typeof ResizeObserver !== 'undefined') new ResizeObserver(adjustBar).observe(groupFilter);
+
+    // Keep the same day visible when rotating the phone or changing screen width.
+    const days = Array.from(main.querySelectorAll('.stage'));
+    let layoutWidth = window.innerWidth;
+    let readingDay = null;
+    function rememberDay() {
+      if (window.innerWidth !== layoutWidth) return;
+      const top = groupFilter.offsetHeight + 16;
+      readingDay = days.find(day => {
+        const rect = day.getBoundingClientRect();
+        return rect.top <= top && rect.bottom > top;
+      });
+    }
+    window.addEventListener('scroll', rememberDay, {passive:true});
+    window.addEventListener('resize', () => {
+      if (Math.abs(window.innerWidth - layoutWidth) < 40) return;
+      layoutWidth = window.innerWidth;
+      const day = readingDay;
+      if (!day || !day.getClientRects().length) return;
+      requestAnimationFrame(() => {
+        adjustBar();
+        const rect = day.getBoundingClientRect();
+        if (rect.bottom <= groupFilter.offsetHeight || rect.top > groupFilter.offsetHeight + 32) {
+          day.scrollIntoView({block:'start'});
+        }
+        rememberDay();
+      });
+    });
         // A shared deep link always takes priority over the daily shortcut.
         if (!location.hash && calendar.has(currentDate()) && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
           requestAnimationFrame(() => document.getElementById(calendar.get(currentDate())).scrollIntoView());
         }
-    groupButtons.forEach(button => {
-      button.addEventListener('click', () => selectGroup(button.dataset.selectGroup, true));
-    });
+    family.addEventListener('change', () => selectGroup(family.value, true));
     window.addEventListener('popstate', restoreView);
 
     const refreshButton = document.getElementById('refresh-page');
