@@ -121,7 +121,7 @@
     .family-day .when {font-weight:700;color:var(--green);white-space:nowrap;margin-right:.5em}
     .family-day .stay {margin-top:14px;font-size:15px;display:flex;align-items:baseline}
     .family-day .stay .ico {align-self:flex-start;margin-top:2px;margin-right:8px}
-    main[data-view=guest] figcaption,main[data-view=guest] .card .duration {display:none}
+    main[data-view=guest] figcaption {display:none}
     .ticket {margin:13px 0;padding:12px 15px;background:#eef6f4;border-radius:12px}
     .ticket-head,.seat-row {display:flex;align-items:center;flex-wrap:wrap;gap:4px 0;font-size:15px;font-weight:600;color:#195c54}
     .ticket-head span {margin-left:auto;font-weight:500;font-size:14px;color:#4e6c68}
@@ -366,6 +366,121 @@
     }
     @media(min-width:351px) {.time-mobile {display:none}}
     @media print {.passbook {display:none!important}}
+    /* Two palettes, one navigation bar. */
+    main {--bar:#fff;--wash:#e7f3ee;--picker:#f3f7f6;--active:#175d56;--track:#70afa4;--pill:#e6f1ee;--shade:#285b51;--meta:#325e57}
+    main[data-view=guide] {
+      --paper:#f2f4fa;--ink:#243660;--body:#303d5b;--muted:#596681;
+      --green:#384f94;--line:#dbe1f0;--bar:#fafbff;--picker:#f0f2fb;--active:#394f93;
+      --track:#8c9fe5;--wash:#e7edfb;--pill:#e9effc;--shade:#354987;--meta:#455783;
+    }
+    body.guide-mode {background:#e2e7f2}
+    main[data-view=guide] header {background:linear-gradient(165deg,#eaeefa,#c3d6f1)}
+    main[data-view=guide] header::before {background:linear-gradient(90deg,#e7edfa 0%,#e7edfa 34%,#e7edfa00 61%)}
+    main[data-view=guide] .scenery {filter:hue-rotate(36deg) saturate(.82)}
+    main[data-view=guide] .eyebrow,main[data-view=guide] .subtitle {color:var(--shade)}
+    main[data-view=guide] .trip-art {filter:saturate(.85)}
+    main[data-view=guide] .ticket,main[data-view=guide] .meeting,main[data-view=guide] .last-note {background:var(--wash)}
+    main[data-view=guide] .meeting strong,main[data-view=guide] .ticket-head,main[data-view=guide] .ticket .airport,
+    main[data-view=guide] .seat-row,main[data-view=guide] .plan-list li::marker,main[data-view=guide] .ticket .arrow {color:var(--shade)}
+    main[data-view=guide] .ticket-head span {color:var(--meta)}
+    main[data-view=guide] .seat-row,main[data-view=guide] .seat-row .rows b+b,main[data-view=guide] .passbook>a,
+    main[data-view=guide] .stay,main[data-view=guide] .note,main[data-view=guide] .routes a {border-color:#ccd6ed}
+    main[data-view=guide] .stage-title::after {background:#ccd6ed}
+    main[data-view=guide] .routes a,main[data-view=guide] .ask {background:#edf1fb}
+    main[data-view=guide] .routes a:hover {background:#e4eafb}
+    main[data-view=guide] .guide-refs .ask {background:white}
+    main[data-view=guide] .ask summary {color:var(--shade)}
+    main[data-view=guide] .todo-list input {accent-color:var(--active)}
+    .group-filter {background:var(--bar);overflow-anchor:none}
+    .group-filter .pick,.group-filter a:not(.sos),.group-filter>button {color:var(--shade);border-color:var(--line);background:var(--picker)}
+    .group-filter .pick svg {color:inherit}
+    .group-filter .view-switch {flex:none;position:relative;display:flex;background:var(--pill);border-radius:12px;padding:3px;box-shadow:none}
+    .group-filter .view-switch::before {
+      content:"";position:absolute;left:3px;top:3px;bottom:3px;width:calc(50% - 3px);
+      border-radius:10px;background:var(--active);box-shadow:0 2px 5px #16284922;pointer-events:none
+    }
+    main[data-view=guide] .view-switch::before {transform:translateX(100%)}
+    .group-filter .view-switch button {position:relative;color:var(--shade);background:none;border:0;box-shadow:none;min-width:62px;font-size:15px;padding:0 15px}
+    .group-filter .view-switch button[aria-pressed=true] {color:white}
+    .group-filter .view-switch button[aria-pressed=false]:hover {background:#ffffff50}
+    .group-filter::after {content:"";height:3px;position:absolute;bottom:-1px;left:0;width:100%;transform-origin:left;transform:scaleX(var(--read,0));background:var(--track);pointer-events:none}
+    .short-choice {display:none}
+    section[id],#meet-nrt,#bus-north {scroll-margin-top:var(--navHeight,85px)}
+    .duration {color:var(--meta);font-weight:550}
+    .duration::before {content:"";display:inline-block;width:13px;height:13px;vertical-align:-1px;margin-right:5px;border:1.5px solid currentColor;border-radius:50%;background:linear-gradient(currentColor,currentColor) 49% 24% / 1px 4px no-repeat,linear-gradient(35deg,transparent 35%,currentColor 35% 64%,transparent 64%) 76% 72% / 4px 3px no-repeat}
+    .transfer {font-size:15px;font-weight:650;color:var(--accent);display:block;margin-bottom:4px}
+    .seat-note {color:var(--meta);font-size:14px;padding-top:9px;border-top:1px dashed #b6d1c9;margin-top:10px}
+    .ask p[lang=ja] {font-size:19px;line-height:1.62}
+    .ask p[lang=en] {font-size:16px;line-height:1.55;color:var(--body);padding:12px 0 2px;border-top:1px solid #c6d5df;margin:12px 0 0;overflow-wrap:break-word}
+    .ask p[lang]::before {display:block;letter-spacing:.1em;color:var(--meta);font:700 12px/1.5 sans-serif;margin:0 0 4px}
+    .ask p[lang=ja]::before {content:"日本語"}
+    .ask p[lang=en]::before {content:"ENGLISH"}
+    .en-name {font-size:.93em;font-weight:500;color:var(--muted)}
+    .offline-status {z-index:2}
+    .offline-status summary {display:flex;align-items:center;min-height:44px;list-style:none;color:var(--shade);background:#fffffff0;box-shadow:0 2px 10px #1642440b;border-radius:15px;padding:0 13px;font-size:14px;font-weight:600}
+    .offline-status summary::-webkit-details-marker {display:none}
+    .offline-status svg {margin-right:7px}
+    .offline-status:not([data-ready=true]) .ok {display:none}
+    .offline-status p {position:absolute;right:var(--gutter);top:74px;max-width:min(300px,calc(100% - 2 * var(--gutter)));padding:14px 16px;background:#fff;border-radius:14px;box-shadow:0 5px 18px #1a253129;font-size:14px;line-height:1.6;color:var(--body)}
+    .mast {min-height:50px}
+    @media(max-width:900px) {
+      .group-filter .view-switch button {padding:0 10px}
+      .household,.calendar {width:auto;flex:1;max-width:182px}
+      .group-filter .ico:not(.pick .ico) {margin-right:4px}
+      .group-filter>a {padding:0 9px}
+    }
+    @media(max-width:790px) {
+      .group-filter {padding:7px 12px}
+      .group-filter>*+*:not(.sr) {margin-left:6px}
+      .group-filter .view-switch button {padding:0 8px}
+      .group-filter #today,.group-filter a .ico {display:none}
+      .group-filter .pick select {padding-left:8px;padding-right:22px}
+      .group-filter .pick svg:first-child {display:none}
+      .group-filter .pick svg:last-child {right:5px}
+      .group-filter .calendar {margin-right:auto}
+      .offline-status p {top:65px}
+    }
+    @media(max-width:570px) {
+      .group-filter {padding:6px 9px}
+      .group-filter>*+*:not(.sr) {margin-left:4px}
+      .group-filter .view-switch {padding:2px;border-radius:11px}
+      .group-filter .view-switch::before {left:2px;top:2px;bottom:2px;width:calc(50% - 2px);border-radius:9px}
+      .group-filter .view-switch button {min-width:52px;padding:0 6px;font-size:14px}
+      .group-filter>a {font-size:14px;min-width:44px;padding:0 6px}
+      .group-filter .pick select {position:absolute;top:0;left:0;opacity:0;width:100%;height:100%;z-index:1}
+      .pick:focus-within {outline:2px solid var(--active);outline-offset:1px}
+      .group-filter .pick svg:last-child {right:4px;width:13px}
+      .short-choice {display:block;line-height:1.25;font-weight:600;font-size:14px;padding:0 12px 0 0;letter-spacing:-.25px}
+      .group-filter .view-switch button {letter-spacing:0}
+      .mast {min-height:46px}
+      .offline-status summary {font-size:13px;padding:0 11px}
+      .offline-status svg {width:17px;margin-right:5px}
+    }
+    @media(max-width:405px) {
+      .group-filter .view-switch button {min-width:44px;padding:0 7px}
+      .view-switch .suffix {display:none}
+      .group-filter .household {flex:1.15}
+      .group-filter {padding:6px 7px}
+      .group-filter .pick svg:last-child {right:3px;width:12px}
+    }
+    @media(max-width:350px) {
+      .group-filter a[data-audience=guide] {display:none}
+      .group-filter .short-choice {font-size:13px}
+      .offline-status summary {font-size:12px;padding:0 8px}
+    }
+    @media(prefers-reduced-motion:no-preference) {
+      main,.group-filter,.view-switch::before,.pick,.ticket,.meeting,body {transition:background-color .3s,color .22s,border-color .26s}
+      .group-filter .view-switch::before {transition:transform .26s cubic-bezier(.2,.75,.25,1),background-color .25s}
+      .stage.arrive>.stage-title,.stage.arrive>.shared-card,.stage.arrive>.cards,.stage.arrive>.meeting {animation:arrival .43s cubic-bezier(.2,.65,.28,1) both}
+      .stage.arrive>.cards,.stage.arrive>.shared-card {animation-delay:45ms}
+      .ask[open]>p,.passbook:not([hidden])>a {animation:arrival .29s ease-out both}
+      .passbook>a:nth-child(2) {animation-delay:45ms}
+      .passbook>a:nth-child(3) {animation-delay:90ms}
+      .stage.turn>.shared-card,.stage.turn>.cards,.stage.turn>.meeting {animation:turn .26s ease-out both}
+      @keyframes arrival {from {opacity:.62;transform:translateY(11px)} to {opacity:1;transform:none}}
+      @keyframes turn {from {opacity:.68;transform:translateY(5px)} to {opacity:1;transform:none}}
+    }
+    @media print {.offline-status,.group-filter {display:none!important}}
   </style>
 </head>
 <body>
@@ -441,10 +556,10 @@
       <svg class="scenery" preserveAspectRatio="xMaxYMax slice" viewBox="0 0 900 300" aria-hidden="true"><use href="#snowland"/></svg>
       <div class="mast">
         <div class="eyebrow"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.34 7l17.32 10M3.34 17l17.32-10M9 4l3 3 3-3m-6 16 3-3 3 3M4 10l4-1-1-4m10 14-1-4 4-1M7 19l1-4-4-1m16-4-4-1 1-4"/></svg> WINTER IN JAPAN</div>
-        <nav class="view-switch" id="view-switch" aria-label="选择行程版本" hidden>
-          <button type="button" data-select-view="guest" aria-pressed="true">游客版</button>
-          <button type="button" data-select-view="guide" aria-pressed="false">导游版</button>
-        </nav>
+        <details class="offline-status" id="offline-state" hidden>
+          <summary aria-label="离线浏览状态"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19a5.5 5.5 0 0 1-1.1-10.9A6.5 6.5 0 0 1 18.5 10a4.5 4.5 0 1 1 0 9H7Z"/><path class="ok" d="m9 13 2 2 4-4"/></svg><span id="offline-label" role="status">正在保存</span></summary>
+          <p id="offline-help"></p>
+        </details>
       </div>
       <div class="hero-copy">
         <h1>六人同行，日本跨年</h1>
@@ -453,7 +568,12 @@
       <span class="sr" id="view-description" role="status" aria-live="polite"></span>
     </header>
     <nav class="group-filter" id="group-filter" aria-label="行程快捷导航" hidden>
+        <div role="group" class="view-switch" id="view-switch" aria-label="选择行程版本" hidden>
+          <button type="button" data-select-view="guest" aria-pressed="true" aria-label="游客版">游客<span class="suffix">版</span></button>
+          <button type="button" data-select-view="guide" aria-pressed="false" aria-label="导游版">导游<span class="suffix">版</span></button>
+        </div>
       <div class="pick household"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0m0-15a3.5 3.5 0 0 1 0 6.7m2 2.5a6 6 0 0 1 4 5.8"/></svg>
+        <span class="short-choice" id="short-family" aria-hidden="true">全家</span>
         <select id="family" aria-label="选择家人">
           <option value="all">全部家人</option>
           <option value="us">丁超乐乐组</option>
@@ -463,10 +583,12 @@
       </div>
       <span class="sr" id="filter-description" role="status" aria-live="polite"></span>
       <div class="pick calendar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg>
+        <span class="short-choice" id="short-date" aria-hidden="true">日期</span>
         <select id="jump" aria-label="选择日期查看行程">
           <option value="">按日期跳转</option>
-          <option value="top">回到顶部 · 切换版本</option>
+          <option value="top">回到顶部</option>
           <option value="meet-nrt">成田集合点</option>
+          <option id="todo-option" value="shared-todos" hidden disabled>导游待办</option>
         </select><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </div>
       <button type="button" id="today" hidden>今天</button>
@@ -508,7 +630,7 @@
               <span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg></span>
               <div><span class="clock">14:25</span><span class="airport">长乐 FOC · T2</span></div>
             </div>
-            <p data-audience="guest" class="note">福州过夜，取行李，次日重新托运。</p>
+            <p data-audience="guest" class="note"><strong class="transfer">福州过夜中转 · 19 小时 05 分</strong>抵达后取行李，次日重新托运。</p>
             <p data-audience="guide" class="note"><strong>福州过夜中转 19 小时 05 分</strong><br>提供免费中转住宿。<br><span class="warn">行李不直挂：需提取并重新托运。</span></p>
           </article>
           <article class="card ty">
@@ -521,7 +643,7 @@
               <span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg></span>
               <div><span class="clock">14:25</span><span class="airport">高崎 XMN · T3</span></div>
             </div>
-            <p data-audience="guest" class="note">厦门住一晚，行李按行程单直挂。</p>
+            <p data-audience="guest" class="note"><strong class="transfer">厦门过夜中转 · 18 小时 55 分</strong>行李按行程单直挂。</p>
             <p data-audience="guide" class="note"><strong>厦门过夜中转 18 小时 55 分</strong><br>提供免费中转住宿。<br>行程单注明行李直挂。</p>
           </article>
         </div>
@@ -570,7 +692,8 @@
           <p data-audience="guide">入境 → 领行李 → 过海关 → 留在 1 楼到达大厅。跟着「北ウイング / North Wing」找咖啡店，不用上楼、下楼或走到室外。</p>
           <p data-audience="guide">先到的家人可以在附近公共座椅休息，把位置发到家庭群。想进店坐就先点单。14:30 是最后一班计划落地时间，大家慢慢来。</p>
           <div class="routes"><a href="https://www.narita-airport.jp/zh-sc/map/?poi=16856154">机场地图定位</a><a href="https://www.narita-airport.jp/zh-sc/shop/shop-search/t1nw01_t000fm/">看门店照片</a></div>
-          <details class="ask"><summary>找不到时，给工作人员看</summary><p lang="ja">第1ターミナル北ウイング1階の「caffe LAT.25°」で家族と待ち合わせています。お店はどちらですか？</p></details>
+          <details class="ask"><summary>找不到时，给工作人员看</summary><p lang="ja">第1ターミナル北ウイング1階の「caffe LAT.25°」で家族と待ち合わせています。お店はどちらですか？</p>
+              <p lang="en">I'm meeting my family outside caffe LAT.25° on the first floor of Terminal 1, North Wing. Could you point me in the right direction?</p></details>
         </div>
         <div class="shared-card illustrated-plan" style="margin-top: 12px">
           <figure class="trip-art">
@@ -588,6 +711,7 @@
             <details data-audience="guide" class="ask" id="luggage"><summary>全程行李 · 6 个箱子和 3 个背包</summary>
               <p>28 寸 × 3、24 寸 × 2、20 寸 × 1。背包随身带，换车时乐乐和超清点行李。</p>
               <p lang="ja">大人6名です。スーツケースは28インチが3個、24インチが2個、20インチが1個の計6個で、ほかにリュックが3個あります。全員と荷物が一緒に乗れる車を手配できますか？</p>
+              <p lang="en">There are six adults. We have six suitcases (three 28-inch, two 24-inch and one 20-inch) and three backpacks. Could you arrange a vehicle that fits all of us and our luggage?</p>
             </details>
           </div>
         </div>
@@ -656,7 +780,8 @@
               <li data-audience="guide">收官夜周边有交通管制。想拍前排可提早到 16:45，普通观看不用久站。<a href="https://www.visit-hokkaido.jp/cn/event/detail_11022.html">函馆梦幻圣诞节</a></li>
             </ul>
             <div class="routes"><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E5%87%BD%E9%A4%A8%E5%B8%82%E7%86%B1%E5%B8%AF%E6%A4%8D%E7%89%A9%E5%9C%92">温泉猴</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E5%87%BD%E9%A4%A8%20%E5%85%AB%E5%B9%A1%E5%9D%82%20%E5%9D%82%E4%B8%8A">八幡坂</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=maison%20FUJIYA%20Hakodate%20%E5%85%83%E7%94%BA17-17">圣诞午餐</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E9%87%91%E6%A3%AE%E8%B5%A4%E3%83%AC%E3%83%B3%E3%82%AC%E5%80%89%E5%BA%AB%20%E5%87%BD%E9%A4%A8">红砖仓库</a></div>
-            <details class="ask"><summary>给司机看 · 八幡坂到午餐</summary><p lang="ja">八幡坂の上のほうで、安全に降りられる場所で写真を撮りたいです。その後、12時の予約に間に合うよう、元町17番17号のメゾン フジヤまでお願いします。</p></details>
+            <details class="ask"><summary>给司机看 · 八幡坂到午餐</summary><p lang="ja">八幡坂の上のほうで、安全に降りられる場所で写真を撮りたいです。その後、12時の予約に間に合うよう、元町17番17号のメゾン フジヤまでお願いします。</p>
+              <p lang="en">Could you drop us off somewhere safe near the top of Hachimanzaka for a photo? Then please take us to Maison Fujiya at 17-17 Motomachi in time for our noon reservation.</p></details>
             <p class="stay"><strong>住宿</strong>　函馆民宿，12/25 入住，12/26 退房。详细地址见家庭群或入住订单。</p>
           </div>
         </div>
@@ -709,9 +834,10 @@
             </ul>
               <details class="ask"><summary>备选 · 带箱退房，先到站寄存</summary><p>如无法落实回程取箱或雪大，07:30 退房，安排能装下六人和全部行李的车到站。乐乐和超分头存箱、取票，约 08:00–09:45 逛市场。二楼有 65 个较高的大柜（高 86 × 宽 44 × 深 65 厘米，¥800），优先放 3 个 28 寸箱，按含轮尺寸试放。柜满再看朝市盖饭横丁的 11 个大柜（93 × 44 × 60 厘米，¥500）。若仍放不下，两人轮流看箱。</p></details>
             <details class="ask">
-              <summary>12/26 取箱用车 · 车型和日文询问</summary>
+              <summary>12/26 取箱用车 · 车型和日英询问</summary>
               <p>可询问<a href="https://www.smile-taxi.com/car-02.html">函馆 Smile Taxi 海狮大车（日文）</a>。车行标注最多 8 个箱子，具体尺寸、短途接送和装车协助以回复为准。尚未订车。</p>
               <p lang="ja">12月26日午前9時30分ごろ、宿泊先からJR函館駅まで、ジャンボタクシーを1台予約できますか？ 乗客は1〜2名で、スーツケースは28インチが3個、24インチが2個、20インチが1個の計6個です。すべて積めますか？ 車への積み込みと荷下ろしもお手伝いいただけますか？ 料金の目安も教えてください。</p>
+              <p lang="en">Could we book a large taxi from our accommodation to JR Hakodate Station around 9:30 a.m. on December 26? There will be one or two passengers with six suitcases (three 28-inch, two 24-inch and one 20-inch). Will they all fit? Could the driver help us load and unload them? How much would the ride cost?</p>
             </details>
             <div class="stay">
               <p><strong>Comfort Hotel ERA Sapporo North</strong> <span class="status confirmed">住宿已订</span></p>
@@ -788,14 +914,16 @@
             <ul class="plan-list">
               <li><strong>10:00 前退房</strong>　酒店有免费自助行李寄存。上午安排待定，想休息可留在酒店咖啡区。</li>
               <li data-audience="guide">酒店未订早餐，退房后可在札幌站附近吃早午餐，顺路逛大丸百货食品层。建议 12:10 回酒店取行李。</li>
-              <li><strong>12:40 带齐行李集合 · JR 札幌站北口团体巴士乘车处</strong>　认准「団体バス乗り場」。从车站里面向外走出北口，往右手边（东侧）走，经过普通公交站，找团体大巴停靠区。若从酒店沿站外过来，朝东检票口北侧方向走即可。</li>
+              <li><strong>12:40 带齐行李集合 · JR 札幌站北口团体巴士乘车处</strong>　认准「<span lang="ja">団体バス乗り場</span>」<span class="en-name" lang="en"> (Group bus pickup area)</span>。从车站里面向外走出北口，往右手边（东侧）走，经过普通公交站，找团体大巴停靠区。若从酒店沿站外过来，朝东检票口北侧方向走即可。</li>
               <li><strong>13:00 发车 → 约 14:15 到佳松御苑</strong> <span class="status confirmed">免费接驳已订</span>　与 Grand Brissen Hotel 定山溪共用车，约 14:00 第一站先别下，第二站才是佳松御苑。</li>
               <li>3 间房、6 位成人。下午泡温泉、看雪。酒店常规晚餐为北海道食材的意式套餐，次晨日式早餐，具体以预订为准。</li>
             </ul>
             <div class="routes"><a href="https://www.kashogyoen.jp/zh/access/">酒店中文乘车图</a><a href="https://www.grandblissen.jp/assets/pdf/bus.pdf">乘车图原件（日文，见右侧粉色区）</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=JR%E6%9C%AD%E5%B9%8C%E9%A7%85%20%E5%8C%97%E5%8F%A3%20%E5%9B%A3%E4%BD%93%E3%83%90%E3%82%B9%E4%B9%97%E3%82%8A%E5%A0%B4">团体巴士区导航</a></div>
-            <details class="ask"><summary>问路 · 给车站工作人员看</summary><p lang="ja">札幌駅北口の団体バス乗り場はどちらですか？ 13時発の奥定山渓温泉「佳松御苑」の送迎バスを予約しています。</p></details>
-            <details class="ask"><summary>上车前 · 给司机看</summary><p lang="ja">このバスは佳松御苑に行きますか？ 6名で予約しています。</p></details>
-            <p class="stay"><strong>住宿</strong>　奥定山渓温泉 佳松御苑 · Kasho Gyoen</p>
+            <details class="ask"><summary>问路 · 给车站工作人员看</summary><p lang="ja">札幌駅北口の団体バス乗り場はどちらですか？ 13時発の奥定山渓温泉「佳松御苑」の送迎バスを予約しています。</p>
+              <p lang="en">Where is the group bus pickup area at the North Exit of Sapporo Station? We’re booked on the 1 p.m. shuttle to Kasho Gyoen in Oku-Jozankei.</p></details>
+            <details class="ask"><summary>上车前 · 给司机看</summary><p lang="ja">このバスは佳松御苑に行きますか？ 6名で予約しています。</p>
+              <p lang="en">Does this bus go to Kasho Gyoen? We have a reservation for six.</p></details>
+            <p class="stay"><strong>住宿</strong>　奥定山渓温泉 佳松御苑 · Oku-Jozankei Kasho Gyoen</p>
           </div>
         </div>
       </section>
@@ -815,12 +943,13 @@
               <h3>北海道 → 东京</h3>
               <p><span class="when">10:30</span>从佳松御苑出发，到新千岁机场吃午饭、买伴手礼。晚饭可以在登机前吃。</p>
               <div class="ticket">
-                <div class="ticket-head"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg>全日空 · NH074<span>座位见登机牌</span></div>
+                <div class="ticket-head"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg>全日空 · NH074<span>1 小时 40 分</span></div>
                 <div class="leg">
                   <div><span class="clock">17:30</span><span class="airport">新千岁 · CTS<br>国内线航站楼</span></div>
                   <span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg></span>
                   <div><span class="clock">19:10</span><span class="airport">羽田 · HND</span></div>
                 </div>
+                <div class="seat-note">座位见登机牌</div>
               </div>
               <p>落地后一起坐接机车回民宿。</p>
               <p class="stay"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5v15m0-4h20v4m0-4v-4a3 3 0 0 0-3-3h-7v7M2 13h10"/><circle cx="7" cy="9" r="2"/></svg>今晚住东京中野民宿</p>
@@ -850,14 +979,15 @@
         </div>
         <article data-audience="guide" class="shared-card shared-flight">
           <div class="shared-label">全部六人 <span class="status confirmed">机票已订</span></div>
-          <h3>札幌新千岁 → 东京羽田 · 1 小时 40 分</h3>
+          <h3>札幌新千岁 → 东京羽田</h3>
           <div class="ticket">
-                <div class="ticket-head"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg>全日空 · NH074<span>座位见登机牌</span></div>
+                <div class="ticket-head"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg>全日空 · NH074<span>1 小时 40 分</span></div>
                 <div class="leg">
                   <div><span class="clock">17:30</span><span class="airport">新千岁 · CTS<br>国内线航站楼</span></div>
                   <span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg></span>
                   <div><span class="clock">19:10</span><span class="airport">羽田 · HND</span></div>
                 </div>
+                <div class="seat-note">座位见登机牌</div>
               </div>
           <p><strong>19:10 抵达羽田</strong> <span class="status confirmed">接机已订</span>　领取行李后到约定地点会合，六人乘 10 座车前往东京民宿。到达航站楼以当天航班信息为准。</p>
           <p class="stay"><strong>东京住宿</strong>　中野区民宿，12/29 入住、1/1 退房，共 3 晚。门牌和入住方式见家庭群或订单。</p>
@@ -880,7 +1010,7 @@
           <div class="family-day" data-audience="guest">
             <h3>东京 · 涩谷、浅草寺和银座</h3>
             <p><span class="when">上午</span>从民宿坐车去涩谷，看忠犬八公和十字路口。</p>
-            <p><span class="when">12:00</span>惠比寿分两组午餐，各 3 人。寿司组去鮨くりや川，鳗鱼组去四代目菊川，餐后可在 38 楼看东京塔。</p>
+            <p><span class="when">12:00</span>惠比寿分两组午餐，各 3 人。寿司组去鮨くりや川 <span class="en-name" lang="en">Sushi Kuriyakawa</span>，鳗鱼组去四代目菊川 <span class="en-name" lang="en">Unagi Yondaime Kikukawa</span>，餐后可在 38 楼看东京塔。</p>
             <p>下午从浅草寺逛到雷门，再去银座。<span class="when">20:00</span>一起吃烧肉。</p>
             <p class="stay"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5v15m0-4h20v4m0-4v-4a3 3 0 0 0-3-3h-7v7M2 13h10"/><circle cx="7" cy="9" r="2"/></svg>今晚继续住中野民宿</p>
           </div>
@@ -891,20 +1021,21 @@
               <li><strong>计划 09:30 出发 · 约 10:00–11:15 涩谷</strong>　看忠犬八公像、十字路口，逛商场或喝咖啡。</li>
               <li><strong>11:15 · 分组前往惠比寿</strong>　请包车司机按路况分别送两组至午餐餐厅，预留到店时间。</li>
 
-              <li data-audience="guide"><strong>12:00 · 鮨くりや川 Sushi Kuriyakawa（已订，日本时间）</strong>　寿司组 3 人，座位及套餐详见订位确认单。</li>
+              <li data-audience="guide"><strong>12:00 · 鮨くりや川 <span class="en-name" lang="en">Sushi Kuriyakawa</span>（已订，日本时间）</strong>　寿司组 3 人，座位及套餐详见订位确认单。</li>
 
-              <li data-audience="guide"><strong>12:00 · うなぎ四代目菊川 惠比寿 Garden Place 店（38 楼）</strong>　3 人，靠窗餐桌 <span class="status confirmed">已订</span>。Reserve with Google 确认邮件已收到：12/29 19:00（美国太平洋时间）即 12/30 12:00（日本时间）。繁忙时限时 90 分钟；服务费 10%。一休渠道所示当天取消费 ¥5,000/人（3 人 ¥15,000），提前取消规则未注明；以最终确认单为准。</li>
+              <li data-audience="guide"><strong>12:00 · うなぎ四代目菊川 <span class="en-name" lang="en">Unagi Yondaime Kikukawa</span> 惠比寿 Garden Place 店（38 楼）</strong>　3 人，靠窗餐桌 <span class="status confirmed">已订</span>。Reserve with Google 确认邮件已收到：12/29 19:00（美国太平洋时间）即 12/30 12:00（日本时间）。繁忙时限时 90 分钟；服务费 10%。一休渠道所示当天取消费 ¥5,000/人（3 人 ¥15,000），提前取消规则未注明；以最终确认单为准。</li>
               <li><strong>13:30–14:15 · 免费观景、会合</strong>　鳗鱼组吃完饭留在惠比寿 Garden Place 塔楼 38 层，去同层 <a href="https://gardenplace.jp/special_topic/detail/topofyebisu">免费观景台（日文）</a>看东京塔。等寿司组吃完，再按司机指引会合。</li>
               <li><strong>约 15:00–16:30 · 浅草寺</strong>　尽量在本堂北侧附近下车，按本堂 → 宝藏门 → 仲见世商店街 → 雷门走一趟。先参观 17:00 关门的本堂，再慢慢逛。雷门附近会合，具体上下车位置听司机安排。</li>
               <li data-audience="guide">若北侧临停不便，也可从雷门进、本堂北侧接。请司机在下车前发接人定位，尽量避免走回头路。</li>
               <li><strong>16:30–17:00 · 前往银座</strong>　乘包车前往，实际时间随路况调整。</li>
               <li><strong>17:00–19:45 · 银座</strong>　先找咖啡店休息，再自由逛银座三越、GINZA SIX 等；不强求丸之内或东京站。</li>
 
-              <li data-audience="guide"><strong>20:00 银座晚餐</strong>　焼肉うしごろ 銀座並木通り店（Ginza Namiki St.），6 人独立包间 <span class="status confirmed">已订</span></li>
+              <li data-audience="guide"><strong>20:00 银座晚餐</strong>　焼肉うしごろ 銀座並木通り店 <span class="en-name" lang="en">Yakiniku Ushigoro, Ginza Namiki Street</span>，6 人独立包间 <span class="status confirmed">已订</span></li>
               <li><strong>约 22:00 · 回中野民宿</strong>　晚餐后按约定方案打车回去。</li>
               </ul>
               <div class="routes"><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E6%B8%8B%E8%B0%B7%20%E3%83%8F%E3%83%81%E5%85%AC%E5%83%8F">八公像</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E6%81%B5%E6%AF%94%E5%AF%BF%20%E9%AE%A8%20%E3%81%8F%E3%82%8A%E3%82%84%E5%B7%9D">寿司</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E3%81%86%E3%81%AA%E3%81%8E%E5%9B%9B%E4%BB%A3%E7%9B%AE%E8%8F%8A%E5%B7%9D%20%E6%81%B5%E6%AF%94%E5%AF%BF%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9%E5%BA%97">鳗鱼饭</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E6%B5%85%E8%8D%89%E5%AF%BA%20%E6%9C%AC%E5%A0%82">本堂</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E6%B5%85%E8%8D%89%E5%AF%BA%20%E9%9B%B7%E9%96%80">雷门</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E7%84%BC%E8%82%89%E3%81%86%E3%81%97%E3%81%94%E3%82%8D%20%E9%8A%80%E5%BA%A7%E4%B8%A6%E6%9C%A8%E9%80%9A%E3%82%8A%E5%BA%97">晚餐</a></div>
-              <details class="ask"><summary>给司机看 · 浅草寺接送</summary><p lang="ja">できれば浅草寺の本堂の北側付近で、安全に降りられる場所をお願いします。仲見世を通って雷門まで歩きます。雷門付近で乗車できる場所を地図で教えていただけますか？</p></details>
+              <details class="ask"><summary>给司机看 · 浅草寺接送</summary><p lang="ja">できれば浅草寺の本堂の北側付近で、安全に降りられる場所をお願いします。仲見世を通って雷門まで歩きます。雷門付近で乗車できる場所を地図で教えていただけますか？</p>
+              <p lang="en">Could you drop us off somewhere safe near the north side of the main hall at Senso-ji? We’ll walk along Nakamise Street to Kaminarimon Gate. Could you show us the pickup point near the gate on the map?</p></details>
             
           </div>
         </div>
@@ -989,7 +1120,7 @@
               <span class="arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M22 12q0-1.5-3-1.5h-5L8 2H5.4l3.2 8.5H4L2 8H.5l1.1 4-1.1 4H2l2-2.5h4.6L5.4 22H8l6-8.5h5q3 0 3-1.5"/></svg></span>
               <div><span class="clock">18:25</span><span class="airport">高崎 XMN · T3</span><span class="date">中国时间</span></div>
             </div>
-            <p data-audience="guest" class="note">厦门住一晚，次日飞太原。行李按行程单直挂。</p>
+            <p data-audience="guest" class="note"><strong class="transfer">厦门过夜中转 · 21 小时 35 分</strong>次日飞太原，行李按行程单直挂。</p>
             <p data-audience="guide" class="note"><strong>厦门过夜中转 21 小时 35 分</strong><br>提供免费中转住宿。<br>行程单注明行李直挂；次日飞太原。</p>
           </article>
         </div>
@@ -1041,7 +1172,8 @@
   <div data-audience="guide" class="routes"><a href="tel:+81337415271">羽田美居</a><a href="tel:+81117467411">札幌酒店</a><a href="https://www.kashogyoen.jp/zh/access/">佳松御苑中文指引</a></div>
   <p data-audience="guide">包车司机、民宿房东和家人的联系方式请从家庭群或订单查看。请提前把电话和住址保存在手机里。</p>
   <div data-audience="guide" class="routes"><a href="https://www.jal.co.jp/cn/zhcn/">日本航空</a><a href="https://www.ana.co.jp/zh/cn/">全日空</a><a href="https://www3.jrhokkaido.co.jp/webunkou/index_sc.html">JR 运行情况</a></div>
-  <details class="ask"><summary>走散时求助</summary><p lang="ja">家族とはぐれてしまいました。中国語で対応できる方はいらっしゃいますか？ 案内所までの行き方を教えてください。</p></details>
+  <details class="ask"><summary>走散时求助</summary><p lang="ja">家族とはぐれてしまいました。中国語で対応できる方はいらっしゃいますか？ 案内所までの行き方を教えてください。</p>
+              <p lang="en">I’ve been separated from my family. Is there anyone who speaks Chinese? Could you tell me how to get to the information desk?</p></details>
 </section>
       <section class="stage shared-card" id="shared-todos" aria-labelledby="todos-title" data-audience="guide">
         <div class="shared-label">导游待办 · 无需游客处理</div>
@@ -1069,7 +1201,7 @@
         </details>
       </section>
     </div>
-    <footer><span>更新于 <time datetime="2026-12-12">2026.12.12</time></span><a href="#top">回到顶部</a><button class="refresh" id="refresh-page" type="button" hidden>刷新最新行程</button></footer>
+    <footer><span>更新于 <time datetime="2026-12-13">2026.12.13</time></span><a href="#top">回到顶部</a><button class="refresh" id="refresh-page" type="button" hidden>刷新最新行程</button></footer>
   </main>
   <script>
     const main = document.querySelector('main');
@@ -1100,37 +1232,70 @@
       transitToggle.setAttribute('aria-expanded', String(!transit.hidden));
     });
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const stages = Array.from(main.querySelectorAll('.stage'));
+    const todoOption = document.getElementById('todo-option');
+    const shortFamily = document.getElementById('short-family');
+    const shortDate = document.getElementById('short-date');
+
+    function readingAnchor() {
+      if (window.scrollY < 1 || groupFilter.getBoundingClientRect().top > 1) return null;
+      const line = groupFilter.offsetHeight + Math.min(95, innerHeight * .13);
+      const active = stages.find(item => {
+        const rect = item.getBoundingClientRect();
+        return rect.height && rect.bottom > line;
+      });
+      if (!active || active.getBoundingClientRect().top > line + 50) return null;
+      const sectionTop = active.getBoundingClientRect().top;
+      const detail = Array.from(active.querySelectorAll('.card, #meet-nrt')).find(item => {
+        const rect = item.getBoundingClientRect();
+        return rect.height && rect.top < line && rect.bottom > line;
+      });
+      const node = detail && sectionTop < 0 ? detail : active;
+      return {active, node, y:node.getBoundingClientRect().top};
+    }
+
+    function keepPlace(anchor) {
+      if (!anchor) return;
+      const active = anchor.active.getClientRects().length ? anchor.active : document.getElementById('help');
+      const node = anchor.node.getClientRects().length ? anchor.node : active;
+      const bounds = node.getBoundingClientRect();
+      const start = groupFilter.offsetHeight + 12;
+      // If the new summary is shorter, keep its heading and first lines in view.
+      const y = node !== anchor.node || anchor.y + bounds.height < start + Math.min(innerHeight * .4, 250)
+        ? start : anchor.y;
+      window.scrollBy(0, bounds.top - y);
+      if (!reducedMotion.matches) {
+        active.classList.remove('arrive');
+        active.classList.add('turn');
+        window.setTimeout(() => active.classList.remove('turn'), 300);
+      }
+    }
+
     function selectView(view, updateUrl) {
       const selected = view === 'guide' ? 'guide' : 'guest';
-      const sections = updateUrl && window.scrollY > 0 ? Array.from(main.querySelectorAll('section[id]')) : [];
-      const section = sections.find(el => {
-        const bounds = el.getBoundingClientRect();
-        return bounds.top < innerHeight / 2 && bounds.bottom > innerHeight / 2;
-      });
-      const previousTop = section?.getBoundingClientRect().top;
+      if (updateUrl && selected === main.dataset.view) return;
+      const anchor = updateUrl ? readingAnchor() : null;
       main.dataset.view = selected;
+      const guide = selected === 'guide';
+      document.body.classList.toggle('guide-mode',guide);
+      document.querySelector('meta[name="theme-color"]').content = guide ? '#e7edfa' : '#e5f3f1';
+      todoOption.disabled = todoOption.hidden = !guide;
       viewButtons.forEach(button => {
         button.setAttribute('aria-pressed', String(button.dataset.selectView === selected));
       });
-      viewDescription.textContent = selected === 'guide'
+      viewDescription.textContent = guide
         ? '导游版，显示行程、预订和待办。'
         : '游客版，显示家人行程。';
       if (updateUrl) {
         const url = new URL(window.location.href);
-        if (selected === 'guest') url.searchParams.delete('view');
+        if (!guide) url.searchParams.delete('view');
         else url.searchParams.set('view', selected);
-        if (selected === 'guest' && url.hash === '#shared-todos') url.hash = '';
+        if (anchor) url.hash = anchor.active.id;
+        if (!guide && url.hash === '#shared-todos') url.hash = 'help';
         window.history.replaceState(null, '', url.href);
-        if (section?.getClientRects().length) {
-          const offset = section.getBoundingClientRect().top - previousTop;
-          if (selected === 'guest' && previousTop < (groupFilter.offsetHeight || 0)) {
-            section.scrollIntoView({block:'start'});
-          } else {
-            window.scrollBy(0, offset);
-          }
-        } else if (section) {
-          document.getElementById('jump').scrollIntoView({block:'nearest'});
-        }
+        keepPlace(anchor);
+        updateReading();
       }
     }
 
@@ -1147,6 +1312,7 @@
         window.scrollBy(0, after.top - shift);
       }
       family.value = selected;
+      shortFamily.textContent = ({all:'全家',us:'超乐组',cd:'超爸妈',ty:'乐妈组'})[selected];
       groupDescription.textContent = '正在查看' + groupNames[selected] + '的行程。';
       if (updateUrl) {
         const url = new URL(window.location.href);
@@ -1194,7 +1360,7 @@
           const url = new URL(location.href);
           url.hash = id;
           history.replaceState(null, '', url);
-          document.getElementById(id).scrollIntoView({block:'start'});
+          moveTo(document.getElementById(id));
           jump.selectedIndex = 0;
         }
         jump.addEventListener('change', () => goToDay(jump.value));
@@ -1247,32 +1413,84 @@
         adjustBar();
         if (typeof ResizeObserver !== 'undefined') new ResizeObserver(adjustBar).observe(groupFilter);
 
-    // Keep the same day visible when rotating the phone or changing screen width.
-    const days = Array.from(main.querySelectorAll('.stage'));
+    // Track visible progress once per frame and retain the day across width changes.
+    const days = stages;
     let layoutWidth = window.innerWidth;
     let readingDay = null;
-    function rememberDay() {
+    let nextFrame = 0;
+    function updateReading() {
+      nextFrame = 0;
+      const remaining = Math.max(1,document.documentElement.scrollHeight - innerHeight);
+      const fraction = Math.max(0,Math.min(1,window.scrollY / remaining));
+      groupFilter.style.setProperty('--read', fraction.toFixed(4));
       if (window.innerWidth !== layoutWidth) return;
-      const top = groupFilter.offsetHeight + 16;
-      readingDay = days.find(day => {
+      const line = groupFilter.offsetHeight + 80;
+      const current = days.find(day => {
         const rect = day.getBoundingClientRect();
-        return rect.top <= top && rect.bottom > top;
+        return rect.height && rect.top <= line && rect.bottom > groupFilter.offsetHeight + 8;
       });
+      readingDay = current || null;
+      const label = current?.id.startsWith('day-') ? current.querySelector('h2').textContent.replace('月','/').replace('日','') : '日期';
+      if (shortDate.textContent !== label) shortDate.textContent = label;
     }
-    window.addEventListener('scroll', rememberDay, {passive:true});
+    function requestReading() {
+      if (!nextFrame) nextFrame = requestAnimationFrame(updateReading);
+    }
+    window.addEventListener('scroll', requestReading, {passive:true});
+    window.addEventListener('pageshow', requestReading);
+    document.addEventListener('toggle',requestReading,true);
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(requestReading).observe(main);
     window.addEventListener('resize', () => {
-      if (Math.abs(window.innerWidth - layoutWidth) < 40) return;
+      const adjust = Math.abs(window.innerWidth - layoutWidth) >= 40;
       layoutWidth = window.innerWidth;
       const day = readingDay;
-      if (!day || !day.getClientRects().length) return;
       requestAnimationFrame(() => {
         adjustBar();
-        const rect = day.getBoundingClientRect();
-        if (rect.bottom <= groupFilter.offsetHeight || rect.top > groupFilter.offsetHeight + 32) {
-          day.scrollIntoView({block:'start'});
+        if (adjust && day?.getClientRects().length) {
+          const rect = day.getBoundingClientRect();
+          if (rect.bottom <= groupFilter.offsetHeight || rect.top > groupFilter.offsetHeight + 40) {
+            day.scrollIntoView({block:'start'});
+          }
         }
-        rememberDay();
+        updateReading();
       });
+    });
+    requestReading();
+
+    if ('IntersectionObserver' in window && !reducedMotion.matches) {
+      const reveal = new IntersectionObserver(items => {
+        for (const {isIntersecting, target} of items) {
+          if (!isIntersecting) continue;
+          reveal.unobserve(target);
+          const top = target.getBoundingClientRect().top;
+          if (top > groupFilter.offsetHeight && top < innerHeight && scrollY > 10 && !target.classList.contains('turn')) {
+            target.classList.add('arrive');
+            setTimeout(() => target.classList.remove('arrive'), 540);
+          }
+        }
+      }, {rootMargin:'0px 0px -12px 0px'});
+      days.forEach(day => reveal.observe(day));
+    }
+    function moveTo(target) {
+      // Short hops glide. On a long jump go straight to the day and ease the content in.
+      const distance = Math.abs(target.getBoundingClientRect().top - groupFilter.offsetHeight);
+      const glide = !reducedMotion.matches && distance < innerHeight * 2;
+      target.scrollIntoView({block:'start', behavior:glide ? 'smooth' : 'auto'});
+      if (!glide && !reducedMotion.matches && target.classList.contains('stage')) {
+        target.classList.add('turn');
+        setTimeout(() => target.classList.remove('turn'), 300);
+      }
+    }
+    main.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null,'',link.hash);
+      if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+      target.focus({preventScroll:true});
+      moveTo(target);
     });
         // A shared deep link always takes priority over the daily shortcut.
         if (!location.hash && calendar.has(currentDate()) && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
@@ -1288,6 +1506,68 @@
       url.searchParams.set('v', Date.now().toString());
       window.location.replace(url.href);
     });
+
+    // Saving is automatic on the first online visit. A live worker checks its own cache.
+    const offlineState = document.getElementById('offline-state');
+    const offlineLabel = document.getElementById('offline-label');
+    const offlineHelp = document.getElementById('offline-help');
+    let savedLocally = false;
+    let offlineBusy = false;
+    const supportsSaving = 'serviceWorker' in navigator && window.isSecureContext;
+    function showOfflineState() {
+      const disconnected = !navigator.onLine;
+      const label = savedLocally ? (disconnected ? '离线浏览' : '离线可用')
+        : offlineBusy ? '正在保存' : supportsSaving ? '未保存离线版' : '仅在线浏览';
+      offlineLabel.textContent = label;
+      offlineState.dataset.ready = String(savedLocally);
+      offlineHelp.textContent = savedLocally
+        ? '行程、插画和日英对照已保存在这个浏览器。断网时用同一浏览器打开原链接即可。地图和外部网站需要联网。'
+        : offlineBusy ? '首次保存时请保持联网。'
+        : supportsSaving ? '本次没有保存完整行程。请联网后点击页面底部的「刷新最新行程」重试。'
+        : '此浏览器暂不支持保存行程，请用 Safari 或 Chrome 在线打开网页。';
+    }
+    async function saveOffline() {
+      if (!supportsSaving || offlineBusy) return;
+      offlineBusy = true;
+      showOfflineState();
+      let timeout;
+      try {
+        const check = async () => {
+          const existing = await navigator.serviceWorker.getRegistration('./');
+          const scope = new URL('./', location.href).href;
+          if (!existing || existing.scope !== scope || !(existing.active || existing.waiting || existing.installing)) {
+            await navigator.serviceWorker.register('./trip-offline.js', {scope: './', updateViaCache: 'none'});
+          } else if (navigator.onLine) {
+            existing.update().catch(() => {});
+          }
+          const registration = await navigator.serviceWorker.ready;
+          if (registration.scope !== scope) return false;
+          if (!navigator.serviceWorker.controller) {
+            await new Promise(resolve => navigator.serviceWorker.addEventListener('controllerchange', resolve, {once:true}));
+          }
+          const channel = new MessageChannel();
+          return new Promise(resolve => {
+            channel.port1.onmessage = event => {
+              channel.port1.close();
+              resolve(event.data.ready === true);
+            };
+            registration.active.postMessage('check-itinerary', [channel.port2]);
+          });
+        };
+        const limit = new Promise(resolve => { timeout = setTimeout(() => resolve(false), 20000); });
+        savedLocally = await Promise.race([check(), limit]);
+      } catch (_) { savedLocally = false; }
+      finally {
+        clearTimeout(timeout);
+        offlineBusy = false;
+        showOfflineState();
+      }
+    }
+    offlineState.hidden = false;
+    showOfflineState();
+    window.addEventListener('online', saveOffline);
+    window.addEventListener('offline', showOfflineState);
+    saveOffline();
   </script>
 </body>
 </html>
