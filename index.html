@@ -211,7 +211,28 @@
       .dates select {font-size:16px;}
       section[id], #bus-north, #meet-nrt {scroll-margin-top:var(--navHeight,175px);}
     }
-    @media print { .routes, .dates {display:none;} }
+    /* One short, self-contained card per shared day for the family. */
+        main[data-view="guest"] .stage-label, main[data-view="guest"] .duration,
+        main[data-view="guest"] .pills { display:none; }
+        main[data-view="guest"] .stage-title { margin-bottom:8px; }
+        main[data-view="guest"] .card .flight { margin-bottom:8px; }
+        main[data-view="guest"] .stage { margin-top:20px; }
+        main[data-view="guest"] .trip-art figcaption {display:none;}
+        main[data-view="guest"] .illustrated-plan {grid-template-columns:minmax(0, .6fr) minmax(0, 1.4fr);}
+        .family-day .when {display:inline-block;font-weight:700;font-variant-numeric:tabular-nums;color:#21553f;margin-right:.5em;}
+        .family-day .stay {font-size:15px;margin-bottom:0;}
+        .family-day p {font-size:17px;line-height:1.6;}
+        .family-day h3 {font-size:21px;}
+        main[data-view="guest"] .meeting {font-size:16px;}
+        @media(max-width:700px) {
+          main[data-view="guest"] .illustrated-plan { grid-template-columns:1fr;gap:10px; }
+          main[data-view="guest"] .trip-art img {height:105px;object-fit:cover;object-position:50% 55%;}
+          main[data-view="guest"] .shared-card {padding:14px;}
+          main[data-view="guest"] .stage-title h2 {font-size:21px;}
+          main[data-view="guest"] .stage-title {gap:8px;}
+          main[data-view="guest"] .content {padding:14px 12px;}
+        }
+        @media print { .routes, .dates {display:none;} #help .routes {display:flex;} }
   </style>
 </head>
 <body>
@@ -224,14 +245,14 @@
         <button type="button" data-select-view="guest" aria-pressed="true">游客版</button>
         <button type="button" data-select-view="guide" aria-pressed="false">导游版</button>
       </nav>
-      <p class="view-description" id="view-description" role="status" aria-live="polite">游客版 · 看每天去哪、几点出发、住哪里。</p>
+      <p class="view-description" id="view-description" role="status" aria-live="polite">游客版 · 大家一起走，行程由乐乐和超安排。</p>
       <div class="pills">
         <span>出发 2026.12.23</span>
         <span>相聚 12.24—01.01</span>
         <span>1.1 从日本离开</span>
       </div>
       <div class="update-bar">
-        <span>最后更新：<time datetime="2026-12-12">2026.12.12（美国太平洋时间 · 晚间更新）</time></span>
+        <span>最后更新：<time datetime="2026-12-12">2026.12.12（美国太平洋时间 · 行程更新）</time></span>
         <button class="refresh" id="refresh-page" type="button" hidden>刷新最新行程</button>
       </div>
     </header>
@@ -251,8 +272,9 @@
       </div>
     </nav>
     <div class="content">
-      <p class="time-note"><strong>时间读法：</strong>起飞、抵达均为所在城市的当地时间。日本 UTC+9 · 中国 UTC+8 · 圣何塞冬令时 UTC−8。</p>
-      <section class="groups" aria-label="六位同行家人">
+      <p data-audience="guest" class="time-note">以下均为当地时间。<a href="#meet-nrt">成田集合点</a>　<a href="#day-01">元旦返程</a></p>
+            <p data-audience="guide" class="time-note"><strong>时间读法：</strong>起飞、抵达均为所在城市的当地时间。日本 UTC+9 · 中国 UTC+8 · 圣何塞冬令时 UTC−8。</p>
+      <section data-audience="guide" class="groups" aria-label="六位同行家人">
         <div class="group us">
           <strong>丁超乐乐组 · 圣何塞</strong>
           <small>圣何塞 ⇄ 东京</small>
@@ -267,15 +289,15 @@
         </div>
       </section>
 
-      <section class="shared-card common-notice" id="shared-notices" aria-labelledby="notices-title">
+      <section data-audience="guide" class="shared-card common-notice" id="shared-notices" aria-labelledby="notices-title">
         <div class="shared-label">公共通知 · 所有组都适用</div>
         <h2 id="notices-title">先记住这几件事</h2>
         <ul class="plan-list">
           <li><strong>12/24 集合</strong>　成田 T1 北翼 1 楼 caffe LAT.25° 店门口。<a href="#meet-nrt">看路线</a>。当晚住羽田机场附近。</li>
-          <li data-audience="guide"><strong>两段日本国内机票，六人均已订：</strong>12/25 JL0585 羽田 → 函馆；12/29 NH074 新千岁 → 羽田。</li>
+          <li><strong>两段日本国内机票，六人均已订：</strong>12/25 JL0585 羽田 → 函馆；12/29 NH074 新千岁 → 羽田。</li>
           <li><strong>12/28 温泉接驳</strong>　请在 12:40 前到<a href="#bus-north">札幌站北口团体巴士乘车处</a>，13:00 发车。</li>
           <li><strong>12/29—1/1 东京四天用车均已订：</strong>12/29 羽田接机（航班 19:10 抵达）；12/30 东京市区及 12/31 富士山＋奥莱各包车 10 小时（出发时间待确认）；1/1 09:00 民宿出发去成田 T1。均为日本时间。</li>
-          <li data-audience="guest"><strong>免费中转住宿：</strong>福州、厦门均提供，入住信息将在家庭群内通知。</li>
+
           <li data-audience="guide"><strong>免费中转住宿：</strong>福州、厦门均提供；出发前确认酒店名称及入住方式。</li>
               <li>北海道优先吃海鲜、看雪、泡温泉。已预约项目按时到，其余随天气和体力调整。</li>
         </ul>
@@ -298,7 +320,7 @@
               <span class="arrow">→</span>
               <div><span class="clock">14:30</span><span class="airport">成田 NRT · T1</span><span class="date">12/24 · 日本时间（次日）</span></div>
             </div>
-            <p class="note">跨越国际日期变更线，<strong>日本当地 24 日抵达</strong>。</p>
+            <p data-audience="guide" class="note">跨越国际日期变更线，<strong>日本当地 24 日抵达</strong>。</p>
           </article>
           <article class="card cd">
             <div class="owner">超爸妈</div>
@@ -310,7 +332,8 @@
               <span class="arrow">→</span>
               <div><span class="clock">14:25</span><span class="airport">长乐 FOC · T2</span></div>
             </div>
-            <p class="note"><strong>福州过夜中转 19 小时 05 分</strong><br>提供免费中转住宿。<br><span class="warn">行李不直挂：需提取并重新托运。</span></p>
+            <p data-audience="guest" class="note">福州住一晚，行李需取出，次日重新托运。</p>
+            <p data-audience="guide" class="note"><strong>福州过夜中转 19 小时 05 分</strong><br>提供免费中转住宿。<br><span class="warn">行李不直挂：需提取并重新托运。</span></p>
           </article>
           <article class="card ty">
             <div class="owner">乐妈、小姨</div>
@@ -322,7 +345,8 @@
               <span class="arrow">→</span>
               <div><span class="clock">14:25</span><span class="airport">高崎 XMN · T3</span></div>
             </div>
-            <p class="note"><strong>厦门过夜中转 18 小时 55 分</strong><br>提供免费中转住宿。<br>行程单注明行李直挂。</p>
+            <p data-audience="guest" class="note">厦门住一晚，行李按行程单直挂。</p>
+            <p data-audience="guide" class="note"><strong>厦门过夜中转 18 小时 55 分</strong><br>提供免费中转住宿。<br>行程单注明行李直挂。</p>
           </article>
         </div>
       </section>
@@ -339,7 +363,7 @@
             <div class="flight">ZIPAIR · ZG029 · 接前一天去程</div>
             <div class="duration">飞行时长 11 小时 20 分</div>
             <div><span class="clock">14:30</span><span class="airport">东京成田 NRT · T1 · 日本时间</span></div>
-            <p class="note">三组计划落地时间相差 <strong>50 分钟</strong>。</p>
+            <p data-audience="guide" class="note">三组计划落地时间相差 <strong>50 分钟</strong>。</p>
           </article>
           <article class="card cd">
             <div class="owner">超爸妈</div>
@@ -366,9 +390,10 @@
         </div>
         <div class="meeting" id="meet-nrt">
           <strong>集合点 · 成田 T1 北翼 1 楼，caffe LAT.25° 店门口</strong>
-          <p>入境 → 领行李 → 过海关 → 留在 1 楼到达大厅。跟着「北ウイング / North Wing」找咖啡店，不用上楼、下楼或走到室外。</p>
-          <p>先到的家人可以在附近公共座椅休息，把位置发到家庭群。想进店坐就先点单。14:30 是最后一班计划落地时间，大家慢慢来。</p>
-          <div class="routes"><a href="https://www.narita-airport.jp/ja/map/?poi=16856154">机场地图定位</a><a href="https://www.narita-airport.jp/en/shop/shop-search/t1nw01_t000fm/">认门店照片</a></div>
+          <p data-audience="guest">取完行李过海关，留在一楼，跟着「北翼 / North Wing」走。先到的家人可以坐下休息，车会等大家。</p>
+          <p data-audience="guide">入境 → 领行李 → 过海关 → 留在 1 楼到达大厅。跟着「北ウイング / North Wing」找咖啡店，不用上楼、下楼或走到室外。</p>
+          <p data-audience="guide">先到的家人可以在附近公共座椅休息，把位置发到家庭群。想进店坐就先点单。14:30 是最后一班计划落地时间，大家慢慢来。</p>
+          <div class="routes"><a href="https://www.narita-airport.jp/zh-sc/map/?poi=16856154">机场地图定位</a><a href="https://www.narita-airport.jp/zh-sc/shop/shop-search/t1nw01_t000fm/">看门店照片</a></div>
           <details class="ask"><summary>找不到时，给工作人员看</summary><p lang="ja">第1ターミナル北ウイング1階の「caffe LAT.25°」で家族と待ち合わせています。お店はどちらですか？</p></details>
         </div>
         <div class="shared-card illustrated-plan" style="margin-top: 12px">
@@ -377,18 +402,18 @@
             <figcaption>ARRIVAL · 落地，旅程开始</figcaption>
           </figure>
           <div>
-            <div class="shared-label">六人共同安排</div>
-            <h3>东京过夜 · 休息、倒时差</h3>
-            <p>当天不安排正式游玩，入境后前往羽田周边，为次日早班机做准备。</p>
-            <p class="stay"><strong>15:00 接机已订 · 免费等候不限时</strong>　六人到齐后再联系司机，按指引前往乘车点。9 座中巴直送羽田美居。</p>
-            <p class="stay"><strong>住宿已订：</strong>美居东京羽田机场酒店（Mercure Tokyo Haneda Airport），12/24 入住，12/25 退房。</p><div class="routes"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A1%E3%83%AB%E3%82%AD%E3%83%A5%E3%83%BC%E3%83%AB%E6%9D%B1%E4%BA%AC%E7%BE%BD%E7%94%B0%E3%82%A8%E3%82%A2%E3%83%9D%E3%83%BC%E3%83%88">羽田美居导航</a></div>
-            <p class="warn" data-audience="guest">成田 NRT 与羽田 HND 是不同机场。请留意家庭群的集合通知，次日需早起赶 07:25 的航班。</p>
-            <p data-audience="guide">平台预计当天 13:00 前提供司机信息。收到后告知三组到达情况，确认实际上车点。今晚买好饭团、面包和水，整理好明早要穿的衣物。</p>
+            <div data-audience="guide" class="shared-label">六人共同安排</div>
+            <h3>今晚住羽田机场美居酒店</h3>
+            <p data-audience="guide">当天不安排正式游玩，入境后前往羽田周边，为次日早班机做准备。</p>
+            <p data-audience="guide" class="stay"><strong>15:00 接机已订 · 免费等候不限时</strong>　六人到齐后再联系司机，按指引前往乘车点。9 座中巴直送羽田美居。</p>
+            <p data-audience="guide" class="stay"><strong>住宿已订：</strong>美居东京羽田机场酒店（Mercure Tokyo Haneda Airport），12/24 入住，12/25 退房。</p><div data-audience="guide" class="routes"><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E3%83%A1%E3%83%AB%E3%82%AD%E3%83%A5%E3%83%BC%E3%83%AB%E6%9D%B1%E4%BA%AC%E7%BE%BD%E7%94%B0%E3%82%A8%E3%82%A2%E3%83%9D%E3%83%BC%E3%83%88">羽田美居导航</a></div>
+            <p data-audience="guest">人到齐后，坐接机车一起去酒店休息。</p>
+            <p data-audience="guide">平台预计当天 13:00 前提供司机信息。收到后告知三组到达情况，确认实际上车点。次日早餐由乐乐和超视情况安排。</p>
           </div>
         </div>
       </section>
 
-      <section class="holiday" aria-label="日本共同旅行期间">
+      <section data-audience="guide" class="holiday" aria-label="日本共同旅行期间">
         <div>
           <h2>北海道 + 东京 · 六人共同旅程</h2>
           <p>东京过夜 → 函馆 → 札幌 / 小樽 → 定山溪温泉 → 东京</p>
@@ -402,14 +427,14 @@
           <h2 id="title-25">12 月 25 日</h2><span class="weekday">2026 · 周五</span>
           <span class="stage-label">六人同行 · 飞往函馆</span>
         </div>
-        <article class="shared-card shared-flight">
+        <article data-audience="guide" class="shared-card shared-flight">
           <div class="shared-label">全部六人 <span class="status confirmed">机票已订</span></div>
           <h3>东京羽田 → 函馆</h3>
-          <p data-audience="guest"><strong>04:45 大堂集合 · 05:00 酒店班车</strong><br>带齐行李，预计 05:35 到羽田 T1，办理值机和托运。</p>
+
           <p data-audience="guide"><strong>04:45 大堂集合 · 05:00 酒店班车</strong><br>六人带齐行李，在羽田美居大堂集合。班车依次停靠 T3、T2、T1，预计 05:35 到羽田 T1，随后办理日航值机和托运。班车按到场顺序乘坐，如满座请前台协助叫车。</p>
-          <p><a href="https://vap.expedia.com/media/674f1f6d-e52e-4c6b-a749-812cc7534b08.pdf">查看酒店班车时刻表和乘车点地图（PDF）</a></p>
-          <p><strong>早餐</strong>　先托运、过安检，再到登机口附近吃。前一晚备些饭团和面包。</p>
-          <p data-audience="guide">若登机口在 26–29 号附近，可顺路去 06:00 开门的 <a href="https://www.prioritypass.com/en-GB/lounges/japan/haneda/hnd23-forest-lounge">Forest Lounge</a>（北卫星厅 2 楼，26 号口旁）。从 F 安检口步行约 15 分钟，部分轻食收费。其他登机口就近解决早餐。PP 权益与带客数以各自账户为准。</p>
+          <p><a href="https://vap.expedia.com/media/674f1f6d-e52e-4c6b-a749-812cc7534b08.pdf">酒店班车时刻表和乘车点（原版 PDF）</a></p>
+          <p><strong>早餐</strong>　过安检后在登机口附近解决。</p>
+          <p data-audience="guide">若登机口在 26–29 号附近，可顺路去 06:00 开门的 <a href="https://www.prioritypass.com/zh-CN/lounges/japan/haneda/hnd23-forest-lounge">森林休息室（Forest Lounge）</a>（北卫星厅 2 楼，26 号口旁）。从 F 安检口步行约 15 分钟，部分轻食收费。其他登机口就近解决早餐。PP 权益与带客数以各自账户为准。</p>
           <div class="flight">日本航空 · JL0585 · 日本当地时间</div>
           <div class="duration">飞行时长 1 小时 20 分</div>
           <div class="leg">
@@ -424,21 +449,28 @@
             <img src="assets/hokkaido-winter.svg" width="1000" height="600" alt="北海道冬日原创插画：雪山、海湾与暖灯小屋" loading="lazy" decoding="async">
             <figcaption>HOKKAIDO · 雪国慢旅行</figcaption>
           </figure>
-          <div>
+          <div class="family-day" data-audience="guest">
+                                <h3>函馆 · 温泉猴与圣诞烟花</h3>
+                                <p><span class="when">04:45</span>在羽田美居大堂集合。</p>
+                                <p><span class="when">07:25–08:45</span>飞往函馆，看猴子泡温泉。圣诞午餐后回民宿休息。</p>
+                                <p><span class="when">18:00</span>在红砖仓库看海上圣诞树和烟花。</p>
+                                <p class="stay">今晚住函馆民宿</p>
+                              </div>
+                              <div data-audience="guide">
             <h3>函馆 · 温泉猴与圣诞烟花 <span class="status tentative">游览时间暂定</span></h3>
             <ul class="plan-list">
               <li><strong>09:30–10:25 · 函馆市热带植物园</strong>　看猴子泡温泉，再去元町。航班晚点就缩短游园时间，先保留午餐。</li>
               <li data-audience="guide">园内不能寄存。优先找能装下全员行李、可等候到午餐的车，确认车辆和报价后再定。若只打车，先在函馆机场存箱，游园后回机场取箱，再直奔餐厅，取消午餐前散步。</li>
               <li><strong>约 11:00 · 八幡坂上端</strong>　车能等且路面好，就在坡顶人行道看海、拍合照。留 15–20 分钟，再坐车到餐厅。雪大或时间紧就跳过。</li>
               <li data-audience="guide">餐厅在二十间坂。约 11:45 到附近整理衣物，12:00 开门后由一人先向店员说明寄存，其余人再卸箱。餐厅已同意用餐期间存放行李，不提前拖箱逛街。</li>
-              <li data-audience="guest">12:00 · 日式法餐，六人圣诞午餐（已订）。</li>
+
               <li data-audience="guide"><strong>12:00 · maison FUJIYA Hakodate（已订）</strong>　6 人圣诞午餐，每位 ¥15,000。以北海道和道南当季食材做现代法餐。请准时，取消或变更至少提前 3 天。</li>
               <li><strong>午餐后入住休息：</strong>民宿 <strong>14:00 起可入住</strong>，不必赶着两点整到；下午按体力决定是否出门。</li>
               <li data-audience="guide">若上午没去八幡坂，午后入住再按体力决定。优先午睡，函馆山不排固定行程。</li>
               <li><strong>17:00–17:15 · 金森红砖仓库海湾</strong>　提前找能看见海上圣诞树的位置。17:45 暂时熄灯，<strong>18:00 再点灯和特别烟花</strong>。想看红树可留到 18:30，冷了就先去吃饭。</li>
-              <li data-audience="guide">收官夜周边有交通管制。想拍前排可提早到 16:45，普通观看不用久站。<a href="https://www.hakobura.jp/events/371">圣诞活动公告</a></li>
+              <li data-audience="guide">收官夜周边有交通管制。想拍前排可提早到 16:45，普通观看不用久站。<a href="https://www.visit-hokkaido.jp/cn/event/detail_11022.html">函馆梦幻圣诞节</a></li>
             </ul>
-            <div class="routes"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%87%BD%E9%A4%A8%E5%B8%82%E7%86%B1%E5%B8%AF%E6%A4%8D%E7%89%A9%E5%9C%92">温泉猴</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%87%BD%E9%A4%A8%20%E5%85%AB%E5%B9%A1%E5%9D%82%20%E5%9D%82%E4%B8%8A">八幡坂</a><a href="https://www.google.com/maps/search/?api=1&amp;query=maison%20FUJIYA%20Hakodate%20%E5%85%83%E7%94%BA17-17">圣诞午餐</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%87%91%E6%A3%AE%E8%B5%A4%E3%83%AC%E3%83%B3%E3%82%AC%E5%80%89%E5%BA%AB%20%E5%87%BD%E9%A4%A8">红砖仓库</a></div>
+            <div class="routes"><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E5%87%BD%E9%A4%A8%E5%B8%82%E7%86%B1%E5%B8%AF%E6%A4%8D%E7%89%A9%E5%9C%92">温泉猴</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E5%87%BD%E9%A4%A8%20%E5%85%AB%E5%B9%A1%E5%9D%82%20%E5%9D%82%E4%B8%8A">八幡坂</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=maison%20FUJIYA%20Hakodate%20%E5%85%83%E7%94%BA17-17">圣诞午餐</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E9%87%91%E6%A3%AE%E8%B5%A4%E3%83%AC%E3%83%B3%E3%82%AC%E5%80%89%E5%BA%AB%20%E5%87%BD%E9%A4%A8">红砖仓库</a></div>
             <details class="ask"><summary>给司机看 · 八幡坂到午餐</summary><p lang="ja">八幡坂の上のほうで、安全に降りられる場所で写真を撮りたいです。その後、12時の予約に間に合うよう、元町17番17号のメゾン フジヤまでお願いします。</p></details>
             <p class="stay"><strong>住宿</strong>　函馆民宿，12/25 入住，12/26 退房。详细地址见家庭群或入住订单。</p>
           </div>
@@ -455,12 +487,20 @@
             <img src="assets/hokkaido-winter.svg" width="1000" height="600" alt="北海道冬日原创插画：雪山、海湾与暖灯小屋" loading="lazy" decoding="async">
             <figcaption>HOKKAIDO · 一路向札幌</figcaption>
           </figure>
-          <div>
+          <div class="family-day" data-audience="guest">
+                      <h3>函馆朝市 → 札幌</h3>
+                      <p><span class="when">约 07:30</span>从民宿出发，逛朝市、吃海鲜早餐。</p>
+                      <p><span class="when">10:45–14:41</span>坐北斗 9 号直达札幌。</p>
+                      <p>下午休息，傍晚有兴致就一起看灯饰。</p>
+                      <p class="stay">今晚住札幌站北口的 Comfort 酒店</p>
+                    </div>
+                    <div data-audience="guide">
             <h3>函馆朝市 → 札幌（直达）</h3>
             <ul class="plan-list">
-              <li><strong>08:00 带齐行李退房</strong>　打车到 JR 函馆站，先寄存大箱、取票，再轻装逛朝市。预计 08:30–09:30 吃海鲜早餐。</li>
-              <li><strong>09:45 回函馆站会合</strong>　买车上便当、取行李，约 10:15 到站台候车。</li>
-              <li data-audience="guide">提前确认车辆能装下所有箱子。车站 2 楼有大柜，留一人协调存箱、一人同时去指定席售票机取六人纸票。带确认邮件里的二维码或取票码，不能直接扫码进站。柜满可试朝市「どんぶり横丁」，或分组看箱、轮流吃饭。</li>
+              <li><strong>建议 07:30 轻装出发</strong>　前一晚整理行李，早上大箱先留在民宿，随身带证件和贵重物品。约 07:45–09:45 在朝市吃海鲜、逛摊位。营业时间各店不同。</li>
+              <li><strong>约 09:05 分工</strong>　提前约好能装下全部箱子的车。一人打车回民宿取箱，检查房间，争取 09:30 前退房发车。另一人陪家人逛朝市。若需两人搬箱，安排家人在约好的店内休息。民宿公开退房时间为 10:00，以入住订单为准。</li>
+              <li><strong>09:50 函馆站内会合</strong>　先到的人负责取六人纸票，带好确认邮件中的二维码或取票码，不能直接扫码进站。约 10:15 到站台。若未约妥取箱车或雪大，采用下面的备选方案。</li>
+              <li><strong>备选 · 全员带箱直达车站</strong>　07:30 退房，按箱数提前安排车辆。乐乐和超分头存箱、取票，约 08:00–09:45 逛市场。站内二楼有 65 个较高的大柜（高 86 × 宽 44 × 深 65 厘米，¥800）。柜满可看朝市盖饭横丁的 11 个大柜（93 × 44 × 60 厘米，¥500）。按实际空位和箱子尺寸决定，必要时两人轮流看箱。</li>
               <li><strong>10:45 函馆 → 14:41 札幌</strong> · 特急北斗 9 号 <span class="status confirmed">六人指定席已订</span>（3 小时 56 分，无需换车）。</li>
               <li><strong>7 号车厢：</strong>4A、4B、4C、5B、6B、7A。</li>
               <li data-audience="guide">六位成人共 ¥58,620（每人 ¥9,770），含全程基本乘车券及指定席特急券。</li>
@@ -471,7 +511,7 @@
               <p><strong>12/26 入住 → 12/28 退房，共 2 晚</strong>；3 间禁烟双床房，每间登记 2 位成人，共 6 人。</p>
               <p>15:00 起入住，退房日 10:00 前退房。酒店咖啡区 14:00–17:00 有免费甜点。</p>
               <p><strong>傍晚二选一</strong>　精神好就去白色恋人公园看 50 周年灯饰（16:00–19:00）。雪大或累了就逛札幌站、看南口灯饰。晚餐随意，烤羊肉排队久就换一家。</p>
-              <div class="routes"><a href="https://www.google.com/maps/search/?api=1&amp;query=JR%E5%87%BD%E9%A4%A8%E9%A7%85">函馆站</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%87%BD%E9%A6%86%E6%9C%9D%E5%B8%82">函馆朝市</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B3%E3%83%B3%E3%83%95%E3%82%A9%E3%83%BC%E3%83%88%E3%83%9B%E3%83%86%E3%83%ABERA%E6%9C%AD%E5%B9%8C%E5%8C%97%E5%8F%A3">札幌酒店</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%99%BD%E3%81%84%E6%81%8B%E4%BA%BA%E3%83%91%E3%83%BC%E3%82%AF">白色恋人公园</a></div>
+              <div class="routes"><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=JR%E5%87%BD%E9%A4%A8%E9%A7%85">函馆站</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E5%87%BD%E9%A6%86%E6%9C%9D%E5%B8%82">函馆朝市</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E3%82%B3%E3%83%B3%E3%83%95%E3%82%A9%E3%83%BC%E3%83%88%E3%83%9B%E3%83%86%E3%83%ABERA%E6%9C%AD%E5%B9%8C%E5%8C%97%E5%8F%A3">札幌酒店</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E7%99%BD%E3%81%84%E6%81%8B%E4%BA%BA%E3%83%91%E3%83%BC%E3%82%AF">白色恋人公园</a></div>
               <div data-audience="guide">
                 <p><strong>免费取消期限：</strong>2026/12/24 16:00（日本当地时间）；如需调整预订，请在此前处理。</p>
                 <p><strong>早餐：</strong>邮件未明确本订单是否包含早餐；酒店列示成人早餐每人 ¥1,800，请确认后再安排。</p>
@@ -493,19 +533,26 @@
             <img src="assets/otaru-canal.svg" width="1000" height="600" alt="小樽运河原创插画：蓝调暮色、积雪仓库、游船与暖黄路灯" loading="lazy" decoding="async">
             <figcaption>OTARU · 等一盏运河边的灯</figcaption>
           </figure>
-          <div>
+          <div class="family-day" data-audience="guest">
+                                          <h3>小樽 · 海鲜、甜点和运河夜景</h3>
+                                          <p><span class="when">约 10:00</span>从札幌出发，坐 JR 快速列车直达，单程约 40 分钟。</p>
+                                          <p>逛音乐盒堂和堺町通，吃海鲜、尝甜点。</p>
+                                          <p><span class="when">16:00</span>中央桥集合，一起坐船看运河夜景。晚上一起吃蟹宴。</p>
+                                          <p class="stay">今晚仍住札幌站北口的 Comfort 酒店</p>
+                                        </div>
+                                        <div data-audience="guide">
             <h3>小樽慢游 <span class="status confirmed">16:30 运河游船已订</span></h3>
             <ul class="plan-list">
-              <li><strong>约 10:00 从札幌出发</strong>　坐 JR 到小樽站，打车到音乐盒堂，从堺町通往运河一路慢逛。中午吃海鲜，下午逛北一硝子、吃 LeTAO，留时间坐下喝咖啡。</li>
-              <li data-audience="guide"><a href="https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html">JR 快速 Airport</a> 自由席单程每人 ¥800，可当日买票或每人刷自己的交通卡。要六人都有指定座位，可提前订 4 号车 u 座，普通票价合计每人单程 ¥1,800。雪天出发前查<a href="https://www3.jrhokkaido.co.jp/webunkou/index_tc.html">列车运行情况</a>。</li>
+              <li><strong>约 10:00 从札幌出发</strong>　JR 直达，快速列车单程约 35–41 分钟，普通列车约 45–55 分钟。到小樽站后打车到音乐盒堂，从堺町通往运河一路慢逛。中午吃海鲜，下午逛北一硝子、吃 LeTAO，留时间坐下喝咖啡。</li>
+              <li data-audience="guide"><a href="https://www.jrhokkaido.co.jp/global/cn/ticket/regular/index.html">JR 北海道中文票价表</a>　快速列车自由席单程每人 ¥800，可当日买票或每人刷自己的交通卡。要六人都有指定座位，可提前订 4 号车 u 座，含车票共每人单程 ¥1,800。去程参考 10:00–10:41，回程参考 18:00–18:35，均为示例。出发前查<a href="https://www3.jrhokkaido.co.jp/webunkou/index_sc.html">列车运行情况</a>。</li>
               <li><strong>15:30 左右</strong>　到运河附近，顺路逛蜡烛市集。先上洗手间，往中央桥码头走。</li>
               <li><strong>16:00–16:10 中央桥集合</strong>　16:15 开始登船准备。网上预付的电子票请打开原票，截图无效。现场付款须提前到窗口办手续。</li>
               <li><strong>16:30–约 17:10 · 小樽运河夜游</strong>　下船后如果晚餐时间和天气允许，再去 Otaru Port Square 看蜡烛节最后一晚。赶时间就直接去车站。</li>
               <li><strong>晚餐 · 蟹宴</strong> <span class="status confirmed">已订</span>　店名、时间及集合地点待补充。</li>
-              <li data-audience="guide">返程按新餐厅的时间和位置倒推。若在札幌市区且晚餐在 19:30 或之后，可参考 18:00 小樽发、18:35 到札幌的快速列车，出发前再查当天时刻。餐厅更早或遇到晚点就跳过下船后的灯会。</li>
-              <li data-audience="guide">雪大或停航就留在室内逛店，提前回札幌。<a href="https://otaru.cc/about/">登船说明</a> · <a href="https://otaru-canal.jp/100th/candle-night-2026/">蜡烛节公告</a></li>
+              <li data-audience="guide">返程按新餐厅的时间和位置倒推。从码头到小樽站另留约 20 分钟，抵达札幌后再预留去餐厅的时间。餐厅更早或遇到晚点就跳过下船后的灯会。</li>
+              <li data-audience="guide">雪大或停航就留在室内逛店，提前回札幌。<a href="https://otaru.cc/zh/about/">登船说明（繁中）</a> · <a href="https://otaru-canal.jp/100th/candle-night-2026/">蜡烛节公告（日文）</a></li>
             </ul>
-            <div class="routes"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%8F%E6%A8%BD%E3%82%AA%E3%83%AB%E3%82%B4%E3%83%BC%E3%83%AB%E5%A0%82%20%E6%9C%AC%E9%A4%A8">音乐盒堂</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%8F%E6%A8%BD%20%E5%8C%97%E4%B8%80%E7%A1%9D%E5%AD%90%E4%B8%89%E5%8F%B7%E9%A4%A8">北一硝子</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%8F%E6%A8%BD%E9%81%8B%E6%B2%B3%E3%82%AF%E3%83%AB%E3%83%BC%E3%82%BA%20%E4%B8%AD%E5%A4%AE%E6%A9%8B">中央桥码头</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8A%E3%81%9F%E3%82%8B%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2">蜡烛节</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%8F%E6%A8%BD%E9%A7%85">小樽站</a></div>
+            <div class="routes"><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E5%B0%8F%E6%A8%BD%E3%82%AA%E3%83%AB%E3%82%B4%E3%83%BC%E3%83%AB%E5%A0%82%20%E6%9C%AC%E9%A4%A8">音乐盒堂</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E5%B0%8F%E6%A8%BD%20%E5%8C%97%E4%B8%80%E7%A1%9D%E5%AD%90%E4%B8%89%E5%8F%B7%E9%A4%A8">北一硝子</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E5%B0%8F%E6%A8%BD%E9%81%8B%E6%B2%B3%E3%82%AF%E3%83%AB%E3%83%BC%E3%82%BA%20%E4%B8%AD%E5%A4%AE%E6%A9%8B">中央桥码头</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E3%81%8A%E3%81%9F%E3%82%8B%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2">蜡烛节</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E5%B0%8F%E6%A8%BD%E9%A7%85">小樽站</a></div>
             <p class="stay"><strong>继续住宿：</strong>Comfort Hotel ERA Sapporo North，第 2 晚；次日 10:00 前退房。</p>
           </div>
         </div>
@@ -516,21 +563,28 @@
           <h2 id="title-28">12 月 28 日</h2><span class="weekday">2026 · 周一</span>
           <span class="stage-label">六人同行 · 定山溪温泉</span>
         </div>
-        <div class="shared-card illustrated-plan">
+        <div id="bus-north" class="shared-card illustrated-plan">
           <figure class="trip-art">
             <img src="assets/onsen-retreat.svg" width="1000" height="600" alt="雪中温泉原创插画：松林、日式旅馆和氤氲的露天汤池" loading="lazy" decoding="async">
             <figcaption>JOZANKEI · 把冬天泡进温泉</figcaption>
           </figure>
-          <div>
+          <div class="family-day" data-audience="guest">
+            <h3>定山溪 · 看雪泡温泉</h3>
+            <p><span class="when">10:00 前</span>退房，上午在札幌站附近休息、吃午饭。</p>
+            <p><span class="when">12:40</span>在札幌站北口团体巴士乘车处集合，一起去温泉酒店。</p>
+            <p>下午在房间泡温泉、看雪，晚餐在酒店吃。</p>
+            <p class="stay">今晚住奥定山溪温泉佳松御苑</p>
+          </div>
+          <div data-audience="guide">
             <h3>奥定山溪温泉 佳松御苑 <span class="status confirmed">住宿已订</span></h3>
             <ul class="plan-list">
               <li><strong>10:00 前退房</strong>　酒店有免费自助行李寄存。上午安排待定，想休息可留在酒店咖啡区。</li>
               <li data-audience="guide">上午备选为札幌站大丸百货食品层和附近早午餐。Costco 暂不排入时间表，之后再商量。建议 12:10 回酒店取行李。</li>
-              <li id="bus-north"><strong>12:40 带齐行李集合 · JR 札幌站北口团体巴士乘车处</strong>　认准「団体バス乗り場」。从车站里面向外走出北口，往右手边（东侧）走，经过普通公交站，找团体大巴停靠区。若从酒店沿站外过来，朝东检票口北侧方向走即可。</li>
+              <li><strong>12:40 带齐行李集合 · JR 札幌站北口团体巴士乘车处</strong>　认准「団体バス乗り場」。从车站里面向外走出北口，往右手边（东侧）走，经过普通公交站，找团体大巴停靠区。若从酒店沿站外过来，朝东检票口北侧方向走即可。</li>
               <li><strong>13:00 发车 → 约 14:15 到佳松御苑</strong> <span class="status confirmed">免费接驳已订</span>　与 Grand Brissen Hotel 定山溪共用车，约 14:00 第一站先别下，第二站才是佳松御苑。</li>
               <li>3 间房、6 位成人。下午泡温泉、看雪。酒店常规晚餐为北海道食材的意式套餐，次晨日式早餐，具体以预订为准。</li>
             </ul>
-            <div class="routes"><a href="https://www.kashogyoen.jp/ch/access/">酒店中文乘车图</a><a href="https://www.grandblissen.jp/assets/pdf/bus.pdf">找图中右侧粉色区域</a><a href="https://www.google.com/maps/search/?api=1&amp;query=JR%E6%9C%AD%E5%B9%8C%E9%A7%85%20%E5%8C%97%E5%8F%A3%20%E5%9B%A3%E4%BD%93%E3%83%90%E3%82%B9%E4%B9%97%E3%82%8A%E5%A0%B4">团体巴士区导航</a></div>
+            <div class="routes"><a href="https://www.kashogyoen.jp/zh/access/">酒店中文乘车图</a><a href="https://www.grandblissen.jp/assets/pdf/bus.pdf">乘车图原件（日文，见右侧粉色区）</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=JR%E6%9C%AD%E5%B9%8C%E9%A7%85%20%E5%8C%97%E5%8F%A3%20%E5%9B%A3%E4%BD%93%E3%83%90%E3%82%B9%E4%B9%97%E3%82%8A%E5%A0%B4">团体巴士区导航</a></div>
             <details class="ask"><summary>问路 · 给车站工作人员看</summary><p lang="ja">札幌駅北口の団体バス乗り場はどちらですか？ 13時発の奥定山渓温泉「佳松御苑」の送迎バスを予約しています。</p></details>
             <details class="ask"><summary>上车前 · 给司机看</summary><p lang="ja">このバスは佳松御苑に行きますか？ 6名で予約しています。</p></details>
             <p class="stay"><strong>住宿</strong>　奥定山渓温泉 佳松御苑 · Kasho Gyoen</p>
@@ -549,13 +603,19 @@
               <img src="assets/chitose-airport.svg" width="1000" height="600" alt="新千岁机场原创插画：落地窗外的雪山与飞机，窗边一杯热咖啡" loading="lazy" decoding="async">
               <figcaption>NEW CHITOSE · 告别雪国，飞回东京</figcaption>
             </figure>
-            <div>
+            <div class="family-day" data-audience="guest">
+              <h3>北海道 → 东京</h3>
+              <p><span class="when">10:30</span>从温泉酒店出发，到新千岁机场吃午饭、逛逛。</p>
+              <p><span class="when">17:30–19:10</span>飞往东京羽田，落地后有车接大家回民宿。</p>
+              <p class="stay">今晚住东京中野民宿</p>
+            </div>
+            <div data-audience="guide">
           <h3>早餐后休息，包车去机场 <span class="status confirmed">送机已订</span></h3>
           <p><strong>12/29 10:30 出发（日本时间）</strong>：奥定山溪温泉佳松御苑 → 新千岁机场国内线航站楼 D。六人乘坐 <strong>9 座中巴</strong>，出发前带齐行李、完成退房；具体上车位置在家庭群内通知。</p>
           <p>平台预计车程 <strong>82 分钟／69 公里</strong>，按此估算约 11:52 到达；实际到达时间受冬季路况影响，并非保证时间。抵达后先到国内线 <strong>2 楼 ANA 办理行李托运</strong>，再轻装吃午餐、休息和购物，不必托运后立即过安检。</p>
-          <p><strong>约 12:30 午餐</strong>　首选国内线 3 楼 <a href="https://www.hokkaido-airports.com/ja/new-chitose/spend/shop/214/">lavi 汤咖喱</a>，想吃清淡些可点鸡肉蔬菜、选低辣。队长就改吃拉面或便当。</p>
+          <p><strong>约 12:30 午餐</strong>　首选国内线 3 楼 <a href="https://www.hokkaido-airports.com/zh-CHS/new-chitose/spend/shop/214/">lavi 汤咖喱</a>，想吃清淡些可点鸡肉蔬菜、选低辣。排队太久就改吃拉面或便当。</p>
           <p><strong>下午购物、休息</strong>　晚餐可以提前在机场吃，也可以买普通便当、饭团带上飞机。ANA 国内线经济舱提供饮料，不安排免费正餐。</p>
-          <p data-audience="guide"><strong>PP 备选 · 14:30–15:30</strong>　跟着国际线指示走到安检前 4 楼 Portom 酒店内的 <a href="https://www.hokkaido-airports.com/en/new-chitose/spend/shop/304/">Cafe Sky Library</a>。国内线旅客可凭当日登机牌和适用 PP 使用。每卡最多带两位同行者，六人需至少两位持卡人，费用看各卡权益。若排队或不想走远就留在国内线，买便当避开自热款。</p>
+          <p data-audience="guide"><strong>PP 备选 · 14:30–15:30</strong>　跟着国际线指示走到安检前 4 楼 Portom 酒店内的 <a href="https://www.hokkaido-airports.com/zh-CHS/new-chitose/spend/shop/304/">天空图书馆咖啡厅（Cafe Sky Library）</a>。国内线旅客可凭当日登机牌和适用 PP 使用。每卡最多带两位同行者，六人需至少两位持卡人，费用看各卡的<a href="https://www.prioritypass.com/zh-CN/lounges/japan/sapporo-new-chitose/cts3-cafe-sky-library">中文 PP 权益说明</a>。若排队或不想走远就留在国内线，买便当避开自热款。</p>
           <p><strong>建议 16:15 左右开始安检</strong>，随后前往登机口，搭乘 17:30 的 NH074；这是六人同行的预留时间，并非航空公司截止时间。药物、充电宝和当天要用的物品请留在随身包内。</p>
             </div>
           </div>
@@ -564,11 +624,11 @@
             <p><strong>订单费用：</strong>在线付人民币 ¥1,550；高速费、冬季附加费是否包含需核对费用明细。</p>
             <p><strong>司机信息：</strong>平台提示 12/29 08:30 前更新并短信通知（日本时间）；当天留意消息并确认酒店上车点。</p>
             <p><strong>取消与等候：</strong>12/28 10:30 前可免费取消（日本时间）；免费等待 30 分钟，请仍按预约时间准时出发。</p>
-            <p><strong>提前托运：</strong>按 <a href="https://ana-support.my.site.com/jajp/s/article/answers3912ja">ANA 国内线说明</a>，原则上乘机当天从柜台营业起即可托运，无需等到起飞前两三小时；部分机场有例外。<a href="https://www.ana.co.jp/ja/jp/guide/prepare/airport-guide/domestic/spk/">新千岁 ANA 柜台</a>公布营业时间为 06:30–21:25，托运位于 2 楼。先完成值机，符合条件的箱子可使用 <a href="https://www.ana.co.jp/ja/jp/guide/boarding-procedures/baggage/domestic/baggagedrop/">ANA BAGGAGE DROP</a>；超尺寸、超额等情况转人工柜台，额度按各人机票核对。特殊运行调整以现场通知为准。</p>
+            <p><strong>提前托运</strong>　先完成值机。按 <a href="https://ana-support.my.site.com/jajp/s/article/answers3912ja">ANA 说明（日文）</a>，原则上乘机当天柜台营业后即可托运，特殊调整以现场为准。去<a href="https://www.hokkaido-airports.com/zh-CHS/new-chitose/airport/dmstc/departure/">新千岁国内线出发大厅</a>二楼，符合条件的箱子可使用 <a href="https://www.ana.co.jp/zh/cn/guide/boarding-procedures/baggage/domestic/baggagedrop/">自助行李托运设备</a>。超尺寸、超额等情况请到人工柜台办理。<a href="https://www.ana.co.jp/zh/cn/guide/boarding-procedures/baggage/domestic/checked-in/">查看托运行李规定</a>。</p>
             <p>ANA 提示新千岁安检区域施工，可能排队；当天留意排队情况，必要时提前结束购物。</p>
           </div>
         </div>
-        <article class="shared-card shared-flight">
+        <article data-audience="guide" class="shared-card shared-flight">
           <div class="shared-label">全部六人 <span class="status confirmed">机票已订</span></div>
           <h3>札幌新千岁 → 东京羽田</h3>
           <div class="flight">全日空 ANA · NH074 · 日本当地时间</div>
@@ -580,8 +640,8 @@
           </div>
           <p><strong>19:10 航班抵达羽田后 · 接机</strong> <span class="status confirmed">已订</span>　六人乘 10 座车前往东京民宿；领取行李后与司机会合，具体接车时间及航站楼以订单和航班当天信息为准。</p>
           <p class="stay"><strong>东京住宿</strong>　中野区民宿，12/29 入住、1/1 退房，共 3 晚。门牌和入住方式见家庭群或订单。</p>
-          <p><strong>到家后顺手采购</strong>　派两人去<a href="https://www.maruetsu.co.jp/store/9471/">マルエツ 新井薬師前店</a>买早餐、干荞麦面、面汁、饮料和零食，顺便看 12/31 闭店公告。其他人先入住休息。</p>
-          <div class="routes"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9E%E3%83%AB%E3%82%A8%E3%83%84%20%E6%96%B0%E4%BA%95%E8%96%AC%E5%B8%AB%E5%89%8D%E5%BA%97">超市导航</a></div>
+          <p><strong>到家后顺手采购</strong>　派两人去<a href="https://www.maruetsu.co.jp/store/9471/">新井药师前超市 Maruetsu（日文）</a>买早餐、干荞麦面、面汁、饮料和零食，顺便看 12/31 闭店公告。其他人先入住休息。</p>
+          <div class="routes"><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E3%83%9E%E3%83%AB%E3%82%A8%E3%83%84%20%E6%96%B0%E4%BA%95%E8%96%AC%E5%B8%AB%E5%89%8D%E5%BA%97">超市导航</a></div>
           <p data-audience="guide">送机已固定为 10:30，上午不安排雪景漂流，避免影响退房和乘车。到机场先托运行李，再吃饭、买海鲜及 Royce、LeTAO、白色恋人等伴手礼；托运后购买的物品需按随身行李规定携带。</p>
         </article>
       </section>
@@ -596,27 +656,34 @@
             <img src="assets/tokyo-stroll.svg" width="1000" height="600" alt="东京散步原创插画：红灯笼、街角咖啡店和冬日暖阳" loading="lazy" decoding="async">
             <figcaption>TOKYO STROLL · 走走停停，喝杯咖啡</figcaption>
           </figure>
-          <div>
+          <div class="family-day" data-audience="guest">
+            <h3>东京 · 涩谷、浅草寺和银座</h3>
+            <p><span class="when">上午</span>从民宿坐车去涩谷，看忠犬八公和十字路口。</p>
+            <p><span class="when">12:00</span>在惠比寿分两组吃寿司和鳗鱼饭。鳗鱼组饭后可在同层看东京塔。</p>
+            <p>下午逛浅草寺和银座，晚上一起吃烧肉。</p>
+            <p class="stay">今晚继续住中野民宿</p>
+          </div>
+          <div data-audience="guide">
             <h3>涩谷 · 惠比寿午餐 · 浅草寺 · 银座 <span class="status confirmed">包车已订</span></h3>
             <p><strong>7 座车 · 10 小时</strong>，民宿接送，具体用车起止时间待与司机确认。下方为计划时间（日本时间），午晚餐预约不变。</p>
             <ul class="plan-list">
               <li><strong>09:30 出发 · 约 10:00–11:15 涩谷</strong>　拟从中野乘包车看忠犬八公像、十字路口，逛商场或喝咖啡。出发时间待司机确认。</li>
               <li><strong>11:15 · 分组前往惠比寿</strong>　请包车司机按路况分别送两组至午餐餐厅，预留到店时间。</li>
-              <li data-audience="guest"><strong>12:00 · 日式寿司</strong>　寿司组 3 人午餐 <span class="status confirmed">已订</span>。</li>
+
               <li data-audience="guide"><strong>12:00 · 鮨くりや川 Sushi Kuriyakawa（已订，日本时间）</strong>　寿司组 3 人；座位及套餐价格待按该店订位确认单核对。</li>
-              <li data-audience="guest"><strong>12:00 · 鳗鱼饭</strong>　另外 3 人在惠比寿用餐，靠窗餐桌 <span class="status confirmed">已订</span>。</li>
+
               <li data-audience="guide"><strong>12:00 · うなぎ四代目菊川 惠比寿 Garden Place 店（38 楼）</strong>　3 人，靠窗餐桌 <span class="status confirmed">已订</span>。Reserve with Google 确认邮件已收到：12/29 19:00（美国太平洋时间）即 12/30 12:00（日本时间）。繁忙时限时 90 分钟；服务费 10%。一休渠道所示当天取消费 ¥5,000/人（3 人 ¥15,000），提前取消规则未注明；以最终确认单为准。</li>
-              <li><strong>13:30–14:15 · 免费观景、会合</strong>　鳗鱼组吃完饭留在惠比寿 Garden Place 塔楼 38 层，去同层 <a href="https://gardenplace.jp/special_topic/detail/topofyebisu">SKY LOUNGE 展望区</a>看东京塔。等寿司组吃完，再按司机指引会合。</li>
+              <li><strong>13:30–14:15 · 免费观景、会合</strong>　鳗鱼组吃完饭留在惠比寿 Garden Place 塔楼 38 层，去同层 <a href="https://gardenplace.jp/special_topic/detail/topofyebisu">免费观景台（日文）</a>看东京塔。等寿司组吃完，再按司机指引会合。</li>
               <li><strong>约 15:00–16:30 · 浅草寺</strong>　尽量在本堂北侧附近下车，按本堂 → 宝藏门 → 仲见世商店街 → 雷门走一趟。先参观 17:00 关门的本堂，再慢慢逛。雷门附近会合，具体上下车位置听司机安排。</li>
               <li data-audience="guide">若北侧临停不便，也可从雷门进、本堂北侧接。请司机在下车前发接人定位，尽量避免走回头路。</li>
               <li><strong>16:30–17:00 · 前往银座</strong>　乘包车前往，实际时间随路况调整。</li>
               <li><strong>17:00–19:45 · 银座</strong>　先找咖啡店休息，再自由逛银座三越、GINZA SIX 等；不强求丸之内或东京站。</li>
-              <li data-audience="guest"><strong>20:00 银座晚餐</strong>　日式烧肉，6 人独立包间 <span class="status confirmed">已订</span></li>
+
               <li data-audience="guide"><strong>20:00 银座晚餐</strong>　焼肉うしごろ 銀座並木通り店（Ginza Namiki St.），6 人独立包间 <span class="status confirmed">已订</span></li>
               <li><strong>约22:00 · 回中野 Airbnb</strong>　若 10 小时包车服务已结束，晚餐后另行打车回民宿。</li>
               <li data-audience="guide">如按原计划 09:30 开始用车，10 小时服务至 19:30，晚餐后返程不在此时段内。确认实际起止时间、晚餐前下车及是否需要另约返程；不默认已订延时服务。</li>
               </ul>
-              <div class="routes"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B8%8B%E8%B0%B7%20%E3%83%8F%E3%83%81%E5%85%AC%E5%83%8F">八公像</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%81%B5%E6%AF%94%E5%AF%BF%20%E9%AE%A8%20%E3%81%8F%E3%82%8A%E3%82%84%E5%B7%9D">寿司</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%86%E3%81%AA%E3%81%8E%E5%9B%9B%E4%BB%A3%E7%9B%AE%E8%8F%8A%E5%B7%9D%20%E6%81%B5%E6%AF%94%E5%AF%BF%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9%E5%BA%97">鳗鱼饭</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%85%E8%8D%89%E5%AF%BA%20%E6%9C%AC%E5%A0%82">本堂</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%85%E8%8D%89%E5%AF%BA%20%E9%9B%B7%E9%96%80">雷门</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%84%BC%E8%82%89%E3%81%86%E3%81%97%E3%81%94%E3%82%8D%20%E9%8A%80%E5%BA%A7%E4%B8%A6%E6%9C%A8%E9%80%9A%E3%82%8A%E5%BA%97">晚餐</a></div>
+              <div class="routes"><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E6%B8%8B%E8%B0%B7%20%E3%83%8F%E3%83%81%E5%85%AC%E5%83%8F">八公像</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E6%81%B5%E6%AF%94%E5%AF%BF%20%E9%AE%A8%20%E3%81%8F%E3%82%8A%E3%82%84%E5%B7%9D">寿司</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E3%81%86%E3%81%AA%E3%81%8E%E5%9B%9B%E4%BB%A3%E7%9B%AE%E8%8F%8A%E5%B7%9D%20%E6%81%B5%E6%AF%94%E5%AF%BF%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9%E5%BA%97">鳗鱼饭</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E6%B5%85%E8%8D%89%E5%AF%BA%20%E6%9C%AC%E5%A0%82">本堂</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E6%B5%85%E8%8D%89%E5%AF%BA%20%E9%9B%B7%E9%96%80">雷门</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E7%84%BC%E8%82%89%E3%81%86%E3%81%97%E3%81%94%E3%82%8D%20%E9%8A%80%E5%BA%A7%E4%B8%A6%E6%9C%A8%E9%80%9A%E3%82%8A%E5%BA%97">晚餐</a></div>
               <details class="ask"><summary>给司机看 · 浅草寺接送</summary><p lang="ja">できれば浅草寺の本堂の北側付近で、安全に降りられる場所をお願いします。仲見世を通って雷門まで歩きます。雷門付近で乗車できる場所を地図で教えていただけますか？</p></details>
             
           </div>
@@ -633,16 +700,22 @@
             <img src="assets/tokyo-night.svg" width="1000" height="600" alt="东京跨年原创插画：月光、灯火与红色东京塔" loading="lazy" decoding="async">
             <figcaption>TOKYO · 在灯火里迎接新年</figcaption>
           </figure>
-          <div>
+          <div class="family-day" data-audience="guest">
+            <h3>富士山与御殿场奥莱</h3>
+            <p><span class="when">上午</span>坐车去山中湖看富士山，天气好就到湖边拍全家福。</p>
+            <p>下午逛御殿场奥莱，晚上回民宿一起跨年。</p>
+            <p class="stay">今晚继续住中野民宿</p>
+          </div>
+          <div data-audience="guide">
             <h3>富士山＋御殿场奥特莱斯 <span class="status confirmed">包车已订</span></h3>
             <p><strong>7 座车 · 10 小时（日本时间）</strong>；民宿出发 → 富士山周边 → 御殿场奥特莱斯 → 民宿。具体出发及返回时间待与司机确认，富士山停留点随天气和路况调整。</p>
             <ul class="plan-list">
-              <li><strong>建议 08:00 出发</strong>　约 10:00 到山中湖长池亲水公园，湖边看富士山、拍全家福。出发前看<a href="https://lake-yamanakako.com/zekkei">富士山实时画面</a>。</li>
+              <li><strong>建议 08:00 出发</strong>　约 10:00 到山中湖长池亲水公园，湖边看富士山、拍全家福。出发前看<a href="https://lake-yamanakako.com/zekkei">富士山实时画面（日文）</a>。</li>
               <li><strong>11:00 左右 · 忍野八海可选</strong>　若堵车或天气差，直接去午餐和奥莱。大雪时听司机建议调整路线。</li>
-              <li><strong>约 12:15 午餐 · 13:15–15:15 御殿场奥莱</strong>　和司机约好停车区、集合时间。<a href="https://www.premiumoutlets.co.jp/gotemba/events/news17721.html">当天营业至 18:00</a>，计划 15:15 返程，争取 18:00 回中野。以路况和司机确认的用车时间为准。</li>
+              <li><strong>约 12:15 午餐 · 13:15–15:15 御殿场奥莱</strong>　<a href="https://www.premiumoutlets.co.jp/chs/gotemba/">御殿场奥莱中文官网</a>。和司机约好停车区、集合时间。<a href="https://www.premiumoutlets.co.jp/gotemba/events/news17721.html">当天营业至 18:00（日文公告）</a>，计划 15:15 返程，争取 18:00 回中野。以路况和司机确认的用车时间为准。</li>
               <li><strong>跨年晚餐</strong>　回家后两人去新井药师前超市补熟食、天妇罗、水果，其他人收拾行李。厨房可用就煮跨年荞麦面，晚归就用便利店便当、杯面。明早 09:00 准时出发。</li>
             </ul>
-            <div class="routes"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%B1%E4%B8%AD%E6%B9%96%20%E9%95%B7%E6%B1%A0%E8%A6%AA%E6%B0%B4%E5%85%AC%E5%9C%92">看富士山</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BF%8D%E9%87%8E%E5%85%AB%E6%B5%B7">忍野八海</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88">奥莱</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9E%E3%83%AB%E3%82%A8%E3%83%84%20%E6%96%B0%E4%BA%95%E8%96%AC%E5%B8%AB%E5%89%8D%E5%BA%97">民宿附近超市</a></div>
+            <div class="routes"><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E5%B1%B1%E4%B8%AD%E6%B9%96%20%E9%95%B7%E6%B1%A0%E8%A6%AA%E6%B0%B4%E5%85%AC%E5%9C%92">看富士山</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E5%BF%8D%E9%87%8E%E5%85%AB%E6%B5%B7">忍野八海</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88">奥莱</a><a href="https://www.google.com/maps/search/?api=1&amp;hl=zh-CN&amp;query=%E3%83%9E%E3%83%AB%E3%82%A8%E3%83%84%20%E6%96%B0%E4%BA%95%E8%96%AC%E5%B8%AB%E5%89%8D%E5%BA%97">民宿附近超市</a></div>
           </div>
         </div>
       </section>
@@ -652,7 +725,8 @@
           <h2 id="title-01">1 月 1 日</h2><span class="weekday">2027 · 周五</span>
           <span class="stage-label">成田 T1 返程 · 三组各自回家</span>
         </div>
-        <div class="meeting" style="margin: 0 0 12px"><strong>09:00 民宿出发（日本时间）</strong> <span class="status confirmed">送机已订</span>　六人乘 10 座车统一前往<strong>成田 NRT · T1，不是羽田 HND</strong>。最早航班 MF816 于 14:55 起飞。出发前完成退房、带齐全部行李，不另安排上午游览。</div>
+        <div data-audience="guest" class="meeting" style="margin:0 0 12px"><strong>09:00 从民宿出发</strong>，一起坐车去成田机场 T1。</div>
+        <div data-audience="guide" class="meeting" style="margin: 0 0 12px"><strong>09:00 民宿出发（日本时间）</strong> <span class="status confirmed">送机已订</span>　六人乘 10 座车统一前往<strong>成田 NRT · T1，不是羽田 HND</strong>。最早航班 MF816 于 14:55 起飞。出发前完成退房、带齐全部行李，不另安排上午游览。</div>
         <div class="cards">
           <article class="card us">
             <div class="owner">丁超乐乐组</div>
@@ -676,12 +750,12 @@
               <span class="arrow">→</span>
               <div><span class="clock">21:50</span><span class="airport">天府 TFU · T1</span><span class="date">中国时间 · 当日</span></div>
             </div>
-            <p class="note">票面托运行李：<strong>每人 2 件（2PC）</strong>。<br>单件重量限制请另向航司确认。</p>
+            <p data-audience="guide" class="note">票面托运行李：<strong>每人 2 件（2PC）</strong>。<br>单件重量限制请另向航司确认。</p>
             <div class="stay">
               <p><strong>当晚酒店已订：</strong>天府空港云享酒店（天府机场店）。</p>
-              <p><strong>1/1 入住 → 1/2 退房</strong>，云享尊悦双床房 1 间 1 晚，含 1/2 双人早餐，12:00 前退房。</p>
+              <p data-audience="guide"><strong>1/1 入住 → 1/2 退房</strong>，云享尊悦双床房 1 间 1 晚，含 1/2 双人早餐，12:00 前退房。</p>
               <p data-audience="guide">房费人民币 768 元，离店扣款。北京时间 1/1 09:00 前可免费取消。</p>
-              <p data-audience="guest">21:50 抵达成都后前往酒店休息，交通及入住细节将在家庭群内通知。</p>
+              <p data-audience="guest">抵达后住一晚，含次日早餐。</p>
               <p data-audience="guide">确认酒店接受晚到入住，并安排天府机场至酒店的交通。</p>
             </div>
           </article>
@@ -695,7 +769,8 @@
               <span class="arrow">→</span>
               <div><span class="clock">18:25</span><span class="airport">高崎 XMN · T3</span><span class="date">中国时间</span></div>
             </div>
-            <p class="note"><strong>厦门过夜中转 21 小时 35 分</strong><br>提供免费中转住宿。<br>行程单注明行李直挂；次日飞太原。</p>
+            <p data-audience="guest" class="note">厦门住一晚，次日飞太原。行李按行程单直挂。</p>
+            <p data-audience="guide" class="note"><strong>厦门过夜中转 21 小时 35 分</strong><br>提供免费中转住宿。<br>行程单注明行李直挂；次日飞太原。</p>
           </article>
         </div>
       </section>
@@ -709,12 +784,14 @@
           <article class="card us">
             <div class="owner">丁超乐乐组</div>
             <h3 class="route">返程结束 · 圣何塞</h3>
-            <p class="note">按行程于 <strong>1/1 08:20</strong> 抵达。<br>美国当地时间 · 本日无后续航班。</p>
+            <p data-audience="guest" class="note">元旦抵达圣何塞，今天没有航班。</p>
+                        <p data-audience="guide" class="note">按行程于 <strong>1/1 08:20</strong> 抵达。<br>美国当地时间 · 本日无后续航班。</p>
           </article>
           <article class="card cd">
             <div class="owner">超爸妈</div>
             <h3 class="route">成都酒店退房</h3>
-            <p class="note"><strong>1/2 退房：</strong>天府空港云享酒店（天府机场店）。<br>前一晚 1/1 21:50 抵达成都；本日无后续航班。</p>
+            <p data-audience="guest" class="note">早餐后退房，回家。</p>
+            <p data-audience="guide" class="note"><strong>1/2 退房：</strong>天府空港云享酒店（天府机场店）。<br>前一晚 1/1 21:50 抵达成都；本日无后续航班。</p>
           </article>
           <article class="card ty">
             <div class="owner">乐妈、小姨</div>
@@ -728,8 +805,8 @@
             </div>
           </article>
         </div>
-        <aside class="last-note">
-          <h3 data-audience="guest">出行提醒</h3>
+        <aside data-audience="guide" class="last-note">
+
           <h3 data-audience="guide">出发前记得确认</h3>
           <p data-audience="guide"><strong>免费中转住宿：</strong>12/23 福州（超爸妈）、12/23 厦门及 1/1 厦门（乐妈、小姨）均提供免费住宿；出发前确认酒店名称及入住方式。</p>
           <p><strong>行李与中转：</strong>福州去程不直挂；厦门去返程虽标注直挂，仍需向航司确认入境海关及过夜中转的提取要求。</p>
@@ -740,11 +817,11 @@
   <div class="shared-label">在日本 · 紧急联系</div>
   <h2 id="help-title">需要帮助时</h2>
   <div class="routes"><a href="tel:119">急救 / 火警 119</a><a href="tel:110">报警 110</a><a href="tel:+815038162787">中文旅客热线 050-3816-2787</a></div>
-  <p><a href="https://www.japan.travel/en/plan/hotline/">日本政府观光局 24 小时旅客热线</a>可协助处理突发情况。紧急时直接拨上方急救或报警电话。</p>
-  <div class="routes"><a href="tel:+81337415271">羽田美居</a><a href="tel:+81117467411">札幌酒店</a><a href="https://www.kashogyoen.jp/ch/access/">佳松御苑联系页</a></div>
-  <p>包车司机、民宿房东和家人的联系方式请从家庭群或订单查看。请提前把电话和住址保存在手机里。</p>
-  <div class="routes"><a href="https://www.jal.co.jp/">JAL 日航</a><a href="https://www.ana.co.jp/">ANA 全日空</a><a href="https://www3.jrhokkaido.co.jp/webunkou/index_tc.html">JR 运行情况</a></div>
-  <details class="ask"><summary>与家人走散时，给工作人员看</summary><p lang="ja">家族とはぐれてしまいました。中国語で対応できる方はいらっしゃいますか？ 案内所までの行き方を教えてください。</p></details>
+  <p data-audience="guide"><a href="https://www.japan.travel/tw/plan/hotline/">日本政府观光局 24 小时旅客热线（繁中）</a>可协助处理突发情况。紧急时直接拨上方急救或报警电话。</p>
+  <div data-audience="guide" class="routes"><a href="tel:+81337415271">羽田美居</a><a href="tel:+81117467411">札幌酒店</a><a href="https://www.kashogyoen.jp/zh/access/">佳松御苑中文指引</a></div>
+  <p data-audience="guide">包车司机、民宿房东和家人的联系方式请从家庭群或订单查看。请提前把电话和住址保存在手机里。</p>
+  <div data-audience="guide" class="routes"><a href="https://www.jal.co.jp/cn/zhcn/">日本航空</a><a href="https://www.ana.co.jp/zh/cn/">全日空</a><a href="https://www3.jrhokkaido.co.jp/webunkou/index_sc.html">JR 运行情况</a></div>
+  <details class="ask"><summary>走散时求助</summary><p lang="ja">家族とはぐれてしまいました。中国語で対応できる方はいらっしゃいますか？ 案内所までの行き方を教えてください。</p></details>
 </section>
       <section class="stage shared-card" id="shared-todos" aria-labelledby="todos-title" data-audience="guide">
         <div class="shared-label">导游待办 · 无需游客处理</div>
@@ -755,6 +832,7 @@
           <li><strong>12/24 日本时间 16:00 前：</strong>札幌酒店免费取消截止，如需变更预订请提前处理。</li>
           <li><strong>12/25 函馆用车</strong>　确认六人、全部箱子、游园时司机等候、八幡坂停靠和午餐送达时间。</li>
 <li><strong>出发前</strong>　把两处民宿地址、房东和司机联系方式私下发给家人。核对 PP 会员卡及带客权益。</li>
+<li><strong>12/26 取箱</strong>　核对民宿退房时间、回屋方式和所有箱子尺寸。提前确认取箱车辆的容量及等候安排，决定是否改用车站寄存。</li>
           <li><strong>12/26 铁路：</strong>函馆直达札幌的北斗 9 号六人指定席已订。使用新订单确认邮件中的二维码或取票码领取六人的纸票；核实原两段订单已取消及退款。</li>
 <li><strong>12/28 上午</strong>　之后再定早午餐和活动，12:10 取箱，12:40 札幌站北口团体巴士区会合。</li>
               <li><strong>12/27 蟹宴已订</strong>　补充新餐厅店名、位置、开餐时间，据此安排从小樽出发的车次。</li>
@@ -792,14 +870,23 @@
       });
       viewDescription.textContent = selected === 'guide'
         ? '导游版 · 行程、预订待办、候选方案与安排细节。'
-        : '游客版 · 看每天去哪、几点出发、住哪里。';
+        : '游客版 · 大家一起走，行程由乐乐和超安排。';
       if (updateUrl) {
         const url = new URL(window.location.href);
         if (selected === 'guest') url.searchParams.delete('view');
         else url.searchParams.set('view', selected);
         if (selected === 'guest' && url.hash === '#shared-todos') url.hash = '';
         window.history.replaceState(null, '', url.href);
-        if (section?.getClientRects().length) window.scrollBy(0, section.getBoundingClientRect().top - previousTop);
+        if (section?.getClientRects().length) {
+          const offset = section.getBoundingClientRect().top - previousTop;
+          if (selected === 'guest' && previousTop < (groupFilter.offsetHeight || 0)) {
+            section.scrollIntoView({block:'start'});
+          } else {
+            window.scrollBy(0, offset);
+          }
+        } else if (section) {
+          document.getElementById('jump').scrollIntoView({block:'nearest'});
+        }
       }
     }
 
