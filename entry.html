@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e5e8da">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>日本入境指南｜填表、通关与成田集合</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:76px;color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;font:18px/1.58 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#193c37;background:#e6efed;font-variant-numeric:tabular-nums}
+main{max-width:680px;min-height:100vh;margin:auto;background:#f4f8f6;--g:clamp(12px,4vw,24px)}
+[hidden]{display:none!important}
+h1,h2,h3,p,ol,dl,dd,blockquote{margin:0}
+p+p{margin-top:8px}
+header{position:relative;isolation:isolate;overflow:hidden;padding:25px var(--g) 24px;background:#e5e8da}
+header svg{position:absolute;right:-3.5%;top:50%;transform:translateY(-50%);width:53%;max-width:255px;height:auto;z-index:-1}
+header p{color:#365b50;font-size:16px;font-weight:650}
+h1{font-size:clamp(25px,7.5vw,36px);line-height:1.45;letter-spacing:.02em;margin:4px 0}
+a{color:#096653;text-underline-offset:4px}
+a,button,summary{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+nav{position:sticky;top:0;z-index:4;background:white;display:flex;justify-content:space-evenly;box-shadow:0 2px 10px #274e4410;border-bottom:1px solid #dae6df}
+nav a{flex:1;font-weight:650;text-decoration:none;display:flex;align-items:center;justify-content:center;min-height:54px;padding:5px 0;font-size:17px}
+nav a:active,nav a:hover{background:#e4f1ed}
+section{margin:18px var(--g);background:white;border:1px solid #d6e4dd;border-radius:18px;overflow:hidden}
+h2{display:flex;align-items:center;font-size:21px;line-height:1.5;background:#e1f0e9;color:#124f45;padding:13px 16px}
+h2 b{font-size:16px;border-radius:50%;background:#176d5b;color:white;display:inline-flex;align-items:center;justify-content:center;min-width:29px;height:29px;margin-right:10px}
+.inside{padding:16px}
+.button{display:flex;justify-content:center;align-items:center;text-decoration:none;padding:12px 8px;min-height:50px;border-radius:12px;color:white;background:#116657;font-weight:650}
+.button svg{width:19px;height:19px;margin-left:7px}
+.hint,small,dt{font-size:16px;color:#47645e;line-height:1.55}
+.hint{margin-top:10px}
+#start .button{margin:14px 0 10px}
+details{margin-top:12px;border-top:1px solid #d9e6df}
+summary{padding:12px 0 6px;font-weight:650;color:#106654}
+details[open] summary{margin-bottom:6px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:7px;margin:12px 0}
+button{font:inherit;color:#0c5f52;font-weight:650;background:#f6faf8;border:1px solid #9ebfb5;border-radius:12px;min-height:46px;padding:6px 9px}
+.choices button{padding:9px 1px}
+.choices small{display:block;color:inherit;font-size:15px;font-weight:450}
+button[aria-pressed=true],button:active{background:#116657;color:white;border-color:#116657}
+.route{background:#edf6f1;border-radius:12px;padding:12px 14px;margin-top:10px}
+h3{font-size:19px;line-height:1.5}
+.route h3{color:#115748;margin-bottom:5px}
+.route span{font-weight:700}
+.route .hint{margin-top:5px}
+dl{margin-top:8px}
+.fields>div{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #dfebe5}
+.fields>div:last-child{border:0;padding-bottom:2px}
+dt{display:block}
+dd{font-weight:650;overflow-wrap:anywhere;font-size:19px}
+.fields button{font-size:16px;margin-left:10px;flex:none;min-width:61px;border-color:#b3cec3}
+.note{background:#fff4df;border-radius:10px;padding:11px 13px;color:#6b461e;margin-top:12px;font-size:17px}
+ol{padding-left:1.45em}
+li+li{margin-top:9px}
+li::marker{color:#106654;font-weight:650}
+#meet{border-color:#a9cbbf}
+#meet h2{background:#125f52;color:white}
+#meet h3{font-size:23px;color:#115748;letter-spacing:.01em;margin-bottom:8px}
+.links{display:grid;grid-template-columns:1fr 1fr;grid-gap:10px;margin:15px 0 10px}
+.links a+a{background:#e4f1ed;color:#12584c}
+blockquote{background:#f3f7f5;border-radius:12px;padding:12px 14px;line-height:1.65;margin-top:12px}
+footer{padding:0 var(--g) 40px;font-size:16px;text-align:center}
+footer a{display:inline-block;padding:10px 8px}
+#msg{position:fixed;z-index:7;bottom:30px;left:50%;transform:translateX(-50%);background:#143f38;color:white;border-radius:15px;padding:12px 16px;width:max-content;max-width:90%;text-align:center;pointer-events:none}
+#msg:empty{display:none}
+:focus-visible{outline:3px solid #be6a19;outline-offset:2px}
+@media(max-width:355px){.inside{padding:13px}header p{font-size:14px}header svg{width:49%;right:-4%}nav a{font-size:16px}.choices button{font-size:17px}.choices small{font-size:14px}h2{font-size:20px;padding:12px}.links a{font-size:16px}}
+@media print{nav,button,#msg{display:none}main,body{background:white}section,.fields>div{break-inside:avoid}section{overflow:visible}#routes .route[hidden]{display:block!important}}
+</style></head>
+<body><main>
+<header>
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#9dc9ca"/><stop offset="1" stop-color="#f1e9d1"/>
+    </linearGradient>
+    <clipPath id="window"><rect x="142" y="37" width="716" height="525" rx="174"/></clipPath>
+  </defs>
+  <path d="M0 0H1000V600H0Z" fill="#e5e8da"/>
+  <rect x="116" y="12" width="768" height="576" rx="197" fill="#faf7ed"/>
+  <rect x="132" y="27" width="736" height="545" rx="185" fill="#a7bdb3"/>
+  <g clip-path="url(#window)">
+    <path d="M142 37H858V562H142Z" fill="url(#sky)"/>
+    <circle cx="704" cy="143" r="49" fill="#fff1c6"/>
+    <path d="M120 349Q260 275 392 327T656 319T880 338V562H120Z" fill="#b1c8b7"/>
+    <path d="M120 389Q299 331 487 383T880 352V562H120Z" fill="#81aaa1"/>
+    <path d="M457 375V345H480V324H501V363H520V335H552V376H574V348H603V384H630V356H661V380H693V327H723V384H752V350H794V409H457Z" fill="#658f88"/>
+    <path d="M640 346L655 273L670 346M649 310H662M644 333H667" stroke="#ba795d" stroke-width="5" fill="none"/>
+    <path d="M120 457Q287 398 448 441T720 418T885 457V600H120Z" fill="#c6ded3"/>
+    <path d="M142 389L735 245L746 231L779 231L755 269L498 423L274 483Z" fill="#fffdf2"/>
+    <path d="M274 483L498 423L755 269L741 278L463 447Z" fill="#cbdad4"/>
+    <path d="M403 415L643 291M432 428L670 288" fill="none" stroke="#c3d1ca" stroke-width="3"/>
+    <path d="M149 487Q188 437 232 477Q279 428 325 481Q381 454 409 502Q454 475 497 518L497 577H130Z" fill="#f8f7e9"/>
+    <path d="M601 539Q644 486 686 518Q727 468 777 512Q820 473 871 516V583H595Z" fill="#f8f7e9"/>
+    <path d="M200 168Q231 136 266 165Q293 138 322 167" fill="none" stroke="#f3f5e9" stroke-width="18" stroke-linecap="round"/>
+    <path d="M482 108Q508 87 531 107Q555 88 578 108" fill="none" stroke="#f3f5e9" stroke-width="13" stroke-linecap="round"/>
+  </g>
+  <rect x="142" y="37" width="716" height="525" rx="174" fill="none" stroke="#fefaf0" stroke-width="8"/>
+  <path d="M55 68V529M945 68V529" fill="none" stroke="#d3dccf" stroke-width="3"/>
+</svg>
+
+<p>2026 年 12 月 24 日</p>
+<h1>日本入境指南</h1>
+<p>东京成田机场 · T1</p>
+</header>
+<nav aria-label="快速查找"><a href="#start">填表</a><a href="#flight">航班</a><a href="#hotel">酒店</a><a href="#land">通关</a><a href="#meet">集合点</a></nav>
+<section id="start">
+<h2><b>1</b>出发前，先登记护照</h2>
+<div class="inside">
+<p>备好护照、签证、机票和邮箱。<br>每人都要有自己的入境二维码。</p>
+<a class="button" href="https://www.vjw.digital.go.jp/" target="_blank" rel="noopener">打开 Visit Japan Web 官网<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 19L19 5M6 5h13v13"/></svg></a>
+<p>选「简体中文」，用邮箱注册或登录。点「本人信息」，按护照填写，核对英文姓名、护照号和有效期。</p>
+<p class="hint">只在官网填个人信息。微信内打不开时，请换手机浏览器。</p>
+<details><summary>日本护照、再入国许可怎么选？</summary>
+<p>持中国护照、用日本旅游签证入境的家人，「日本护照」和「再入国许可」都选「否」。问到是否持有有效日本签证时，按本人实际情况填写。</p></details>
+</div></section>
+<section id="flight"><h2><b>2</b>登记入境计划</h2>
+<div class="inside">
+<p>点「登记入境／返日计划」。<br><strong>抵达日期选 2026 年 12 月 24 日。</strong></p>
+<p id="pick">选出发城市，查看要填的航班。</p>
+<div class="choices" role="group" aria-labelledby="pick" hidden>
+<button type="button" data-from="chengdu" aria-pressed="false">成都<small>经福州</small></button>
+<button type="button" data-from="taiyuan" aria-pressed="false">太原<small>经厦门</small></button>
+<button type="button" data-from="sjc" aria-pressed="false">圣何塞<small>直飞</small></button>
+</div>
+<div id="routes" aria-live="polite">
+<div class="route" id="chengdu"><h3>成都经福州 · MF809</h3>
+<p>出发地填 <span>FUZHOU</span>（福州 FOC）<br>航空公司选 <span>MF</span> 厦门航空<br>航班号填 <span>809</span></p>
+<p class="hint">福州飞成田，预计 13:40 抵达。</p></div>
+<div class="route" id="taiyuan"><h3>太原经厦门 · MF815</h3>
+<p>出发地填 <span>XIAMEN</span>（厦门 XMN）<br>航空公司选 <span>MF</span> 厦门航空<br>航班号填 <span>815</span></p>
+<p class="hint">厦门飞成田，预计 13:45 抵达。</p></div>
+<div class="route" id="sjc"><h3>圣何塞直飞 · ZG029</h3>
+<p>出发地填 <span>SAN JOSE</span>（美国 SJC）<br>航空公司选 <span>ZG</span> ZIPAIR<br>航班号填 <span>029</span></p>
+<p class="hint">美国 12 月 23 日起飞，日本 24 日 14:30 抵达。</p></div>
+</div>
+<p class="hint">填直接飞往日本的那一段。抵达机场为东京成田 NRT，抵达时间均为日本当地时间。</p>
+</div></section>
+<section id="hotel"><h2><b>3</b>填写日本联系地址</h2>
+<div class="inside"><p>大家都填第一晚的<strong>羽田机场美居酒店</strong>。先输邮编，点自动填址，再核对下面几项。</p>
+<div class="fields">
+<div><dl><dt>邮政编码</dt><dd>1440043</dd></dl></div>
+<div><dl><dt>都道府县 · 东京都</dt><dd>TOKYO TO</dd></dl></div>
+<div><dl><dt>市区町村 · 大田区</dt><dd>OTA KU</dd></dl></div>
+<div><dl><dt>町名和门牌号</dt><dd>HANEDA 1-2-11</dd></dl></div>
+<div><dl><dt>酒店名称</dt><dd>Mercure Tokyo Haneda Airport</dd></dl></div>
+<div><dl><dt>日本联系电话</dt><dd>0337415271</dd></dl></div>
+</div>
+<p class="hint">如果已经自动填好 HANEDA，只补上门牌号 1-2-11。</p></div></section>
+<section id="code"><h2><b>4</b>完成申报，保存二维码</h2>
+<div class="inside"><ol>
+<li>打开刚登记的行程，按提示完成「检疫」和「入境审查及海关申报」。</li>
+<li>入境目的选<strong>观光</strong>。12 月 24 日入境，2027 年 1 月 1 日离境。按抵达次日起算，预计停留填 <strong>8 天</strong>。</li>
+<li>健康状况、入境记录和携带物品都按本人情况回答。不确定是否需要申报时，请问海关工作人员。</li>
+<li>点「显示 QR 码」，再点「同意并出示 QR 码」。核对姓名，把自己的码完整截图，收藏到手机相册。</li>
+</ol>
+<p class="note"><strong>每人一码，入境和海关都用它。</strong>改过资料就重新截图。免税购物码另有用途，不能用截图。</p>
+</div></section>
+<section id="land"><h2><b>5</b>下飞机后怎么走</h2>
+<div class="inside"><ol>
+<li>跟着「到达 / Arrivals」走，准备好<strong>护照和自己的入境二维码</strong>。</li>
+<li>按工作人员指引使用终端或去入境柜台，配合拍照、按指纹。</li>
+<li>看屏幕上的航班号，找到对应转盘，拿齐托运行李。</li>
+<li>按现场指引过海关，需要扫码时出示同一个码。出关后留在一楼到达大厅。</li>
+</ol>
+<details><summary>没网或二维码打不开怎么办？</summary>
+<p>先打开相册里的入境码截图。无法使用时，可向工作人员要纸质外国人入境卡和海关申报单。航班和酒店信息按本页填写。</p>
+<blockquote lang="ja">入国カードと税関申告書の用紙をいただけますか。</blockquote></details>
+</div></section>
+<section id="meet"><h2>出关后在这里集合</h2>
+<div class="inside"><h3>成田 T1 北翼一楼<br>caffe LAT.25° 咖啡店门口</h3>
+<p>跟着「北ウイング / North Wing」走。留在一楼，不用出楼。先到的在附近找座位休息，在群里说一声就好。</p>
+<div class="links"><a class="button" href="https://www.narita-airport.jp/zh-sc/map/?poi=16856154" target="_blank" rel="noopener">看机场地图</a><a class="button" href="https://www.narita-airport.jp/zh-sc/shop/shop-search/t1nw01_t000fm/" target="_blank" rel="noopener">看门店照片</a></div>
+<blockquote><small>找不到时，把下面这句给工作人员看</small><p lang="ja">第1ターミナル北ウイング1階の「caffe LAT.25°」はどこですか。</p></blockquote>
+</div></section>
+<footer><a href="#start">回到填表步骤 ↑</a><br>
+<a href="https://services.digital.go.jp/zh-cmn-hans/visit-japan-web/guide">官方中文图解</a>
+<a href="https://www.moj.go.jp/isa/immigration/procedures/translation.html?hl=en">入境卡说明</a>
+<a href="https://www.customs.go.jp/english/passenger/declaration/declaration_app.html">海关申报单</a>
+<br><a href="https://www.narita-airport.jp/zh-sc/airportguide/inter-arr/">成田抵达指南</a>
+<a href="https://www.mercure-tokyo-haneda-airport.com/contact/">酒店官网</a>
+<a href="https://www.sydney.au.emb-japan.go.jp/files/100904464.pdf">停留天数参考</a>
+</footer></main>
+<div role="status" id="msg"></div>
+<script>
+(function(){
+const all=s=>Array.from(document.querySelectorAll(s));
+const routes=all('.route'),choices=all('[data-from]');
+function choose(id){
+ if(!routes.some(r=>r.id===id))id=null;
+ routes.forEach(r=>r.hidden=r.id!==id);
+ choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.from===id)));
+}
+document.querySelector('.choices').hidden=false;
+const pref='winter26-entry-origin';
+let origin=new URLSearchParams(location.search).get('from');
+try{origin=origin||localStorage.getItem(pref)}catch(e){}
+choose(origin);
+choices.forEach(b=>b.onclick=function(){
+ const v=b.dataset.from;
+ choose(v);
+ try{localStorage.setItem(pref,v)}catch(e){}
+ try{const u=new URL(location.href);u.searchParams.set('from',v);history.replaceState(null,'',u.href)}catch(e){}
+});
+let timer;
+const msg=document.querySelector('#msg');
+function show(t){msg.textContent=t;clearTimeout(timer);timer=setTimeout(()=>msg.textContent='',2300)}
+all('.fields>div').forEach(row=>{
+ const value=row.querySelector('dd'),name=row.querySelector('dt').textContent;
+ const b=document.createElement('button');
+ b.type='button';b.textContent='复制';b.setAttribute('aria-label','复制'+name);
+ b.onclick=async function(){
+ let ok=false;
+ try{await navigator.clipboard.writeText(value.textContent);ok=true}catch(e){}
+ if(!ok){
+  try{const s=window.getSelection(),r=document.createRange();
+  r.selectNodeContents(value);s.removeAllRanges();s.addRange(r);
+  ok=document.execCommand('copy');if(ok)s.removeAllRanges()}catch(e){}
+ }
+ show(ok?'已复制'+name:'请长按文字复制');
+ };
+ row.appendChild(b);
+});
+})();
+</script></body></html>
