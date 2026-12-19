@@ -1,13 +1,14 @@
-// Cache only the public itinerary and its illustrations in this Pages subdirectory.
+// Cache only the public itinerary, its two guides and its illustrations in this Pages subdirectory.
 const scopeURL = self.registration.scope;
 const prefix = 'family-winter-' + new URL(scopeURL).pathname + '-';
-const cacheName = prefix + 'v1';
+const cacheName = prefix + 'v2';
 const pageURL = new URL('index.html', scopeURL).href;
 const images = [
   'tokyo-arrival', 'hokkaido-winter', 'otaru-canal', 'onsen-retreat',
   'chitose-airport', 'tokyo-stroll', 'tokyo-night'
 ].map(name => new URL('assets/' + name + '.svg', scopeURL).href);
-const resources = [pageURL, ...images];
+const pages = [pageURL, ...['packing.html', 'entry.html'].map(path => new URL(path, scopeURL).href)];
+const resources = [...pages, ...images];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -42,7 +43,7 @@ self.addEventListener('message', event => {
   })());
 });
 
-async function itinerary(request) {
+async function itinerary(request, cacheKey) {
   const timer = new AbortController();
   const deadline = setTimeout(() => timer.abort(), 4500);
   try {
@@ -50,14 +51,14 @@ async function itinerary(request) {
     if (response.ok && !response.redirected && response.headers.get('content-type')?.includes('text/html')) {
       try {
         const cache = await caches.open(cacheName);
-        await cache.put(pageURL, response.clone());
+        await cache.put(cacheKey, response.clone());
       } catch (_) { /* The current online response remains usable. */ }
       return response;
     }
     if (response.status < 500) return response;
   } catch (_) { /* Try the last successful visit, including when the connection stalls. */ }
   finally { clearTimeout(deadline); }
-  const saved = await caches.match(pageURL, {cacheName});
+  const saved = await caches.match(cacheKey, {cacheName});
   if (!saved) return new Response('暂时无法打开行程，请联网后再试。', {
     status: 503, headers: {'Content-Type': 'text/plain; charset=utf-8'}
   });
@@ -71,8 +72,9 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   url.search = '';
   url.hash = '';
-  if (req.mode === 'navigate' && (url.href === scopeURL || url.href === pageURL)) {
-    event.respondWith(itinerary(req));
+  const cacheKey = url.href === scopeURL ? pageURL : url.href;
+  if (req.mode === 'navigate' && pages.includes(cacheKey)) {
+    event.respondWith(itinerary(req, cacheKey));
   } else if (images.includes(url.href)) {
     event.respondWith((async () => (await caches.match(url.href, {cacheName})) || fetch(req))());
   }
