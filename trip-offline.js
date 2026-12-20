@@ -1,7 +1,7 @@
 // Cache only the public itinerary, its two guides and its illustrations in this Pages subdirectory.
 const scopeURL = self.registration.scope;
 const prefix = 'family-winter-' + new URL(scopeURL).pathname + '-';
-const cacheName = prefix + 'v2';
+const cacheName = prefix + 'v3';
 const pageURL = new URL('index.html', scopeURL).href;
 const images = [
   'tokyo-arrival', 'hokkaido-winter', 'otaru-canal', 'onsen-retreat',
