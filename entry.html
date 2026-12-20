@@ -69,6 +69,13 @@ footer a{display:inline-block;padding:10px 8px}
 :focus-visible{outline:3px solid #be6a19;outline-offset:2px}
 @media(max-width:355px){.inside{padding:13px}header p{font-size:14px}header svg{width:49%;right:-4%}nav a{font-size:16px}.choices button{font-size:17px}.choices small{font-size:14px}h2{font-size:20px;padding:12px}.links a{font-size:16px}}
 @media print{nav,button,#msg{display:none}main,body{background:white}section,.fields>div{break-inside:avoid}section{overflow:visible}#routes .route[hidden]{display:block!important}}
+#home{display:inline-flex;justify-content:center;align-items:center;min-height:44px;color:#115d50;background:#e4f1ed;text-decoration:none;font-size:16px;font-weight:650;padding:0 9px;border-radius:10px;white-space:nowrap;touch-action:manipulation}
+#home svg{margin-right:3px;flex:none}
+#home:active,#home:hover{background:#cce7de}
+@media(max-width:355px){#home{padding:0 5px;font-size:15px}#home svg{width:14px;margin-right:2px}}
+nav #home{flex:none;align-self:center;margin:5px 2px 5px 7px}
+nav a:last-child{flex:1.23}
+@media(max-width:375px){nav a{font-size:15px}nav #home{margin-left:4px;margin-right:0}nav a:last-child{flex:1.35}}
 </style></head>
 <body><main>
 <header>
@@ -106,7 +113,7 @@ footer a{display:inline-block;padding:10px 8px}
 <h1>日本入境指南</h1>
 <p>东京成田机场 · T1</p>
 </header>
-<nav aria-label="快速查找"><a href="#start">填表</a><a href="#flight">航班</a><a href="#hotel">酒店</a><a href="#land">通关</a><a href="#meet">集合点</a></nav>
+<nav aria-label="快速查找"><a id="home" href="./#top" aria-label="回到行程主页"><svg width="17" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M17 10H3m6-6-6 6 6 6"/></svg>回主页</a><a href="#start">填表</a><a href="#flight">航班</a><a href="#hotel">酒店</a><a href="#land">通关</a><a href="#meet">集合点</a></nav>
 <section id="start">
 <h2><b>1</b>出发前，先登记护照</h2>
 <div class="inside">
@@ -186,6 +193,17 @@ footer a{display:inline-block;padding:10px 8px}
 </footer></main>
 <div role="status" id="msg"></div>
 <script>
+(function(){
+ const params=new URLSearchParams(location.search);
+ const back=params.get('back');
+ if(back!=='day-23' && back!=='meet-nrt')return;
+ const home=new URL('./',location.href);
+ if(params.get('view')==='guide')home.searchParams.set('view','guide');
+ const group=params.get('group');
+ if(['cd','ty','us'].includes(group))home.searchParams.set('group',group);
+ home.hash=back;
+ document.getElementById('home').href=home.href;
+})();
 (function(){
 const all=s=>Array.from(document.querySelectorAll(s));
 const routes=all('.route'),choices=all('[data-from]');
