@@ -1466,11 +1466,25 @@
       }
     }
 
+    function updatePrepLinks() {
+      const {view, group} = main.dataset;
+      const origin = {cd:'chengdu', ty:'taiyuan', us:'sjc'}[group];
+      for (const link of main.querySelectorAll('.prep-links a, #meet-nrt a[data-entry]')) {
+        const query = new URLSearchParams();
+        if (origin && link.hasAttribute('data-entry')) query.set('from', origin);
+        if (group !== 'all') query.set('group', group);
+        if (view === 'guide') query.set('view', view);
+        query.set('back', link.closest('#meet-nrt') ? 'meet-nrt' : 'day-23');
+        link.search = query.toString();
+      }
+    }
+
     function selectView(view, updateUrl) {
       const selected = view === 'guide' ? 'guide' : 'guest';
       if (updateUrl && selected === main.dataset.view) return;
       const anchor = updateUrl ? readingAnchor() : null;
       main.dataset.view = selected;
+      updatePrepLinks();
       const guide = selected === 'guide';
       document.body.classList.toggle('guide-mode',guide);
       document.querySelector('meta[name="theme-color"]').content = guide ? '#e7edfa' : '#e5f3f1';
@@ -1500,10 +1514,7 @@
         : null;
       const before = anchor?.getBoundingClientRect().top;
       main.dataset.group = selected;
-      const origin = {cd:'chengdu', ty:'taiyuan', us:'sjc'}[selected];
-      for (const link of main.querySelectorAll('a[data-entry]')) {
-        link.search = origin ? '?from=' + origin : '';
-      }
+      updatePrepLinks();
       if (anchor) {
         const after = anchor.getBoundingClientRect();
         const shift = Math.max(before, groupFilter.offsetHeight + 48 - after.height);
