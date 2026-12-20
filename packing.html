@@ -49,6 +49,11 @@ label small{margin-top:4px}
 footer{padding:4px var(--pad) 42px;text-align:center;font-size:16px;color:#486560}
 @media(max-width:360px){.land{width:80%;right:-9%}label{padding:14px 12px}h2{font-size:20px}header div{font-size:15px}button{padding:6px 11px}}
 @media print{body,main{background:white}#tools{display:none}label{break-inside:avoid}h2{break-after:avoid}}
+#home{display:inline-flex;justify-content:center;align-items:center;min-height:44px;color:#115d50;background:#e4f1ed;text-decoration:none;font-size:16px;font-weight:650;padding:0 9px;border-radius:10px;white-space:nowrap;touch-action:manipulation}
+#home svg{margin-right:3px;flex:none}
+#home:active,#home:hover{background:#cce7de}
+@media(max-width:355px){#home{padding:0 5px;font-size:15px}#home svg{width:14px;margin-right:2px}}
+@media(max-width:360px){#count{font-size:16px;margin-left:0}#filter{font-size:15px;padding:6px 9px}}
 </style>
 </head>
 <body>
@@ -107,9 +112,9 @@ footer{padding:4px var(--pad) 42px;text-align:center;font-size:16px;color:#48656
 <h1>日本行李清单</h1>
 <div>点一下打勾，再点取消</div>
 </header>
-<div id="tools" hidden>
-<div id="row"><span id="count" role="status" aria-live="polite"></span><button type="button" id="filter" aria-pressed="false">只看未勾选</button></div>
-<div id="rail" aria-hidden="true"><div id="fill"></div></div>
+<div id="tools">
+<div id="row"><a id="home" href="./#top" aria-label="回到行程主页"><svg width="17" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M17 10H3m6-6-6 6 6 6"/></svg>回主页</a><span id="count" role="status" aria-live="polite"></span><button type="button" id="filter" hidden aria-pressed="false">只看未勾选</button></div>
+<div id="rail" hidden aria-hidden="true"><div id="fill"></div></div>
 </div>
 <p id="save">再点一次可以取消。用不上的也可以勾掉。</p>
 <section><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l13-2v4M5 6h14v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2 M9 18h6 M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>随身带上<small>7 项</small></h2>
@@ -146,6 +151,17 @@ footer{padding:4px var(--pad) 42px;text-align:center;font-size:16px;color:#48656
 <footer>出门时摸一摸随身包<br><strong>护照、身份证、手机、常用药</strong></footer>
 </main>
 <script>
+(function(){
+ const params=new URLSearchParams(location.search);
+ const back=params.get('back');
+ if(back!=='day-23' && back!=='meet-nrt')return;
+ const home=new URL('./',location.href);
+ if(params.get('view')==='guide')home.searchParams.set('view','guide');
+ const group=params.get('group');
+ if(['cd','ty','us'].includes(group))home.searchParams.set('group',group);
+ home.hash=back;
+ document.getElementById('home').href=home.href;
+})();
 (function(){
 'use strict';
 const byId=id=>document.getElementById(id);
@@ -197,7 +213,7 @@ filter.addEventListener('click',changeView);
 byId('review').addEventListener('click',changeView);
 window.addEventListener('pageshow',function(e){if(e.persisted){read();paint();}});
 window.addEventListener('storage',function(e){if(!e.key||e.key.indexOf(key)===0){read();paint();}});
-read();paint();byId('tools').hidden=false;
+read();paint();filter.hidden=false;byId('rail').hidden=false;
 })();
 </script>
 </body>
