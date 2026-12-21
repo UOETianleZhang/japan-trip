@@ -320,13 +320,14 @@
     .intro button {font-size:inherit;color:var(--green);font-weight:600;min-height:44px;padding:0;margin-left:1.2em}
     .intro button .ico {width:14px;margin-left:2px}
     .intro [aria-expanded=true] .ico {transform:rotate(180deg)}
-    .prep-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:10px;margin:0 0 12px}
+    .prep-links {margin:0 0 12px}
     .prep-links a {display:flex;align-items:center;justify-content:center;min-height:48px;background:var(--wash);color:var(--green);border:1px solid var(--line);border-radius:12px;padding:8px 5px;font-weight:650;text-decoration:none}
-    .prep-links .ico {margin-right:7px}
+    .prep-links .ico,#meet-nrt [data-entry] .ico {margin-right:7px}
     .prep-links a::after {content:"";width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:1.6px 1.6px 0 0;margin-left:10px}
     .prep-links a:hover,.prep-links a:active {background:var(--active);color:white}
     #meet-nrt .routes {display:grid;grid-template-columns:repeat(3,max-content);grid-gap:8px}
     #meet-nrt .routes a {justify-content:center}
+    #meet-nrt .routes a[data-entry] {color:white;background:var(--active);border-color:var(--active);font-size:16px}
     @media (max-width:500px) {
       #meet-nrt .routes {grid-template-columns:repeat(2,minmax(0,1fr))}
       #meet-nrt .routes a {padding:6px 4px}
@@ -643,7 +644,6 @@
         </div>
         <nav class="prep-links" aria-label="出发前准备">
           <a href="packing.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="15" rx="3"/><path d="M9 6V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M8 10v7m8-7v7M8 21v1m8-1v1"/></svg>行李清单</a>
-          <a href="entry.html" data-entry><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="4.4"/><path d="M8 10h8M12 5.6q-3.6 4.4 0 8.8q3.6-4.4 0-8.8M9 18h6"/></svg>入境指南</a>
         </nav>
         <div class="cards">
           <article class="card us">
@@ -729,7 +729,7 @@
           <p data-audience="guest">取完行李过海关，留在一楼，跟着「北翼 / North Wing」走。先到的家人可以在店外公共座椅休息，车会等大家。</p>
           <p data-audience="guide">入境 → 领行李 → 过海关 → 留在 1 楼到达大厅。跟着「北ウイング / North Wing」找咖啡店，不用上楼、下楼或走到室外。</p>
           <p data-audience="guide">先到的家人可以在附近公共座椅休息，把位置发到家庭群。想进店坐就先点单。14:30 是最后一班计划落地时间，大家慢慢来。</p>
-          <div class="routes"><a href="https://www.narita-airport.jp/zh-sc/map/?poi=16856154">机场地图定位</a><a href="https://www.narita-airport.jp/zh-sc/shop/shop-search/t1nw01_t000fm/">看门店照片</a><a href="entry.html#land" data-entry>入境通关步骤</a></div>
+          <div class="routes"><a href="entry.html?back=meet-nrt" data-entry><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="4.4"/><path d="M8 10h8M12 5.6q-3.6 4.4 0 8.8q3.6-4.4 0-8.8M9 18h6"/></svg>入境指南</a><a href="https://www.narita-airport.jp/zh-sc/map/?poi=16856154">机场地图定位</a><a href="https://www.narita-airport.jp/zh-sc/shop/shop-search/t1nw01_t000fm/">看门店照片</a></div>
           <details class="ask"><summary>找不到时，给工作人员看</summary><p lang="ja">第1ターミナル北ウイング1階の「caffe LAT.25°」で家族と待ち合わせています。お店はどちらですか？</p>
               <p lang="en">I'm meeting my family outside caffe LAT.25° on the first floor of Terminal 1, North Wing. Could you point me in the right direction?</p></details>
         </div>
