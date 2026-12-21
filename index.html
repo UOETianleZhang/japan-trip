@@ -322,18 +322,28 @@
     .intro [aria-expanded=true] .ico {transform:rotate(180deg)}
     .prep-links {margin:0 0 12px}
     .prep-links a {display:flex;align-items:center;justify-content:center;min-height:48px;background:var(--wash);color:var(--green);border:1px solid var(--line);border-radius:12px;padding:8px 5px;font-weight:650;text-decoration:none}
-    .prep-links .ico,#meet-nrt [data-entry] .ico {margin-right:7px}
+    .prep-links .ico {margin-right:7px}
     .prep-links a::after {content:"";width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:1.6px 1.6px 0 0;margin-left:10px}
     .prep-links a:hover,.prep-links a:active {background:var(--active);color:white}
-    #meet-nrt .routes {display:grid;grid-template-columns:repeat(3,max-content);grid-gap:8px}
+    #entry-nrt {padding-top:12px}
+    #entry-nrt a {display:grid;grid-template-columns:clamp(50px,14vw,68px) minmax(0,1fr) 30px;gap:clamp(10px,3vw,18px);align-items:center;background:var(--active);color:white;padding:17px clamp(14px,4vw,22px);border-radius:16px;text-decoration:none}
+    #entry-nrt h3 {color:inherit;font-size:clamp(22px,6vw,27px);letter-spacing:.02em}
+    #entry-nrt span {display:block;font-size:16px;line-height:1.5;margin-top:4px;text-wrap:balance}
+    #entry-nrt .passport {width:100%;height:auto}
+    #entry-nrt a:hover,#entry-nrt a:active {background:var(--green)}
+    #entry-nrt a:focus-visible {outline:3px solid #b76421;outline-offset:3px}
+    @media(max-width:380px){
+      #entry-nrt a {grid-template-columns:46px minmax(0,1fr) 24px;gap:8px;padding:15px 10px}
+      #entry-nrt .next-step {width:24px}
+      #entry-nrt span {font-size:15px}
+    }
+    #meet-nrt .routes {display:grid;grid-template-columns:repeat(2,max-content);grid-gap:8px}
     #meet-nrt .routes a {justify-content:center}
-    #meet-nrt .routes a[data-entry] {color:white;background:var(--active);border-color:var(--active);font-size:16px}
     @media (max-width:500px) {
       #meet-nrt .routes {grid-template-columns:repeat(2,minmax(0,1fr))}
       #meet-nrt .routes a {padding:6px 4px}
-      #meet-nrt [data-entry] {grid-column:1/-1}
     }
-    @media print {.prep-links {display:none}}
+    @media print {.prep-links,#entry-nrt {display:none}}
     .passbook {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
     .passbook>a {padding:14px;border:1px solid #cce0dc;border-radius:14px;text-decoration:none;color:var(--ink);background:white}
     .passbook>a>strong {display:block;font-size:16px}
@@ -485,12 +495,12 @@
     @media(prefers-reduced-motion:no-preference) {
       main,.group-filter,.view-switch::before,.pick,.ticket,.meeting,body {transition:background-color .3s,color .22s,border-color .26s}
       .group-filter .view-switch::before {transition:transform .26s cubic-bezier(.2,.75,.25,1),background-color .25s}
-      .stage.arrive>.stage-title,.stage.arrive>.shared-card,.stage.arrive>.cards,.stage.arrive>.meeting {animation:arrival .43s cubic-bezier(.2,.65,.28,1) both}
+      .stage.arrive>.stage-title,.stage.arrive>.shared-card,.stage.arrive>.cards,.stage.arrive>#meet-nrt {animation:arrival .43s cubic-bezier(.2,.65,.28,1) both}
       .stage.arrive>.cards,.stage.arrive>.shared-card {animation-delay:45ms}
       .ask[open]>p,.passbook:not([hidden])>a {animation:arrival .29s ease-out both}
       .passbook>a:nth-child(2) {animation-delay:45ms}
       .passbook>a:nth-child(3) {animation-delay:90ms}
-      .stage.turn>.shared-card,.stage.turn>.cards,.stage.turn>.meeting {animation:turn .26s ease-out both}
+      .stage.turn>.shared-card,.stage.turn>.cards,.stage.turn>#meet-nrt {animation:turn .26s ease-out both}
       @keyframes arrival {from {opacity:.62;transform:translateY(11px)} to {opacity:1;transform:none}}
       @keyframes turn {from {opacity:.68;transform:translateY(5px)} to {opacity:1;transform:none}}
     }
@@ -724,14 +734,40 @@
             </div>
           </article>
         </div>
-        <div class="meeting" id="meet-nrt">
-          <strong>集合点 · 成田 T1 北翼 1 楼，caffe LAT.25° 店门口</strong>
-          <p data-audience="guest">取完行李过海关，留在一楼，跟着「北翼 / North Wing」走。先到的家人可以在店外公共座椅休息，车会等大家。</p>
-          <p data-audience="guide">入境 → 领行李 → 过海关 → 留在 1 楼到达大厅。跟着「北ウイング / North Wing」找咖啡店，不用上楼、下楼或走到室外。</p>
-          <p data-audience="guide">先到的家人可以在附近公共座椅休息，把位置发到家庭群。想进店坐就先点单。14:30 是最后一班计划落地时间，大家慢慢来。</p>
-          <div class="routes"><a href="entry.html?back=meet-nrt" data-entry><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="4.4"/><path d="M8 10h8M12 5.6q-3.6 4.4 0 8.8q3.6-4.4 0-8.8M9 18h6"/></svg>入境指南</a><a href="https://www.narita-airport.jp/zh-sc/map/?poi=16856154">机场地图定位</a><a href="https://www.narita-airport.jp/zh-sc/shop/shop-search/t1nw01_t000fm/">看门店照片</a></div>
-          <details class="ask"><summary>找不到时，给工作人员看</summary><p lang="ja">第1ターミナル北ウイング1階の「caffe LAT.25°」で家族と待ち合わせています。お店はどちらですか？</p>
-              <p lang="en">I'm meeting my family outside caffe LAT.25° on the first floor of Terminal 1, North Wing. Could you point me in the right direction?</p></details>
+        <div id="meet-nrt">
+          <section id="entry-nrt" aria-labelledby="entry-title">
+            <a href="entry.html?back=meet-nrt" data-entry>
+              <svg class="passport" aria-hidden="true" viewBox="0 0 72 78" fill="none">
+                <g transform="rotate(12 36 39)">
+                  <rect x="19" y="5" width="45" height="62" rx="5" fill="#fffbef"/>
+                  <path d="M19 17h45v9H19z" fill="#e3b773"/>
+                </g>
+                <g transform="rotate(-8 32 43)">
+                  <rect x="6" y="11" width="49" height="62" rx="6" fill="#f7dfaf"/>
+                  <rect x="6" y="9" width="49" height="61" rx="6" fill="#843f38"/>
+                  <path d="M12 10v59" stroke="#622e2a" stroke-width="2"/>
+                  <g stroke="#ffe3a6" stroke-width="2" stroke-linecap="round">
+                    <circle cx="33" cy="36" r="14"/><ellipse cx="33" cy="36" rx="6" ry="14"/>
+                    <path d="M19 36h28M21 29h24M21 43h24M24 58h18"/>
+                  </g>
+                </g>
+              </svg>
+              <div><h3 id="entry-title">成田入境指南</h3><span>点开查看通关图解</span></div>
+              <svg class="next-step" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" fill="none">
+                <circle cx="15" cy="15" r="15" fill="white" fill-opacity=".17"/>
+                <path d="m13 9 6 6-6 6" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+              </svg>
+            </a>
+          </section>
+          <div class="meeting">
+            <strong>集合点 · 成田 T1 北翼 1 楼，caffe LAT.25° 店门口</strong>
+            <p data-audience="guest">取完行李过海关，留在一楼，跟着「北翼 / North Wing」走。先到的家人可以在店外公共座椅休息，车会等大家。</p>
+            <p data-audience="guide">入境 → 领行李 → 过海关 → 留在 1 楼到达大厅。跟着「北ウイング / North Wing」找咖啡店，不用上楼、下楼或走到室外。</p>
+            <p data-audience="guide">先到的家人可以在附近公共座椅休息，把位置发到家庭群。想进店坐就先点单。14:30 是最后一班计划落地时间，大家慢慢来。</p>
+            <div class="routes"><a href="https://www.narita-airport.jp/zh-sc/map/?poi=16856154">机场地图定位</a><a href="https://www.narita-airport.jp/zh-sc/shop/shop-search/t1nw01_t000fm/">看门店照片</a></div>
+            <details class="ask"><summary>找不到时，给工作人员看</summary><p lang="ja">第1ターミナル北ウイング1階の「caffe LAT.25°」で家族と待ち合わせています。お店はどちらですか？</p>
+                <p lang="en">I'm meeting my family outside caffe LAT.25° on the first floor of Terminal 1, North Wing. Could you point me in the right direction?</p></details>
+          </div>
         </div>
         <div class="shared-card illustrated-plan" style="margin-top: 12px">
           <figure class="trip-art">
